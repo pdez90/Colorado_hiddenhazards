@@ -1,19 +1,19 @@
 model,term,estimate,se,p,tracts
-Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,pct_rental_owner_100plus,0.083,0.012,9e-11,142
-Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,p_black,0.201,0.035,7.37e-08,142
-Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,p_hisp,0.107,0.018,1.32e-08,142
-Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,p_pov,-0.116,0.039,0.00319,142
-Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,any_hidden,-0.061,0.453,0.893,142
-Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,any_known,-1.689,0.531,0.00182,142
-Filing rate on share of rental units held by companies,pct_rental_company,0.11,0.017,2.38e-09,142
-Filing rate on share of rental units held by companies,p_black,0.212,0.039,3.45e-07,142
-Filing rate on share of rental units held by companies,p_hisp,0.096,0.016,3.46e-08,142
-Filing rate on share of rental units held by companies,p_pov,-0.045,0.041,0.273,142
-Filing rate on share of rental units held by companies,any_hidden,0.214,0.514,0.677,142
-Filing rate on share of rental units held by companies,any_known,-1.65,0.577,0.00493,142
-Filing rate on share of rental units with an out-of-state owner,pct_rental_out_of_state,0.081,0.018,1.86e-05,142
-Filing rate on share of rental units with an out-of-state owner,p_black,0.207,0.039,3.87e-07,142
-Filing rate on share of rental units with an out-of-state owner,p_hisp,0.087,0.014,1.33e-08,142
-Filing rate on share of rental units with an out-of-state owner,p_pov,-0.024,0.035,0.491,142
-Filing rate on share of rental units with an out-of-state owner,any_hidden,0.079,0.505,0.875,142
-Filing rate on share of rental units with an out-of-state owner,any_known,-1.351,0.561,0.0174,142
+Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,pct_rental_owner_100plus,0.083,0.012,1.09e-10,142
+Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,p_black,0.204,0.036,6.43e-08,142
+Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,p_hisp,0.106,0.018,1.33e-08,142
+Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,p_pov,-0.116,0.038,0.00303,142
+Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,any_hidden,0.189,0.472,0.69,142
+Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units,any_known,-1.762,0.543,0.0015,142
+Filing rate on share of rental units held by companies,pct_rental_company,0.11,0.017,2.45e-09,142
+Filing rate on share of rental units held by companies,p_black,0.215,0.04,3.33e-07,142
+Filing rate on share of rental units held by companies,p_hisp,0.095,0.016,2.65e-08,142
+Filing rate on share of rental units held by companies,p_pov,-0.044,0.04,0.273,142
+Filing rate on share of rental units held by companies,any_hidden,0.531,0.544,0.331,142
+Filing rate on share of rental units held by companies,any_known,-1.737,0.597,0.00426,142
+Filing rate on share of rental units with an out-of-state owner,pct_rental_out_of_state,0.081,0.018,1.96e-05,142
+Filing rate on share of rental units with an out-of-state owner,p_black,0.21,0.039,3.23e-07,142
+Filing rate on share of rental units with an out-of-state owner,p_hisp,0.086,0.014,1.11e-08,142
+Filing rate on share of rental units with an out-of-state owner,p_pov,-0.024,0.034,0.494,142
+Filing rate on share of rental units with an out-of-state owner,any_hidden,0.302,0.522,0.564,142
+Filing rate on share of rental units with an out-of-state owner,any_known,-1.414,0.568,0.0141,142

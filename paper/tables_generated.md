@@ -109,7 +109,7 @@
 | grid cells, first trade arrives | 1930–1940 | 13 | 1.69 | 13.0 | 27.0 | −0.72 | +5.27 | −6.43 |
 | grid cells, no trade | 1930–1940 | 253 | 3.43 | 11.0 | 47.2 | +0.17 | +2.74 | −8.09 |
 | tracts, first hazardous manufacturer listed 1973–80 | 1970–1990 | 32 | 4.73 | — | 60.2 | +2.02 | +9.65 | −5.51 |
-| tracts, none listed 1965–92 | 1970–1990 | 17 | 9.32 | — | 57.8 | +2.49 | +1.74 | −4.87 |
+| tracts, none listed 1965–92 | 1970–1990 | 15 | 10.50 | — | 54.5 | +2.94 | +1.47 | −4.36 |
 | tracts, listed 1965–70 | 1970–1990 | 75 | 7.63 | — | 53.2 | +0.55 | +8.33 | −4.15 |
 
 <!-- table: s4_tract_lq ; source: data/results/descriptive/tract_location_quotients_1940_2020.csv -->
@@ -135,18 +135,18 @@
 | % below poverty | — | — | −7.5\*\*\* | −4.9\*\*\* | −6.4\*\*\* | −3.6\*\*\* | −3.8\*\*\* | −1.8\*\* |
 | % below poverty, downtown controlled | — | — | −4.6\*\*\* | −2.4\*\* | −2.7\* | −1.8\* | −3.7\*\*\* | −1.5\* |
 | % owner-occupied | +14.1\*\*\* | +13.5\*\*\* | +12.3\*\*\* | +6.3\*\* | +5.0\* | +4.2\* | +4.4\* | +7.1\*\*\* |
-| % owner-occupied, downtown controlled | +2.6 | −1.4 | +5.4\*\*\* | +1.6 | −1.5 | +0.1 | +1.3 | +2.9 |
+| % owner-occupied, downtown controlled | +2.6 | −1.4 | +5.4\*\*\* | +1.6 | −1.6 | +0.1 | +1.3 | +2.9 |
 | log median home value | +0.18\*\*\* | +0.18\*\*\* | +0.17\*\*\* | +0.06\* | +0.07 | +0.09\* | +0.12\* | +0.06 |
 
 <!-- table: s5_quartile_shares ; source: data/results/denver_tracts/denver_tracts_shares.csv -->
 | measure | 1950 | 1960 | 1970 | 1980 | 1990 | 2000 | 2010 | 2020 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| % Hispanic | — | 52.4 | 68.7 | 49.4 | 49.2 | 33.4 | 37.5 | 53.5 |
-| % below poverty | — | — | 60.6 | 50.1 | 55.8 | 56.4 | 57.3 | 48.8 |
-| % Black | 36.3 | 50.0 | 49.6 | 34.9 | 26.0 | 21.2 | 35.0 | 30.2 |
-| % foreign born | 37.9 | 35.7 | 32.9 | 42.0 | 44.1 | 31.9 | 30.7 | 41.7 |
-| % White | 9.7 | 7.1 | 15.7 | 6.2 | 8.8 | 7.8 | 5.8 | 5.6 |
-| % owner-occupied | 2.4 | 4.8 | 10.7 | 11.1 | 16.0 | 18.2 | 12.7 | 14.6 |
+| % Hispanic | — | 52.4 | 68.6 | 49.4 | 49.1 | 33.4 | 37.6 | 53.6 |
+| % below poverty | — | — | 60.6 | 50.1 | 55.6 | 56.3 | 57.3 | 48.9 |
+| % Black | 36.3 | 50.0 | 49.5 | 34.9 | 25.8 | 21.1 | 34.9 | 30.1 |
+| % foreign born | 37.9 | 35.7 | 32.8 | 41.9 | 44.1 | 31.8 | 30.8 | 41.8 |
+| % White | 9.7 | 7.1 | 15.8 | 6.3 | 8.8 | 7.8 | 5.8 | 5.6 |
+| % owner-occupied | 2.4 | 4.8 | 10.8 | 11.1 | 16.0 | 18.2 | 12.7 | 14.7 |
 
 <!-- table: s5_panel ; source: data/results/ej_panel_models.csv; data/results/ej_panel_legacy_sites.csv; data/results/ej_panel_reverse.csv -->
 | outcome | within tracts | between tracts | between, spatial-error | legacy firms (gone before the census), between | 2000 | 2010 | 2020 | reverse: composition → change in hazardous firms |
@@ -169,35 +169,35 @@
 | land within 250 m of such a freeway (%) | 0.0 | 1.8 | 4.7 | 17.2 |
 
 <!-- table: s6_parcel_use ; source: data/results/site_fate/site_fate_denver.csv; data/results/site_fate/site_fate_denver_pre1960.csv -->
-| current parcel use | manufacturers' directory sites 1965–1992 (n = 1,332 matched) | business-directory hazardous trades 1891–1956 (n = 380 matched) |
+| current parcel use | manufacturers' directory sites 1965–1992 (n = 1,358 matched) | business-directory hazardous trades 1891–1956 (n = 380 matched) |
 | --- | --- | --- |
-| Industrial / utility | 50.7% | 9.5% |
-| Commercial / office | 25.7% | 61.1% |
-| Residential | 16.6% | 20.3% |
-| Vacant | 4.2% | 4.5% |
-| Civic / school / health | 1.7% | 2.1% |
+| Industrial / utility | 50.8% | 9.5% |
+| Commercial / office | 25.6% | 61.1% |
+| Residential | 16.8% | 20.3% |
+| Vacant | 4.1% | 4.5% |
+| Civic / school / health | 1.6% | 2.1% |
 | Park / open space | 1.1% | 2.4% |
-| Still zoned industrial (current zone district) | 54.8% | 14.5% |
-| Building newer than last listing | 10.8% | 43.9% |
+| Still zoned industrial (current zone district) | 54.9% | 14.5% |
+| Building newer than last listing | 10.6% | 43.9% |
 | Median year built of present building | 1963 | 1954 |
 
 <!-- table: s6_fate_by_decade ; source: data/results/site_fate/site_fate_summary.csv -->
 | decade of last listing | sites | industrial / utility | commercial / office | residential | vacant | civic, school, park |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1960s | 59 | 20.3% | 40.7% | 23.7% | 11.9% | 3.4% |
-| 1970s | 191 | 30.4% | 28.8% | 28.3% | 6.8% | 5.8% |
-| 1980s | 317 | 42.9% | 24.9% | 23.7% | 4.4% | 4.1% |
-| 1990s (listed in 1990 or 1992) | 520 | 59.2% | 25.6% | 10.8% | 3.1% | 1.3% |
+| 1960s | 57 | 17.5% | 42.1% | 24.6% | 12.3% | 3.5% |
+| 1970s | 188 | 29.8% | 29.3% | 28.7% | 6.9% | 5.3% |
+| 1980s | 298 | 41.3% | 25.5% | 24.8% | 4.4% | 4.0% |
+| 1990s (listed in 1990 or 1992) | 399 | 55.4% | 27.8% | 11.8% | 3.5% | 1.5% |
 
 <!-- table: s6_zoning_2023 ; source: data/results/zoning_2023/zoning_1929_to_2023.csv; data/results/zoning_2023/sites_by_zoning_2023.csv -->
-| 2023 zoning | 1929 Industrial A land (24.8 km²) | 1929 Industrial B land (3.8 km²) | 1965–92 sites, Denver County (n = 1,332) | 1965–92 sites, suburban study tracts (n = 551) | pre-1960 trades, Denver County (n = 378) |
+| 2023 zoning | 1929 Industrial A land (24.8 km²) | 1929 Industrial B land (3.8 km²) | 1965–92 sites, Denver County (n = 1,358) | 1965–92 sites, suburban study tracts (n = 569) | pre-1960 trades, Denver County (n = 378) |
 | --- | --- | --- | --- | --- | --- |
-| Industrial, housing not allowed | 51.2% | 61.0% | 40.3% | 66.1% | 4.8% |
-| Industrial mixed use, housing allowed (Denver I-MX) | 12.1% | 2.2% | 15.1% | 0.0% | 8.7% |
-| Other mixed use with housing | 21.7% | 1.8% | 30.2% | 15.2% | 73.3% |
-| Residential | 6.0% | 11.5% | 10.6% | 12.2% | 5.6% |
-| Commercial | 0.1% | 0.0% | 0.4% | 5.4% | 0.3% |
-| Open space, civic, other | 8.9% | 23.5% | 3.5% | 1.1% | 7.4% |
+| Industrial, housing not allowed | 51.2% | 61.0% | 40.4% | 65.0% | 4.8% |
+| Industrial mixed use, housing allowed (Denver I-MX) | 12.1% | 2.2% | 14.9% | 0.0% | 8.7% |
+| Other mixed use with housing | 21.7% | 1.8% | 30.1% | 15.8% | 73.3% |
+| Residential | 6.0% | 11.5% | 10.8% | 12.5% | 5.6% |
+| Commercial | 0.1% | 0.0% | 0.4% | 5.6% | 0.3% |
+| Open space, civic, other | 8.9% | 23.5% | 3.4% | 1.1% | 7.4% |
 
 <!-- table: s6_zoning_over_time ; source: data/results/zoning_over_time/zoning_land_by_year.csv; data/results/zoning_over_time/zoning_by_holc_grade_years.csv; data/results/zoning_over_time/zoning_sites_by_year.csv -->
 | zoned industrial (housing not allowed) | 1929 | 1944 | 1955 | 2023 | today |
@@ -205,7 +205,7 @@
 | land mapped in 1929 and 1944 (203 km²) | 14.0% | 13.8% | 16.1% | 10.5% | 10.3% |
 | HOLC D land (25.4 km²) | 16.2% | 16.0% | 21.3% | 12.4% | 12.3% |
 | HOLC A, B and C land (54.1 km²) | 0.3–1.8% | 0.3–1.8% | 0–0.1% | 0% | 0% |
-| hazardous-sector sites 1965–92 (n = 1,204) | 44.5% | 43.2% | 57.2% | 36.3% | 36.0% |
+| hazardous-sector sites 1965–92 (n = 1,221) | 44.4% | 43.2% | 57.0% | 36.4% | 36.0% |
 | hazardous trades before 1960 (n = 378) | 19.3% | 18.8% | 46.8% | 4.8% | 4.8% |
 
 <!-- table: s6_rezoned_tracts ; source: data/results/zoning_over_time/zoning_tract_paths.csv -->
@@ -224,12 +224,12 @@
 <!-- table: s7_block_mortality ; source: data/results/health/mortality_block_models.csv -->
 | site exposure (per SD of kernel density) | Colorado, natural causes | Colorado, all causes | Denver study area, natural causes |
 | --- | --- | --- | --- |
-| known historical sites | 1.050 (1.011–1.090) | 1.052 (1.015–1.090) | 1.053 (0.976–1.137) |
-| known historical sites, placebo also in the model | 1.046 (1.007–1.087) | 1.049 (1.011–1.087) | 1.042 (0.960–1.131) |
-| hidden sites | 1.022 (0.992–1.052) | 1.026 (0.997–1.055) | 1.006 (0.961–1.054) |
-| hidden sites, high-confidence only | 1.012 (0.983–1.042) | 1.018 (0.989–1.046) | 1.002 (0.955–1.051) |
-| pre-1960 hazardous trades | 0.959 (0.927–0.993) | 0.970 (0.940–1.001) | 0.985 (0.916–1.059) |
-| placebo: non-hazardous manufacturers, alone | 1.038 (1.003–1.075) | 1.042 (1.008–1.077) | 1.063 (0.986–1.146) |
+| known historical sites | 1.051 (1.013–1.091) | 1.055 (1.018–1.093) | 1.053 (0.975–1.138) |
+| known historical sites, placebo also in the model | 1.048 (1.010–1.088) | 1.052 (1.015–1.091) | 1.043 (0.961–1.133) |
+| hidden sites | 1.022 (0.991–1.054) | 1.025 (0.995–1.056) | 1.013 (0.966–1.062) |
+| hidden sites, high-confidence only | 1.009 (0.980–1.039) | 1.013 (0.985–1.042) | 1.007 (0.961–1.056) |
+| pre-1960 hazardous trades | 0.960 (0.927–0.993) | 0.970 (0.940–1.001) | 0.982 (0.913–1.056) |
+| placebo: non-hazardous manufacturers, alone | 1.038 (1.003–1.075) | 1.041 (1.007–1.076) | 1.063 (0.986–1.145) |
 
 <!-- table: s7_censoc_table22 ; source: data/results/censoc/censoc_models.csv -->
 | exposure at the 1940 address | men, deaths 1975–2020: birth year only | men, deaths 1975–2020: with 1940 controls | men and women, deaths 1988–2005: birth year and sex only | men and women, deaths 1988–2005: with 1940 controls |
@@ -240,8 +240,8 @@
 | hazardous trades listed by 1940, kernel (per SD) | −0.03 (−0.31 to 0.26) | 0.16 (−0.11 to 0.43) | −0.06 (−0.20 to 0.09) | −0.01 (−0.14 to 0.13) |
 | placebo: commercial land within 250 m, 1937 (per 10 points) | −0.01 (−0.11 to 0.09) | 0.09 (−0.02 to 0.19) | −0.02 (−0.06 to 0.02) | 0.00 (−0.04 to 0.04) |
 | HOLC grade D (vs A or B) | −1.29 (−2.01 to −0.58) | −0.16 (−1.14 to 0.82) | −0.46 (−0.75 to −0.17) | −0.26 (−0.64 to 0.11) |
-| 1965–92 sites on no inventory, kernel (per SD) | −0.32 (−0.65 to 0.01) | −0.04 (−0.40 to 0.31) | −0.15 (−0.24 to −0.05) | −0.08 (−0.18 to 0.02) |
-| 1965–92 sites on an inventory, kernel (per SD) | −0.52 (−0.84 to −0.20) | −0.22 (−0.61 to 0.16) | −0.10 (−0.20 to 0.00) | 0.01 (−0.11 to 0.12) |
+| 1965–92 sites on no inventory, kernel (per SD) | −0.32 (−0.65 to 0.01) | −0.03 (−0.39 to 0.33) | −0.14 (−0.24 to −0.04) | −0.07 (−0.17 to 0.03) |
+| 1965–92 sites on an inventory, kernel (per SD) | −0.52 (−0.84 to −0.20) | −0.23 (−0.61 to 0.16) | −0.10 (−0.20 to −0.01) | 0.00 (−0.11 to 0.12) |
 
 <!-- table: s7_enlistment_table23 ; source: data/results/censoc/enlistment_models.csv -->
 | exposure at the 1940 address | years of schooling | height (inches) | weight (pounds) | years of schooling, boys aged 13–17 in 1940 |

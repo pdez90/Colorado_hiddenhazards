@@ -4,8 +4,8 @@
 
 | geocode_level   |    n |   median_m |   p75_m |   p90_m |   within_100m |   within_250m |   over_1km |
 |:----------------|-----:|-----------:|--------:|--------:|--------------:|--------------:|-----------:|
-| address         | 2259 |         52 |     119 |     353 |         0.703 |         0.869 |      0.032 |
-| address_approx  |  166 |        122 |     483 |    1315 |         0.434 |         0.633 |      0.127 |
+| address         | 2406 |         52 |     121 |     353 |         0.699 |         0.868 |      0.032 |
+| address_approx  |  179 |        123 |     480 |    1346 |         0.425 |         0.626 |      0.134 |
 
 FRS coordinates have their own error (often 30-100 m), so these distances overstate our error somewhat; addresses that also appear in FRS are cleaner than average, so they may understate it.
 
@@ -34,4 +34,4 @@ FRS coordinates have their own error (often 30-100 m), so these distances overst
 |   1992 |       3874 |     0.303 |            0.095 |           0.381 |  0.005 |          0.216 |
 |   1993 |       6297 |     0.572 |            0.079 |           0.061 |  0     |          0.287 |
 |   1999 |       4635 |     0.719 |            0.072 |           0.06  |  0.006 |          0.143 |
-|   2002 |       4515 |     0.412 |            0.107 |           0.148 |  0.006 |          0.326 |
+|   2002 |       5838 |     0.596 |            0.158 |           0.032 |  0     |          0.214 |

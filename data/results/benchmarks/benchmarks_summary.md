@@ -17,10 +17,10 @@
 | 1990 | 4,878 | 4,195 | 0.86 | 1,536 | 1,562 | 1.02 |
 | 1992 | 5,226 | 3,310 | 0.63 | 1,630 | 1,219 | 0.75 |
 | 1993 | 5,385 | 3,858 | 0.72 | 1,694 | 1,516 | 0.89 |
-| 1999 | 5,425 | 4,172 | 0.77 | 1,749 | 1,581 | 0.90 |
-| 2002 | 5,250 | 4,400 | 0.84 | 1,698 | 1,588 | 0.94 |
+| 1999 | 5,425 | 4,171 | 0.77 | 1,749 | 1,580 | 0.90 |
+| 2002 | 5,250 | 5,727 | 1.09 | 1,698 | 2,040 | 1.20 |
 
-County-level agreement across 15 editions and 64 counties: r = 0.93 (log manufacturers), 0.94 (log hazardous sectors); median directory/CBP ratio 0.93 (Denver 0.96).
+County-level agreement across 15 editions and 64 counties: r = 0.93 (log manufacturers), 0.95 (log hazardous sectors); median directory/CBP ratio 0.97 (Denver 1.03).
 
 CBP counts every employer establishment with a payroll (from administrative records); the directory lists firms that answered the publisher's questionnaire or were
 copied from other lists, so it undercounts the smallest establishments and the ratio is a coverage rate. CBP has no addresses: it cannot replace the directory for siting.

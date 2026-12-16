@@ -5,9 +5,9 @@ group,value,rental_units,pct_lives_on_the_property,pct_elsewhere_in_denver,pct_d
 1938 HOLC grade,D,33622,3.4,36.7,16,4.1,36.1,3.7,18.6,5.7,100455,88816,40.1,63.5,57.2
 1938 HOLC grade,Not graded,118465,2.5,28.5,13,2.7,46.9,6.4,603.6,9.5,106383,87096,44.9,63.5,54.7
 All private rental units,all,209345,2.8,34.1,14.7,4.1,39.8,4.5,22.6,8.3,104494,88966,40,64.6,60.7
-Historical sites,More than 400 m from any,78034,2.9,32.9,15.7,4.1,39.6,4.7,21.2,8.8,105320,90958,38,64.9,57.4
-Historical sites,Within 400 m of a hidden site,86793,2.7,34.7,13.9,4,39.4,5.3,25.7,8.8,103133,88491,41,65.4,63.1
-Historical sites,Within 400 m of a known site,104086,2.8,32.8,13.6,3.7,43,4.1,34.8,7.1,105671,87467,43.3,64,61.6
+Historical sites,More than 400 m from any,77286,2.9,33,15.7,4.1,39.4,4.8,20.5,8.9,105350,91008,37.6,64.9,57.7
+Historical sites,Within 400 m of a hidden site,88319,2.7,34.8,13.9,4,39.4,5.2,25.7,8.7,103110,88744,40.9,65.4,62.8
+Historical sites,Within 400 m of a known site,104259,2.8,32.9,13.6,3.7,42.9,4.1,34.8,7.1,105629,87465,43.3,64,61.6
 Historical sites,Within 400 m of a pre-1960 hazardous trade,64616,2.2,31.7,10.9,3.6,46,5.5,539.4,8.9,107753,88859,45.3,64.4,62.7
 Owner family size (rental units in Denver),1 unit,24343,3,37,28.6,10.6,20.1,0.7,15.1,7.2,102162,91709,32.4,65.4,59.7
 Owner family size (rental units in Denver),"1,000+ units",25071,0,40.7,7.6,0,47.1,4.6,18.6,4.6,107004,86491,47.4,66.7,61.6
