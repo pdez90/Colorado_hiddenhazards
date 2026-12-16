@@ -157,9 +157,9 @@ def test_code_source_vocabulary_and_presence(L, BY):
     """Catches a listing with codes but no source (or the reverse), NAICS-derived codes in a SIC-era edition, and the
     by_year code/description columns disagreeing with the listing file."""
     assert set(L.sic_source) <= {'', 'directory', 'predicted', 'keyword', 'name_keyword', 'naics'}
-    assert ((L.sic != '') == (L.sic_source != '')).all() or (L[(L.sic == '') & (L.sic_source != '')].sic_source.isin(['directory', 'predicted']).all()
+    assert ((L.sic != '') == (L.sic_source != '')).all() or (L[(L.sic == '') & (L.sic_source != '')].sic_source.isin(['directory', 'predicted', 'naics']).all()   # 'naics': a printed NAICS code outside the SIC map (1999, 2002)
                                                                and not ((L.sic != '') & (L.sic_source == '')).any())
-    assert not (L.sic_source == 'naics').any()                                # 1965-1992 print SIC
+    assert not (L[~L.year.isin(['1999', '2002'])].sic_source == 'naics').any()   # the editions before 1999 print SIC
     # 1965 prints one code per listing and no text. Since the fix of finding E3 (13 Nov 2026) a printed code counts as
     # 'directory' only when it is a code the directory uses (consolidate.validate_bare_codes); a listing whose code is
     # unreadable gets its industry from the firm's name ('name_keyword', 'predicted') or none, never 'directory'.
@@ -174,8 +174,8 @@ def test_edition_without_printed_codes_has_no_directory_codes(L):
 
 
 def test_no_naics_codes_in_sic_era_editions(L):
-    """Catches house numbers / ZIPs read as NAICS codes in editions that print SIC codes only."""
-    assert (L.naics == '').all()
+    """Catches house numbers / ZIPs read as NAICS codes in editions that print SIC codes only (all but 1999 and 2002)."""
+    assert (L[~L.year.isin(['1999', '2002'])].naics == '').all()
 
 
 def test_printed_codes_are_mining_or_manufacturing_codes(L):

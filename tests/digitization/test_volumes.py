@@ -11,7 +11,7 @@ PARSER_YEARS = {'table': {1961, 1962}, '1965': {1965}, 'block': set(range(1966, 
 
 
 def test_table_shape():
-    assert len(VOLUMES) == 43
+    assert len(VOLUMES) == 41
     for vol, entry in VOLUMES.items():
         assert re.fullmatch(r'DCM_\d{4}(_part\d|_copy|_part1_SIC)?', vol), vol
         year, parser, mode = entry

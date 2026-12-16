@@ -89,7 +89,7 @@ def test_by_year_editions_identical_to_data_by_year():
     app_by = REPO / "app" / "data" / "by_year"
     src_by = REPO / "data" / "by_year"
     files = sorted(p.name for p in src_by.glob("*.csv"))
-    assert len(files) == 13, files
+    assert len(files) == len(json.load(open(REPO / 'config' / 'editions.json'))['complete_editions']), files   # one file per complete edition
     for f in files:
         assert (app_by / f).exists(), f"app/data/by_year lacks {f}"
         assert (app_by / f).read_bytes() == (src_by / f).read_bytes(), f
@@ -195,7 +195,7 @@ def test_full_inventory_internally_consistent():
     bad = [sid for sid, (mn, mx) in yrs.items() if sid in m.index and (int(m.at[sid, "first_year"]), int(m.at[sid, "last_year"])) != (mn, mx)]
     assert not bad, bad[:5]
     assert not ((s.fe_hazard == "FALSE") & (s.ext_hazard == "FALSE")).any()
-    assert len(L) == 72899   # all 25 editions after the 19 November rebuild (OCR pages restored)
+    assert len(L) == 89906   # all 25 editions after the 16 December 2026 rebuild (nine editions rescanned in full)
     by = sorted((fi / "by_year").glob("*.csv"))
     assert len(by) == 25
 
@@ -663,7 +663,7 @@ def _app_literals():
     tif = [f"landuse_{y}_20m.tif" for y in re.findall(r"\b(19\d\d)\b", re.search(r"LU_YEARS <- c\(([^)]*)\)", src).group(1))]
     dl = re.findall(r'dl_\w+ = "([^"]+)"', re.search(r"DL_FILES <- c\((.*?)\)\n", src, re.S).group(1))
     by_year = [f"by_year/{p.name}" for p in sorted((REPO / "data" / "by_year").glob("CO_DCM_*_geocoded.csv"))]
-    assert len(tif) == 4 and len(dl) >= 9 and len(by_year) == 13
+    assert len(tif) == 4 and len(dl) >= 9 and len(by_year) == len(json.load(open(REPO / 'config' / 'editions.json'))['complete_editions'])
     return set(dd) | set(ro) | set(tif) | set(dl) | set(by_year)
 
 

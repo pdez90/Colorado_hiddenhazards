@@ -104,7 +104,7 @@ def test_coordinates_years_and_distances_in_range(S, H):
         assert set(d.use_now) <= USES and set(d.parcel_match) <= set(PM)
         nomatch = d.use_now == "No parcel match"
         assert (d.SCHEDNUM.isna() == nomatch).all() and (d.parcel_match.eq(PM[4]) == nomatch).all()
-    assert S.last_year.between(1965, 1992).all() and H.last_year.between(1871, 1956).all()
+    assert S.last_year.between(1965, 2002).all() and H.last_year.between(1871, 1956).all()
 
 
 # an independent re-implementation of the address rule (house number, direction, street name, street type)
