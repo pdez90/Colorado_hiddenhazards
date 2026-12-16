@@ -38,6 +38,9 @@ f_cache <- file.path(W, "parcels_by_point.csv"); if (file.exists(f_cache) && !"d
 if (file.exists(f_cache) && !"cand_rank" %in% names(fread(f_cache, nrows = 1))) {   # v2 cache kept only the nearest parcel per point: every point is fetched again
   file.rename(f_cache, file.path(W, "parcels_by_point_v2.csv")); message("cache ", f_cache, " predates the address-based parcel choice (one parcel per point); set aside as parcels_by_point_v2.csv and all points will be fetched again") }
 PC <- if (file.exists(f_cache)) fread(f_cache, colClasses = "character") else data.table(pkey = character())
+# a point with no parcel within 40 m is cached with an empty SCHEDNUM, which fread reads back as "", not NA: without this
+# such a site was matched to that empty row and labelled "nearest parcel" instead of "no parcel within 40 m" (16 Dec 2026)
+if ("SCHEDNUM" %in% names(PC)) PC[SCHEDNUM == "", SCHEDNUM := NA_character_]
 todo <- PTS[!pkey %in% PC$pkey]
 if (nrow(todo)) {
   message("querying the Denver parcel service for ", nrow(todo), " points (about ", round(nrow(todo) * 0.5 / 60), " min)")

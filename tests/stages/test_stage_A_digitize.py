@@ -236,8 +236,11 @@ def test_no_town_holds_many_listings_in_one_edition_only(L):
     """Catches a town heading carried over pages that belong to another town (FINDING E2, fixed by the re-parse): a town with 30+
     listings in an edition must not exceed three times (+10) its largest count in any other edition; and no town with a median of
     60+ listings may be empty in an edition. The 1965 edition prints no ZIP codes and files Commerce City (incorporated 1962) firms
-    under their Denver post office; they are placed in Commerce City by address, so 1965 has no COMMERCE CITY heading by design."""
-    t = L[L.city != ''].groupby(['year', 'city']).size().unstack(fill_value=0)
+    under their Denver post office; they are placed in Commerce City by address, so 1965 has no COMMERCE CITY heading by design.
+    The 1993 edition also prints non-manufacturers (business services, engineering and management firms), 124 of them in
+    the Denver Tech Center (Greenwood Village, ZIP 80111): for 1993 only listings with a manufacturing or mining SIC count."""
+    mfg = L.sic.str[:2].isin([f'{i:02d}' for i in range(10, 40)])
+    t = L[(L.city != '') & ((L.year != '1993') | mfg)].groupby(['year', 'city']).size().unstack(fill_value=0)
     bad = {}
     for y in t.index:
         other = t.drop(index=y).max()

@@ -20,7 +20,7 @@ def parse_vol(vol, year, parser, mode, T=T, ctx=None):
     elif parser == 'table': R = parse_table.parse(vol, T, year)
     elif parser == '1988':  R = parse_1988.parse(vol, T, year)
     elif parser == 'para':  R = parse_para.parse_coltxt(vol, year) if mode == 'coltxt' else parse_para.parse_tsv(vol, T, year)
-    elif parser == '2002':  R = parse_2002.parse(vol, year, 3)
+    elif parser == '2002':  R = parse_2002.parse(vol, year, 4)   # the 2002 pages print four columns (read as three until 16 Dec 2026)
     return R
 
 def page_words(path):
