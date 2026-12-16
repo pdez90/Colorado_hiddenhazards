@@ -4,7 +4,7 @@
 #   bash pipeline/build_full_inventory.sh
 # It switches config/editions.json to mode "all", reruns the site steps (build_sites -> app_site_firms), copies the four all-edition
 # outputs into data/full_inventory/, then switches back to mode "complete" and reruns the same steps, so the published files are
-# again those of the 13 complete editions (the script checks that they come back byte-identical). R/fix_direction_geocodes.R is
+# again those of the complete editions (the script checks that they come back byte-identical). R/fix_direction_geocodes.R is
 # run last and covers both sets.
 set -euo pipefail
 cd "$(dirname "$0")/.."

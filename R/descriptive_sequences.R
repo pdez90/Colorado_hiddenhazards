@@ -113,7 +113,7 @@ sp <- st_transform(st_as_sf(st[, .(lon, lat)], coords = c("lon", "lat"), crs = 4
 k <- vapply(st_within(sp, TR10), function(i) if (length(i)) i[1] else NA_integer_, 1L)
 miss <- which(is.na(k)); if (length(miss)) { nn <- st_nearest_feature(sp[miss, ], TR10); d <- as.numeric(st_distance(sp[miss, ], TR10[nn, ], by_element = TRUE)); k[miss[d <= 100]] <- nn[d <= 100] }   # on a simplified edge
 st[, GEOID := TR10$GEOID[k]]; st <- st[!is.na(GEOID)]
-sy <- fread("app/data/site_years.csv"); ED_OK <- c(1965:1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990, 1992); sy <- sy[year %in% ED_OK & site_id %in% st$site_id]
+sy <- fread("app/data/site_years.csv"); ED_OK <- as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)   # complete directory editions; sy <- sy[year %in% ED_OK & site_id %in% st$site_id]
 sy <- merge(sy, st[, .(site_id, GEOID)], by = "site_id")
 tf <- sy[, .(first = min(year)), by = GEOID]; tb <- sy[year <= 1970, .N, by = GEOID]
 W2 <- dcast(P[census %in% c(1960, 1970, 1980, 1990)], GEOID + cls ~ census, value.var = c("pop", "p_black", "p_hisp", "p_fb", "p_pov", "p_owner"))

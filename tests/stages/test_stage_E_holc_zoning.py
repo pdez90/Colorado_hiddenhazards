@@ -5,7 +5,7 @@ Reads only committed files (app/data, data/results, data/raw, R/, rerun_results.
 Every test recomputes a published table from the stage's own inputs (polygons, cells, site points) with independent code
 (geopandas / numpy), or asserts an invariant between files. Known defects are strict xfails that name the finding in REPORT.md.
 """
-import os
+import json, os
 import pathlib
 import re
 import warnings
@@ -23,7 +23,7 @@ ROOT = pathlib.Path(os.environ["STAGE_ROOT"]) if os.environ.get("STAGE_ROOT") el
 A, RES, RAW = ROOT / "app" / "data", ROOT / "data" / "results", ROOT / "data" / "raw"
 UTM = 26913
 GR = list("ABCD")
-ED_OK = [1965, 1966, 1967, 1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990, 1992]
+ED_OK = json.load(open(ROOT / 'config' / 'editions.json'))['complete_editions']   # the complete directory editions
 _C = {}
 
 
@@ -645,7 +645,7 @@ def test_sites_by_zoning_2023_tables_recomputed_from_site_rows():
             assert abs(t.loc[w, c] - 100 * (d.zone2023 == c).mean()) < 0.051, (w, c)
     assert (abs(T[cats].sum(axis=1) - 100) < 0.31).all()
     B = csv("data/results/zoning_2023/sites_by_zoning_2023_last_listed.csv").set_index("last_decade")
-    dec = np.where(z.last_listed <= 1970, "1965-1970", np.where(z.last_listed <= 1980, "1971-1980", "1981-1992"))
+    dec = np.where(z.last_listed <= 1970, "1965-1970", np.where(z.last_listed <= 1980, "1971-1980", np.where(z.last_listed <= 1992, "1981-1992", "1993-2002")))
     assert B.n.sum() == len(z)
     for k in B.index:
         assert B.n[k] == (dec == k).sum()

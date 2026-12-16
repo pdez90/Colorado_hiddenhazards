@@ -7,8 +7,10 @@ from sic_classifier_norm import norm     # the same function the predictor appli
 def train(parsed_glob='work/parsed/*.jsonl'):
     """Description -> SIC model from the editions that print codes (1967-1986): the modal code of every frequent
     printed description, indexed by character n-grams for nearest-neighbour lookup (sic_predict.predict)."""
+    from volumes import VOLUMES
     pairs=collections.Counter()
-    for f in glob.glob(parsed_glob):
+    # only volumes in use: a parsed file of a superseded part-volume left in work/parsed must not train the model twice
+    for f in [f for f in glob.glob(parsed_glob) if os.path.basename(f)[:-6] in VOLUMES]:
         for l in open(f):
             r=json.loads(l)
             for c,d in zip(r.get('sic',[]),r.get('sic_desc',[])):

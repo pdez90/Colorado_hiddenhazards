@@ -56,6 +56,9 @@ def main():
     import json; ED=json.load(open('config/editions.json')) if os.path.exists('config/editions.json') else {'mode':'all'}
     yrs=sorted(df.year.unique()); ed_txt=(f"the {len(yrs)} complete editions of the Colorado Directory of Manufacturers ({yrs[0]}–{yrs[-1]}; the partial editions are set aside, see config/editions.json)"
             if ED.get('mode')=='complete' else f"the Colorado Directory of Manufacturers, {len(yrs)} editions {yrs[0]}–{yrs[-1]}")
+    pe=sorted(ED.get('partial_editions',[]))
+    partial_txt=(f"{len(pe)} editions ({', '.join(map(str,pe))}) are partial scans and are set aside from the published set;" if ED.get('mode')=='complete' and pe
+                 else (f"{len(pe)} editions ({', '.join(map(str,pe))}) are partial scans;" if pe else ''))
     readme=[
      ['Colorado historical hazardous industrial sites, 1961–2002',''],
      ['Method',f'Frickel & Elliott (Sites Unseen, 2018) relic-site approach applied to {ed_txt}.'],
@@ -67,7 +70,7 @@ def main():
      ['confidence','high = street-level geocode AND industry code printed in the directory; medium = one of the two; low = neither (inferred industry and approximate location).'],
      ['geo_level','address = number interpolated on the matching TIGER/Line 2023 street segment; address_approx = OCR-tolerant street match, neighbouring ZIP, or nearest segment end (verify before field work).'],
      ['Sources','Colorado Directory of Manufacturers (scans supplied by user); US EPA Facility Registry Service state file for Colorado (downloaded 16 Oct 2026); EPA TRI facility table (Envirofacts, 16 Oct 2026); CDPHE HMWMD layers, geodata.colorado.gov (16 Oct 2026); US Census TIGER/Line 2023 ADDRFEAT.'],
-     ['Limits','OCR errors in names, numbers and ZIPs; 1965 has no ZIP codes; twelve editions (1961, 1962, 1971, 1976, 1979, 1982, 1984, 1985, 1986, 1993, 1999, 2002) are partial scans and are set aside from the published set; renumbered historical streets fall back to ZIP centroids (listed separately). A site absent from regulatory lists is a candidate for review, not evidence of contamination.'],
+     ['Limits','OCR errors in names, numbers and ZIPs; 1965 has no ZIP codes; '+partial_txt+' renumbered historical streets fall back to ZIP centroids (listed separately). A site absent from regulatory lists is a candidate for review, not evidence of contamination.'],
     ]
     with pd.ExcelWriter(O+'CO_hazardous_sites_1961-2002.xlsx',engine='openpyxl') as w:
         pd.DataFrame(readme,columns=['Item','Description']).to_excel(w,sheet_name='Read me',index=False)

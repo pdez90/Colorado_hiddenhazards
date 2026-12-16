@@ -121,8 +121,8 @@ LEG <- rbindlist(LEG); fwrite(LEG, "data/results/corridors/legacy_tract_models.c
 
 # ---------------------------------------------------------------- summary
 md <- c("# Industrial corridors: formation, clustering, succession, legacy", "",
-        sprintf("Located establishments in the 13 complete editions 1965-1992: %s statewide, %s in the Denver metro (25 km of downtown); 500 m cells with any manufacturer: %s (%s metro).",
-                format(uniqueN(L$estab_id), big.mark = ","), format(uniqueN(L[metro == TRUE]$estab_id), big.mark = ","), nrow(cells), sum(cells$metro)), "",
+        sprintf("Located establishments in the %d complete editions %d-%d: %s statewide, %s in the Denver metro (25 km of downtown); 500 m cells with any manufacturer: %s (%s metro).",
+                uniqueN(L$year), min(L$year), max(L$year), format(uniqueN(L$estab_id), big.mark = ","), format(uniqueN(L[metro == TRUE]$estab_id), big.mark = ","), nrow(cells), sum(cells$metro)), "",
         "## Persistence classes of 500 m cells (metro)", "", "| class | cells | ever hazardous | with a pre-1960 street-level firm |", "|---|---|---|---|")
 cc <- cells[metro == TRUE, .(cells = .N, haz = sum(ever_haz), pre = sum(!is.na(pre1960_first))), by = class][order(-cells)]
 md <- c(md, sprintf("| %s | %d | %d | %d |", cc$class, cc$cells, cc$haz, cc$pre), "",

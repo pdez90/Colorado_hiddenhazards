@@ -9,6 +9,7 @@ py() { echo ">> $*"; python3 "$@"; }
 if [[ $STAGE == all || $STAGE == fetch ]]; then py pipeline/fetch_inputs.py; fi
 if [[ $STAGE == all || $STAGE == ocr ]]; then
   py pipeline/extract.py          # page images from the scans -> work/img
+  py pipeline/split_spreads.py    # 1986 and 2002 were scanned as two-page spreads: cut at the fold into single pages
   py pipeline/ocr.py              # Tesseract -> work/tsv, work/coltxt
 fi
 if [[ $STAGE == all || $STAGE == ocr || $STAGE == parse ]]; then

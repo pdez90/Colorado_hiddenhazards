@@ -82,7 +82,7 @@ ind37 <- Zs[g == 1, .(km2 = sum(km2)), by = .(unit, year)][, share_of_all_indust
 R3 <- merge(R3a, ind37[, .(zoning = unit, year, share_of_all_industrial_use)], by = c("zoning", "year"))[order(year, zoning)]
 fwrite(R3, file.path(O, "landuse_vs_zoning.csv")); print(R3)
 # ---------------------------------------------------------------- 4. sites
-ED_OK <- c(1965:1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990, 1992)
+ED_OK <- as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)   # complete directory editions
 S <- fread(file.path(A, "sites.csv"), colClasses = c(GEOID = "character"))[fe_hazard %in% c(TRUE, "True") & geo_level %in% c("address", "address_approx") & !is.na(lat)]
 S <- S[site_id %in% fread(file.path(A, "site_years.csv"))[year %in% ED_OK, site_id]]
 Hs <- fread(file.path(A, "historical_sites.csv"), colClasses = c(GEOID = "character"))[fe_hazard %in% c(TRUE, "True") & precision != "town" & !is.na(lat)]

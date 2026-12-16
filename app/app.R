@@ -72,9 +72,9 @@ ED_VARS  <- c("Black (%)" = "pct_black", "Foreign born (%)" = "pct_fb", "Mexican
 if (!is.null(eds)) { have <- names(ED_LABELS)[names(ED_LABELS) %in% names(eds)]; have <- have[sapply(have, function(k) any(!is.na(eds[[k]])))]; if (length(have)) ED_VARS <- setNames(have, ED_LABELS[have]) }
 holc     <- if (file.exists(dd("holc_denver.geojson"))) st_read(dd("holc_denver.geojson"), quiet = TRUE) else NULL      # R/holc_covenants.R
 coven    <- rd_opt("covenants_denver.csv"); holc_bd <- rd_opt("holc_boundary.csv"); holc_gap <- rd_opt("holc_gaps.csv"); holc_ind <- rd_opt("holc_industry_periods.csv"); bm_state <- rd_opt("cbp_vs_directory_state.csv"); bm_cty <- rd_opt("cbp_vs_directory_county.csv"); bm_nh <- rd_opt("nhgis_mfg_vs_directory.csv"); bm_at <- rd_opt("atack_colorado_by_sector.csv"); edcov <- rd_opt("edition_coverage.csv"); holc_g <- rd_opt("holc_by_grade.csv"); holc_tr <- rd_opt("trajectories_by_grade.csv"); holc_pre <- rd_opt("trajectories_pre_by_grade.csv"); holc_m <- rd_opt("holc_tract_models.csv"); holc_sh <- rd_opt("holc_facility_shares.csv"); ed_sh <- rd_opt("ed_firm_shares.csv"); ed_cls <- rd_opt("ed_holc_classes.csv")
-# every layer, table and trend in the app is built from the 13 complete directory editions; the benchmark files are the one input that also
+# every layer, table and trend in the app is built from the 22 complete directory editions; the benchmark files are the one input that also
 # carries the partial editions (so the coverage check can be run), and they are filtered here to the complete editions before display
-COMPLETE_ED <- if (!is.null(edcov)) as.integer(edcov$year[edcov$complete %in% c(TRUE, "TRUE") & edcov$year >= 1960]) else c(1965:1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990, 1992)
+COMPLETE_ED <- if (!is.null(edcov)) as.integer(edcov$year[edcov$complete %in% c(TRUE, "TRUE") & edcov$year >= 1960]) else c(1965:1968, 1970, 1971, 1973, 1974, 1976, 1977, 1979, 1980, 1982, 1983, 1985, 1986, 1988, 1990, 1992, 1993, 1999, 2002)
 if (!is.null(bm_state)) bm_state <- bm_state[bm_state$year %in% COMPLETE_ED, ]; if (!is.null(bm_cty)) bm_cty <- bm_cty[bm_cty$year %in% COMPLETE_ED, ]
 # 1925 zoning ordinance as mapped in 1929 (R/zoning_1925.R) and what became of the Denver sites (R/site_fate.R)
 zon      <- if (file.exists(dd("zoning_1929.geojson"))) st_read(dd("zoning_1929.geojson"), quiet = TRUE) else NULL; zcity <- if (file.exists(dd("zoning_today_categories.geojson"))) st_read(dd("zoning_today_categories.geojson"), quiet = TRUE) else NULL; z23c <- if (file.exists(dd("zoning_2023_categories.geojson"))) st_read(dd("zoning_2023_categories.geojson"), quiet = TRUE) else NULL; zot_land <- rd_opt("zoning_land_by_year.csv"); zot_grade <- rd_opt("zoning_by_holc_grade_years.csv"); zot_fate <- rd_opt("zoning_1929_industrial_fate.csv"); zot_sites <- rd_opt("zoning_sites_by_year.csv"); zot_paths <- rd_opt("zoning_tract_paths.csv"); zot_note <- if (file.exists(dd("zoning_over_time_notes.txt"))) readLines(dd("zoning_over_time_notes.txt")) else character(); LU_YEARS <- c(1937, 1957, 1977, 1997); LU_GRP <- c("Industrial", "Waste and extraction", "Transportation", "Commercial", "Residential, single family", "Residential, multifamily", "Institutional", "Open land")
@@ -238,7 +238,7 @@ hleg <- function(p) plotly::layout(p, legend = list(orientation = "h", x = 0, y 
 filters <- list(
   sliderInput("yrs", "Listed in a directory between", min = 1871, max = 1992, value = c(1871, 1992), sep = "", step = 1, ticks = FALSE),
   uiOutput("yrs_note"),
-  helpText("1871–1956: hazardous trades in the Colorado State Business Directory (brown). 1965–1992: Directory of Colorado Manufacturers, the 13 editions whose scans are complete (the 12 partial editions are set aside until CU Boulder supplies the missing pages; see Data & downloads)."),
+  helpText("1871–1956: hazardous trades in the Colorado State Business Directory (brown). 1965–2002: Directory of Colorado Manufacturers, the 22 editions whose scans are complete (the 3 partial editions are set aside until CU Boulder supplies the missing pages; see Data & downloads)."),
   checkboxGroupInput("sec", "Sector (Frickel & Elliott)", SECTORS, selected = SECTORS[1:7]),
   tags$details(tags$summary(tags$small("What these sectors are")),
     tags$small(class = "text-muted", "The seven manufacturing industries that Scott Frickel and James Elliott (", tags$i("Sites Unseen"), ", 2018) identify as the most likely to leave ",
@@ -279,7 +279,7 @@ ui <- page_navbar(id = "nav",
              "Use the layer control (top right of the map) to add TRI facilities, schools, hospitals, clinics, ",
              "residential care, brownfields and other cleanup sites. Click any point for details."),
            tags$details(tags$summary(tags$small("What the map layers are")), tags$small(class = "text-muted", tags$dl(class = "mb-0",
-             tags$dt("Historical hazardous sites"), tags$dd("Addresses of manufacturers in Frickel & Elliott's hazardous sectors from the 13 complete editions (1965–1992) of the Directory of Colorado Manufacturers, filtered by the sidebar."),
+             tags$dt("Historical hazardous sites"), tags$dd("Addresses of manufacturers in Frickel & Elliott's hazardous sectors from the 22 complete editions (1965–2002) of the Directory of Colorado Manufacturers, filtered by the sidebar."),
              tags$dt("Pre-1960 hazardous trades"), tags$dd("Smelters, foundries, refineries, tanneries, gas works and similar trades in the 1871–1956 Colorado State Business Directory; street-level in Denver from 1891, otherwise one marker per town."),
              tags$dt("Industrial corridors"), tags$dd("500 m cells with any manufacturer in the complete editions 1965–1992, classed by persistence (definition on the Data & downloads tab)."),
              tags$dt("EnviroScreen tracts"), tags$dd("Colorado EnviroScreen 2.0 (CDPHE) tract scores: cumulative environmental burden and social vulnerability, as percentiles."),
@@ -299,13 +299,13 @@ ui <- page_navbar(id = "nav",
       card(card_header("Hazardous-sector sites listed per directory edition, by sector"), unit_note("sites (street addresses) in the Denver study area (City and County of Denver plus the 147 2010 census tracts within 10 km of downtown), counted per edition"), plotlyOutput("p_sector", height = 420)),
       card(card_header("…by current regulatory status"), unit_note("sites (street addresses) in the Denver study area (City and County of Denver plus the 147 2010 census tracts within 10 km of downtown), counted per edition"), plotlyOutput("p_status", height = 420))),
     card(card_header("Share of listed sites on no current inventory"), unit_note("sites (street addresses) in the Denver study area (City and County of Denver plus the 147 2010 census tracts within 10 km of downtown), per edition"), plotlyOutput("p_share", height = 300)),
-    tags$small(class = "text-muted", "Editions are irregular (25 between 1961 and 2002); only the 13 complete editions (1965\u201368, 1970, 1973\u201374, 1977, 1980, 1983, 1988, 1990, 1992) enter the site inventory."),
+    tags$small(class = "text-muted", "Editions are irregular (25 between 1961 and 2002); only the 22 complete editions (1965\u201368, 1970\u201371, 1973\u201374, 1976\u201377, 1979\u201380, 1982\u201383, 1985\u201386, 1988, 1990, 1992\u201393, 1999, 2002) enter the site inventory."),
     card(card_header("Before 1960: Denver hazardous-trade firms listed per Colorado State Business Directory edition"), unit_note("firms (street or town) in the Denver study area (City and County of Denver plus the 147 2010 census tracts within 10 km of downtown), counted per edition"), plotlyOutput("p_hist", height = 360),
          tags$small(class = "text-muted", "Counts come from searchable text of the scanned directories and are not comparable to the manufacturers' directory: ",
                     "the business directories list every trade and their OCR quality varies by edition. 1891 and 1910–1939 include large Denver sections.")),
     card(card_header("Do hazardous sectors cluster more than manufacturing in general? Ellison–Glaeser index by edition, Denver metro (25 km of downtown)"), unit_note("1 km grid cells within 25 km of downtown Denver"), plotlyOutput("p_eg", height = 380),
          tags$small(class = "text-muted", "γ > 0: the sector is more concentrated across 1 km cells than all located manufacturers of that edition; filled points are significant at p < 0.05 (permutation test, 499 draws). ",
-                    "The index needs every manufacturer of an edition as the baseline, so it uses the 13 complete manufacturers' directory editions (1965–1992). The statewide index, the industry mix and sector succession are on the Colorado trends tab.")),
+                    "The index needs every manufacturer of an edition as the baseline, so it uses the 22 complete manufacturers' directory editions (1965–2002). The statewide index, the industry mix and sector succession are on the Colorado trends tab.")),
     ),
   nav_menu("Historical change",
   nav_panel("Denver 1880–2020",
@@ -565,7 +565,7 @@ ui <- page_navbar(id = "nav",
   ),
   nav_panel("Colorado trends",
     card(card_header("Denver in Colorado"),
-      tags$p(class = "mb-1", "The rest of this site is about Denver. This tab places it in the state, using the same rules: Frickel & Elliott's hazardous sectors, the 13 complete manufacturers' directory editions, street-located sites, a 200-resident minimum and fixed sets of tracts. ",
+      tags$p(class = "mb-1", "The rest of this site is about Denver. This tab places it in the state, using the same rules: Frickel & Elliott's hazardous sectors, the 22 complete manufacturers' directory editions, street-located sites, a 200-resident minimum and fixed sets of tracts. ",
         "In short: before 1940 the hazardous trades moved from the mining districts to Denver and went with immigrant, not Hispanic, Colorado; after 1965 manufacturing left Denver for its suburbs and the northern Front Range; ",
         "and since 1990 the Hispanic share is higher beside hazardous industry across the Front Range cities but not in rural Colorado, while poverty and renting are higher beside it everywhere. The associations are between places at one date, not estimates of what caused what.")),
     layout_columns(col_widths = c(7, 5),
@@ -748,8 +748,8 @@ ui <- page_navbar(id = "nav",
       card(card_header("Historical layers (built for this project)"),
         tags$dl(
           tags$dt("Inventory scope (October 2026)"),
-          tags$dd(tags$b("The 1961\u20132002 directory series is used through its 13 complete editions only: 1965, 1966, 1967, 1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990 and 1992. "),
-                  "Twelve editions (1961, 1962, 1971, 1976, 1979, 1982, 1984, 1985, 1986, 1993, 1999, 2002) reached the project as partial scans that stop part-way through the geographic section, so they are set aside until CU Boulder Libraries supplies the missing pages: ",
+          tags$dd(tags$b("The 1961\u20132002 directory series is used through its 22 complete editions only: 1965, 1966, 1967, 1968, 1970, 1971, 1973, 1974, 1976, 1977, 1979, 1980, 1982, 1983, 1985, 1986, 1988, 1990, 1992, 1993, 1999 and 2002. "),
+                  "Three editions (1961, 1962, 1984) are partial scans that stop part-way through the geographic section or miss pages, so they are set aside until CU Boulder Libraries supplies the missing pages (the other nine editions once partial, 1971, 1976, 1979, 1982, 1985, 1986, 1993, 1999 and 2002, arrived as full scans on 16 December 2026): ",
                   "sites, firm histories, corridors, the census panels, the redlining comparisons, the site-fate parcel matches and the health models are all built from the complete editions (config/editions.json; the full-inventory files are kept in data/full_inventory/). ",
                   "Where an analysis needs 'firms of the decade' for 2000, 2010 or 2020 it uses the last complete decade, 1983\u20131992. The Data & downloads tab lists what every edition contains."),
           tags$dt("Historical hazardous sites, 1965\u20131992 (complete editions)"),
@@ -895,7 +895,7 @@ ui <- page_navbar(id = "nav",
            tags$small(class = "text-muted", tags$b("Before 1960: Colorado State Business Directory, 1871\u20131956. "), "34 editions (1871 Rocky Mountain Directory; 1875, 1877\u20131885, 1887\u201388, 1891\u201392, 1910\u20131917, 1920, 1927, 1929, 1932\u201333, 1935, 1939, 1941, 1943, 1950, 1956), ",
              "read from the full-volume scans in CU Boulder Libraries' digital collection. These are general business directories, not manufacturers' directories: every trade in every town is listed, so the pipeline keeps only the hazardous trades (smelters, reduction and sampling works, foundries, machine and boiler shops, chemical, paint, soap, powder and fertilizer works, refineries, tanneries, gas works and the like) by keyword, ",
              "places them at a street address only where modern numbering applies (Denver from 1891, larger cities from 1910) and otherwise at the town, and links firms across editions by name. The 'Download pre-1960 hazardous-trade firms' file above is that extraction. ",
-             tags$b("1961\u20132002: Directory of Colorado Manufacturers "), "(Business Research Division, CU Boulder), every listed manufacturer with its industry code, from page scans of the geographic section. Twelve of the 25 editions reached us as partial scans (the scan stops part-way through the alphabetical run of counties or cities); the table gives pages, listings and what is missing, and the Trends tab can be limited to the 13 complete editions."),
+             tags$b("1961\u20132002: Directory of Colorado Manufacturers "), "(Business Research Division, CU Boulder), every listed manufacturer with its industry code, from page scans of the geographic section. Three of the 25 editions (1961, 1962, 1984) are still partial scans (the scan stops part-way through the alphabetical run of counties or cities); the table gives pages, listings and what is missing, and the Trends tab can be limited to the 22 complete editions."),
            DT::dataTableOutput("t_edcov")),
       card(card_header("How reliable are the locations?"), unit_note("geocoded sites (points: address or approximate address) compared with independent points for the same address (state address points, EPA FRS coordinates); distances in metres"), uiOutput("geo_note"), tableOutput("valid"))))
   )

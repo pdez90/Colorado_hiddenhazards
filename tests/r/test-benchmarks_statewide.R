@@ -26,7 +26,7 @@ test_that("statewide county_region(): Arapahoe is Denver through the 1900 census
 
 test_that("statewide REG(): today's regions by county FIPS", {
   expect_equal(ES$REG(c("031", "005", "001", "041", "101", "013", "077", "999")), c("Denver", "Denver suburbs", "Denver suburbs", "Colorado Springs (El Paso)", "Pueblo", "Boulder, Larimer, Weld", "Grand Junction (Mesa)", "rest of Colorado"))
-  expect_equal(ES$per(c(1965, 1980, 1983, 1992)), c("1965-1980", "1965-1980", "1981-1992", "1981-1992"))
+  expect_equal(ES$per(c(1965, 1980, 1983, 1992, 1993, 2002)), c("1965-1980", "1965-1980", "1981-1992", "1981-1992", "1993-2002", "1993-2002"))
 })
 
 test_that("descriptive_sequences share_in(): share of each cell inside a layer", {

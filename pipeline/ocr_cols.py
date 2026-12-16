@@ -31,12 +31,14 @@ def cols_n(a,n):
         seg=prof[int(c-r):int(c+r)]
         out.append(int(c-r+np.argmin(seg)))
     return out
-NCOL=None
 def do(args):
-    img,outp,scale=args
+    """args: (page image, output stem, scale, ncol). ncol travels with each job: a module global set in __main__ does not
+    reach the worker processes where they are spawned rather than forked (macOS, Windows), and the page would then be cut
+    at auto-detected columns."""
+    img,outp,scale,ncol=args
     if os.path.exists(outp+'.txt'): return
     im=Image.open(img).convert('L')
-    a=np.array(im); cs=cols_n(a,NCOL) if NCOL else cols(a)
+    a=np.array(im); cs=cols_n(a,ncol) if ncol else cols(a)
     edges=[0]+cs+[a.shape[1]]
     texts=[]
     for k in range(len(edges)-1):
@@ -49,7 +51,9 @@ def do(args):
     open(outp+'.txt','w').write('\n'.join(texts))
 if __name__=='__main__':
     vol=sys.argv[1]; scale=float(sys.argv[2]) if len(sys.argv)>2 else 2.5
-    NCOL=int(sys.argv[3]) if len(sys.argv)>3 else None
+    ncol=int(sys.argv[3]) if len(sys.argv)>3 else None
+    nw=int(sys.argv[4]) if len(sys.argv)>4 else 2
     od=f'work/coltxt/{vol}'; os.makedirs(od,exist_ok=True)
-    jobs=[(p,f'{od}/'+os.path.basename(p)[:-4],scale) for p in sorted(glob.glob(f'work/img/{vol}/p*.png'))]
-    with ProcessPoolExecutor(2) as ex: list(ex.map(do,jobs))
+    jobs=[(p,f'{od}/'+os.path.basename(p)[:-4],scale,ncol) for p in sorted(glob.glob(f'work/img/{vol}/p*.png'))]
+    with ProcessPoolExecutor(nw) as ex: list(ex.map(do,jobs))
+    print(vol,'column OCR',len(jobs),'pages')

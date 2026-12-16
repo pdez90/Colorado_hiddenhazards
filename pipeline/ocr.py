@@ -1,6 +1,6 @@
 """OCR every directory page with Tesseract (word boxes as TSV) -> work/tsv/<volume>/pNNN.tsv.
 The 1999 edition (small type, three narrow columns) is OCR'd column by column -> work/coltxt/DCM_1999/.
-Run after extract.py. Tesseract 5.3.4 (eng, LSTM) was used for the published results.
+Run after extract.py and split_spreads.py (two-page spread volumes are cut into single pages first). Tesseract 5.3.4 (eng, LSTM) was used for the published results.
 
   python pipeline/ocr.py [n_workers]
 """
@@ -23,5 +23,5 @@ if __name__ == '__main__':
     with ThreadPoolExecutor(n) as ex: list(ex.map(ocr_page, imgs))
     for v, (_, _, mode) in VOLUMES.items():
         if mode == 'coltxt':
-            subprocess.run([sys.executable, 'pipeline/ocr_cols.py', v, '2.5', '3'], check=True)
+            subprocess.run([sys.executable, 'pipeline/ocr_cols.py', v, '2.5', '3', str(n)], check=True)
     print('ocr done')

@@ -174,7 +174,8 @@ IND[, source := ifelse(start >= 1960, "Directory of Colorado Manufacturers (haza
 # periods differ in length and number of editions, and the two sources are not comparable: per EDITION (mean firms listed in each edition
 # of the period, per km2) and the D/C ratio within each period are the comparable quantities; the change across the 1956/1965 source
 # switch is not interpretable as a change in siting.
-ed_years <- function(a, b) if (a >= 1960) intersect(c(1965:1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990, 1992), a:b) else sort(unique(as.integer(unlist(strsplit(as.character(hist$years), "[^0-9]+")))))[sort(unique(as.integer(unlist(strsplit(as.character(hist$years), "[^0-9]+"))))) %in% a:b]
+ED_OK <- as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)   # complete directory editions
+ed_years <- function(a, b) if (a >= 1960) intersect(ED_OK, a:b) else sort(unique(as.integer(unlist(strsplit(as.character(hist$years), "[^0-9]+")))))[sort(unique(as.integer(unlist(strsplit(as.character(hist$years), "[^0-9]+"))))) %in% a:b]
 SY <- fread("app/data/site_years.csv")
 in_ed <- function(a, b) rbindlist(lapply(ed_years(a, b), function(y) { if (a >= 1960) { f <- sp[sp$site_id %in% SY[year == y]$site_id, ] } else { yy <- strsplit(as.character(hp$years), "[^0-9]+"); f <- hp[vapply(yy, function(z) as.character(y) %in% z, TRUE), ] }
   if (!nrow(f)) return(NULL); data.table(edition = y, grade = side_of(f)) }))

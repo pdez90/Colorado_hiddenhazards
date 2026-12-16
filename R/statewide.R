@@ -1,7 +1,7 @@
 # Colorado beyond Denver: where hazardous industry was, who lived beside it, and the other graded cities.
 #   Rscript R/statewide.R      (after R/county_panel_1880_1940.R, R/app_census_layers.R and R/holc_covenants.R, which fetches the
 #                               Mapping Inequality crosswalk into work/holc)
-# Same rules as the Denver analysis: Frickel & Elliott hazardous sectors only; the 13 complete manufacturers' directory editions;
+# Same rules as the Denver analysis: Frickel & Elliott hazardous sectors only; the complete manufacturers' directory editions (config/editions.json);
 # street-located sites only; one population minimum (200); fixed sets of tracts for anything compared over time.
 #   1. Counties 1880-1940: share of the state's listed hazardous trades by region and census, and across counties the correlation of
 #      trades per 1,000 residents with the foreign-born, Hispanic and laborer shares (each census's own counties).
@@ -16,7 +16,7 @@
 # Outputs: data/results/statewide/*.csv and statewide_summary.md; copies in app/data.
 suppressPackageStartupMessages({ library(sf); library(data.table); library(sandwich); library(lmtest) })
 sf_use_s2(FALSE); UTM <- 26913; O <- "data/results/statewide"; A <- "app/data"; dir.create(O, showWarnings = FALSE, recursive = TRUE)
-ED_OK <- c(1965:1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990, 1992)
+ED_OK <- as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)   # complete directory editions
 REG <- function(fips3) fcase(fips3 == "031", "Denver", fips3 %in% c("001", "005", "014", "035", "059"), "Denver suburbs",
                              fips3 == "041", "Colorado Springs (El Paso)", fips3 == "101", "Pueblo", fips3 %in% c("013", "069", "123"), "Boulder, Larimer, Weld",
                              fips3 == "077", "Grand Junction (Mesa)", default = "rest of Colorado")
@@ -68,12 +68,12 @@ ar <- do.call(rbind, lapply(split(X, X$area_id), function(x) st_sf(area_id = x$a
 ar$km2 <- as.numeric(st_area(ar)) / 1e6
 pts <- st_transform(st_as_sf(unique(SY[, .(site_id, year, lon, lat)]), coords = c("lon", "lat"), crs = 4326), UTM)
 jn <- as.data.table(st_drop_geometry(st_join(pts, ar[, c("area_id", "city", "step")], left = FALSE)))
-per <- function(y) fifelse(y <= 1980, "1965-1980", "1981-1992")
+per <- function(y) fcase(y <= 1980, "1965-1980", y <= 1992, "1981-1992", default = "1993-2002")
 G4 <- as.data.table(st_drop_geometry(ar))[, .(areas = .N, km2 = sum(km2)), by = .(city, step)]
 F4 <- jn[, .(listings = .N), by = .(city, step, period = per(year))]
-ne <- c("1965-1980" = 9, "1981-1992" = 4)
+ne <- table(per(ED_OK))   # complete editions per period
 R4 <- merge(G4, F4, by = c("city", "step"), all.x = TRUE)[is.na(listings), `:=`(listings = 0L, period = "1965-1980")]
-R4 <- R4[, .(areas, km2 = round(km2, 2), period, firms_per_km2_per_edition = round(listings / ne[period] / km2, 3)), by = .(city, step)]
+R4 <- R4[, .(areas, km2 = round(km2, 2), period, firms_per_km2_per_edition = round(listings / as.numeric(ne[period]) / km2, 3)), by = .(city, step)]
 R4 <- dcast(R4, city + step + areas + km2 ~ period, value.var = "firms_per_km2_per_edition", fill = 0)
 fwrite(R4, file.path(O, "graded_cities_firm_density.csv"))
 xw <- as.data.table(st_drop_geometry(X))[, .(share = sum(pct_tract)), by = .(GEOID = GEOID10, city, step)]

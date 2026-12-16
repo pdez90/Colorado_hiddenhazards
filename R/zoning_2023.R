@@ -23,7 +23,7 @@ suppressPackageStartupMessages({ library(sf); library(data.table) })
 sf_use_s2(FALSE); UTM <- 26913; O <- "data/results/zoning_2023"; A <- "app/data"; dir.create(O, showWarnings = FALSE, recursive = TRUE)
 SHP <- "work/zoning_2023/ALL_DenverMSA_10.3.23.shp"
 if (!file.exists(SHP)) stop("Place the 2023 Denver-metro zoning shapefile in work/zoning_2023/ (see the header).")
-ED_OK <- c(1965:1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990, 1992)
+ED_OK <- as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)   # complete directory editions
 CATS <- c("Industrial (housing not allowed)", "Industrial mixed use (housing allowed)", "Mixed use with housing", "Residential", "Commercial", "Open space, civic, other")
 cat_of <- function(g, code) factor(fcase(grepl("^(I-MX|M-IMX)", code), CATS[2], g == "Industrial", CATS[1],
                                          grepl("^(DIA|CMP-|H-[12]|P-1)", code), CATS[6],   # airport, campus, hospital, parking districts (as R/zoning_over_time.R)
@@ -80,7 +80,7 @@ SS[, series := "Hazardous-sector manufacturers 1965-1992"]; HH[, series := "Haza
 B <- rbind(SS[, .(series, where, zone2023)], HH[, .(series, where, zone2023)])
 R3 <- rbind(pct_tab(B, c("series", "where")), pct_tab(B[, where := "Study area"], c("series", "where")))[n >= 20][order(series, where)]
 fwrite(R3, file.path(O, "sites_by_zoning_2023.csv"))
-SS[, last_decade := fcase(last_listed <= 1970, "1965-1970", last_listed <= 1980, "1971-1980", default = "1981-1992")]
+SS[, last_decade := fcase(last_listed <= 1970, "1965-1970", last_listed <= 1980, "1971-1980", last_listed <= 1992, "1981-1992", default = "1993-2002")]
 R3b <- pct_tab(SS, "last_decade")[order(last_decade)]; fwrite(R3b, file.path(O, "sites_by_zoning_2023_last_listed.csv"))
 # ---------------------------------------------------------------- tracts
 core <- tr[tr$core, "GEOID"]

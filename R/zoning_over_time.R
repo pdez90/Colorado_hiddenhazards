@@ -106,7 +106,7 @@ R3 <- rbind(R3a[, .(part = "zoned today", group = cat, km2, pct)], R3b[, .(part 
 R3 <- rbind(data.table(part = "1929 industrial land in Denver County", group = "all", km2 = round(i29_km2, 2), pct = 100), R3)
 fwrite(R3, file.path(O, "zoning_1929_industrial_fate.csv")); print(R3)
 # ---------------------------------------------------------------- 4. sites
-ED_OK <- c(1965:1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990, 1992)
+ED_OK <- as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)   # complete directory editions
 S <- fread(file.path(A, "sites.csv"), colClasses = c(GEOID = "character"))[fe_hazard %in% c(TRUE, "True") & geo_level %in% c("address", "address_approx") & !is.na(lat)]
 S <- S[site_id %in% fread(file.path(A, "site_years.csv"))[year %in% ED_OK, site_id]]
 Hs <- fread(file.path(A, "historical_sites.csv"), colClasses = c(GEOID = "character"))[fe_hazard %in% c(TRUE, "True") & precision != "town" & !is.na(lat)]

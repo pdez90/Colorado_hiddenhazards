@@ -50,16 +50,17 @@ def test_edition_config_partitions_the_volume_table(CFG):
     """Catches an edition added to volumes.py but missing from (or listed twice in) config/editions.json."""
     years = {y for _, y in _volumes()}
     c, p = set(CFG['complete_editions']), set(CFG['partial_editions'])
-    assert not (c & p) and (c | p) == years and len(c) == 13 and len(p) == 12
+    assert not (c & p) and (c | p) == years and len(c) == 22 and len(p) == 3
 
 
 def test_readme_names_the_configured_editions(CFG):
     """Catches README's lists of complete / partial editions drifting from config/editions.json."""
     txt = (ROOT / 'README.md').read_text()
-    m = re.search(r"\*\*13 complete editions\*\* only — ([\d, \n]+)\. The other twelve \(([\d, \n]+)\)", txt)
+    m = re.search(r"\*\*(\d+) complete editions\*\* only — ([\d, \n]+)\. The other (?:\w+) \(([\d, \n]+)\)", txt)
     assert m, 'README scope sentence not found'
     ints = lambda s: sorted(int(x) for x in re.findall(r'\d{4}', s))
-    assert ints(m.group(1)) == sorted(CFG['complete_editions']) and ints(m.group(2)) == sorted(CFG['partial_editions'])
+    assert int(m.group(1)) == len(CFG['complete_editions'])
+    assert ints(m.group(2)) == sorted(CFG['complete_editions']) and ints(m.group(3)) == sorted(CFG['partial_editions'])
 
 
 def test_published_files_hold_exactly_the_complete_editions(L, BY, CFG):

@@ -37,7 +37,7 @@ TRACT_WIN = {1950: (1941, 1950), 1960: (1951, 1960), 1970: (1961, 1970), 1980: (
              2000: (1983, 1992), 2010: (1983, 1992), 2020: (1983, 1992)}
 PANEL_WIN = {1940: (1931, 1940), **TRACT_WIN}
 TRACT_MEAS = ["p_white", "p_black", "p_hisp", "p_fb", "p_pov", "p_owner", "mval_2020", "mrent_2020"]
-COMPLETE_EDITIONS = [1965, 1966, 1967, 1968, 1970, 1973, 1974, 1977, 1980, 1983, 1988, 1990, 1992]
+COMPLETE_EDITIONS = json.load(open(ROOT / 'config' / 'editions.json'))['complete_editions']   # the complete directory editions
 
 
 # ------------------------------------------------------------------------------------------------ helpers

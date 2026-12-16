@@ -174,7 +174,7 @@ main <- function() {
   pt <- P[, .N, by = tier][, pct := round(100 * N / sum(N), 1)][order(-N)]
   pb <- P[, .N, by = band][, pct := round(100 * N / sum(N), 1)][order(band)]
   out <- c("# Known vs hidden: sensitivity to the inventory-matching rule", "",
-           sprintf("%s F&E hazardous-sector sites (13 complete editions, 1965-1992). A site is hidden when no inventory record is linked to it under the rule.", fmt(f$n_sites[1], 0)), "",
+           sprintf("%s F&E hazardous-sector sites (%d complete editions, %d-%d). A site is hidden when no inventory record is linked to it under the rule.", fmt(f$n_sites[1], 0), length(as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)), min(as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)), max(as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions))), "",
            md_table(T1), "",
            sprintf("Under the published rule %s F&E sites are known through a nearby record only (%s%% of known F&E sites). The nearest such record is:",
                    fmt(nrow(P), 0), fmt(100 * nrow(P) / (f$n_sites[1] - f[rule == "published", n_hidden]))),
