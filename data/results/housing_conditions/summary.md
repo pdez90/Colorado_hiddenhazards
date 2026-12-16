@@ -103,10 +103,10 @@
 | 1938 HOLC grade | C | 11069 | 60221 | 52613 | 0.32 | 7.84 | 6.1 | 27.4 |
 | 1938 HOLC grade | D | 6194 | 41899 | 38458 | 0.20 | 7.94 | 5.1 | 28.7 |
 | 1938 HOLC grade | B | 2517 | 5840 | 4974 | 0.23 | 6.24 | 2.8 | 22.8 |
-| Historical sites | Within 400 m of a hidden site | 8901 | 81264 | 72835 | 0.22 | 7.96 | 5.5 | 27.7 |
-| Historical sites | Within 400 m of a known site | 10309 | 100728 | 91959 | 0.19 | 7.80 | 5.6 | 28.1 |
+| Historical sites | Within 400 m of a hidden site | 13341 | 106865 | 94665 | 0.22 | 7.82 | 5.1 | 26.9 |
+| Historical sites | Within 400 m of a known site | 13021 | 128250 | 115814 | 0.23 | 8.30 | 6.2 | 28.7 |
 | Historical sites | Within 400 m of a pre-1960 hazardous trade | 6344 | 80662 | 72122 | 0.18 | 8.14 | 6.8 | 29.0 |
-| Historical sites | More than 400 m from any | 21593 | 123410 | 103003 | 0.30 | 6.49 | 4.4 | 22.5 |
+| Historical sites | More than 400 m from any | 17198 | 95591 | 79125 | 0.27 | 5.98 | 4.1 | 21.6 |
 | All rental buildings | all | 37729 | 256469 | 222931 | 0.25 | 7.07 | 4.9 | 24.8 |
 
 ## Largest 1% of owners
@@ -148,24 +148,24 @@ Tract data: Eviction Lab full tract file (not the validated subset); years limit
 
 | model | term | estimate | se | p | tracts |
 |---|---|---|---|---|---|
-| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | pct_rental_owner_100plus | 0.085 | 0.012 | 9.24e-11 | 142 |
-| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | p_black | 0.195 | 0.034 | 5.03e-08 | 142 |
-| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | p_hisp | 0.107 | 0.018 | 1.44e-08 | 142 |
-| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | p_pov | -0.109 | 0.038 | 5.12e-03 | 142 |
-| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | any_hidden | -0.011 | 0.536 | 9.83e-01 | 142 |
-| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | any_known | -1.757 | 0.542 | 1.49e-03 | 142 |
-| Filing rate on share of rental units held by companies | pct_rental_company | 0.108 | 0.018 | 1.09e-08 | 142 |
-| Filing rate on share of rental units held by companies | p_black | 0.213 | 0.040 | 4.12e-07 | 142 |
-| Filing rate on share of rental units held by companies | p_hisp | 0.094 | 0.017 | 1.60e-07 | 142 |
-| Filing rate on share of rental units held by companies | p_pov | -0.046 | 0.042 | 2.75e-01 | 142 |
-| Filing rate on share of rental units held by companies | any_hidden | 0.143 | 0.575 | 8.05e-01 | 142 |
-| Filing rate on share of rental units held by companies | any_known | -1.279 | 0.549 | 2.13e-02 | 142 |
-| Filing rate on share of rental units with an out-of-state owner | pct_rental_out_of_state | 0.080 | 0.018 | 2.55e-05 | 142 |
-| Filing rate on share of rental units with an out-of-state owner | p_black | 0.208 | 0.041 | 1.03e-06 | 142 |
-| Filing rate on share of rental units with an out-of-state owner | p_hisp | 0.085 | 0.014 | 1.70e-08 | 142 |
-| Filing rate on share of rental units with an out-of-state owner | p_pov | -0.023 | 0.035 | 5.09e-01 | 142 |
-| Filing rate on share of rental units with an out-of-state owner | any_hidden | 0.301 | 0.556 | 5.89e-01 | 142 |
-| Filing rate on share of rental units with an out-of-state owner | any_known | -1.247 | 0.563 | 2.83e-02 | 142 |
+| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | pct_rental_owner_100plus | 0.083 | 0.012 | 9.00e-11 | 142 |
+| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | p_black | 0.201 | 0.035 | 7.37e-08 | 142 |
+| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | p_hisp | 0.107 | 0.018 | 1.32e-08 | 142 |
+| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | p_pov | -0.116 | 0.039 | 3.19e-03 | 142 |
+| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | any_hidden | -0.061 | 0.453 | 8.93e-01 | 142 |
+| Filing rate (% of renter households per year) on share of rental units held by owners of 100+ units | any_known | -1.689 | 0.531 | 1.82e-03 | 142 |
+| Filing rate on share of rental units held by companies | pct_rental_company | 0.110 | 0.017 | 2.38e-09 | 142 |
+| Filing rate on share of rental units held by companies | p_black | 0.212 | 0.039 | 3.45e-07 | 142 |
+| Filing rate on share of rental units held by companies | p_hisp | 0.096 | 0.016 | 3.46e-08 | 142 |
+| Filing rate on share of rental units held by companies | p_pov | -0.045 | 0.041 | 2.73e-01 | 142 |
+| Filing rate on share of rental units held by companies | any_hidden | 0.214 | 0.514 | 6.77e-01 | 142 |
+| Filing rate on share of rental units held by companies | any_known | -1.650 | 0.577 | 4.93e-03 | 142 |
+| Filing rate on share of rental units with an out-of-state owner | pct_rental_out_of_state | 0.081 | 0.018 | 1.86e-05 | 142 |
+| Filing rate on share of rental units with an out-of-state owner | p_black | 0.207 | 0.039 | 3.87e-07 | 142 |
+| Filing rate on share of rental units with an out-of-state owner | p_hisp | 0.087 | 0.014 | 1.33e-08 | 142 |
+| Filing rate on share of rental units with an out-of-state owner | p_pov | -0.024 | 0.035 | 4.91e-01 | 142 |
+| Filing rate on share of rental units with an out-of-state owner | any_hidden | 0.079 | 0.505 | 8.75e-01 | 142 |
+| Filing rate on share of rental units with an out-of-state owner | any_known | -1.351 | 0.561 | 1.74e-02 | 142 |
 
 ## Denver County eviction filings (Eviction Lab)
 

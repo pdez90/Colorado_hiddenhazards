@@ -4,23 +4,23 @@
 
 | year | CBP manufacturing estab. | directory manufacturers | ratio | CBP hazardous-sector estab. | directory hazardous | ratio |
 |---|---|---|---|---|---|---|
-| 1976 | 3,071 | 1,861 | 0.61 | 1,026 |   799 | 0.78 |
-| 1977 | 3,438 | 3,366 | 0.98 | 1,146 | 1,271 | 1.11 |
-| 1979 | 3,414 | 2,088 | 0.61 | 1,148 |   824 | 0.72 |
+| 1976 | 3,071 | 3,381 | 1.10 | 1,026 | 1,286 | 1.25 |
+| 1977 | 3,438 | 3,364 | 0.98 | 1,146 | 1,272 | 1.11 |
+| 1979 | 3,414 | 3,449 | 1.01 | 1,148 | 1,296 | 1.13 |
 | 1980 | 3,453 | 3,808 | 1.10 | 1,175 | 1,398 | 1.19 |
-| 1982 | 3,797 | 2,305 | 0.61 | 1,319 |   948 | 0.72 |
-| 1983 | 4,159 | 4,258 | 1.02 | 1,417 | 1,609 | 1.14 |
-| 1984 | 4,339 | 2,172 | 0.50 | 1,429 |   860 | 0.60 |
-| 1985 | 4,388 | 1,708 | 0.39 | 1,411 |   637 | 0.45 |
-| 1986 | 4,390 | 3,089 | 0.70 | 1,386 | 1,228 | 0.89 |
+| 1982 | 3,797 | 3,925 | 1.03 | 1,319 | 1,497 | 1.13 |
+| 1983 | 4,159 | 4,261 | 1.02 | 1,417 | 1,615 | 1.14 |
+| 1984 | 4,339 | 2,173 | 0.50 | 1,429 |   857 | 0.60 |
+| 1985 | 4,388 | 3,519 | 0.80 | 1,411 | 1,373 | 0.97 |
+| 1986 | 4,390 | 4,474 | 1.02 | 1,386 | 1,709 | 1.23 |
 | 1988 | 4,551 | 3,569 | 0.78 | 1,436 | 1,346 | 0.94 |
 | 1990 | 4,878 | 4,195 | 0.86 | 1,536 | 1,562 | 1.02 |
-| 1992 | 5,226 | 3,311 | 0.63 | 1,630 | 1,220 | 0.75 |
-| 1993 | 5,385 | 1,888 | 0.35 | 1,694 |   780 | 0.46 |
-| 1999 | 5,425 | 2,280 | 0.42 | 1,749 |   910 | 0.52 |
-| 2002 | 5,250 | 2,134 | 0.41 | 1,698 |   785 | 0.46 |
+| 1992 | 5,226 | 3,310 | 0.63 | 1,630 | 1,219 | 0.75 |
+| 1993 | 5,385 | 3,858 | 0.72 | 1,694 | 1,516 | 0.89 |
+| 1999 | 5,425 | 4,172 | 0.77 | 1,749 | 1,581 | 0.90 |
+| 2002 | 5,250 | 4,400 | 0.84 | 1,698 | 1,588 | 0.94 |
 
-County-level agreement across 15 editions and 63 counties: r = 0.84 (log manufacturers), 0.88 (log hazardous sectors); median directory/CBP ratio 0.80 (Denver 0.96).
+County-level agreement across 15 editions and 64 counties: r = 0.93 (log manufacturers), 0.94 (log hazardous sectors); median directory/CBP ratio 0.93 (Denver 0.96).
 
 CBP counts every employer establishment with a payroll (from administrative records); the directory lists firms that answered the publisher's questionnaire or were
 copied from other lists, so it undercounts the smallest establishments and the ratio is a coverage rate. CBP has no addresses: it cannot replace the directory for siting.

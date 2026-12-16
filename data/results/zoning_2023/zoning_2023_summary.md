@@ -23,24 +23,25 @@ Source: Denver-metro zoning, 3 Oct 2023, compiled by C. Makarewicz (CU Denver) f
 | Industrial B |  3.77 | 61.0 |  2.2 |  1.8 | 11.5 | 0.0 | 23.5 |
 
 ## Hazardous sites by 2023 zoning (% of sites)
-Sites in the study area that fall in no 2023 polygon (mostly suburban street geocodes on unzoned right-of-way) take the nearest polygon within 50 m: 52 of 1385 1965-92 sites and 0 of 383 pre-1960 trades; 0 and 0 remain unmatched and are left out.
+Sites in the study area that fall in no 2023 polygon (mostly suburban street geocodes on unzoned right-of-way) take the nearest polygon within 50 m: 70 of 1884 1965-92 sites and 0 of 383 pre-1960 trades; 1 and 0 remain unmatched and are left out.
 
 | series | where | n | Industrial (housing not allowed) | Industrial mixed use (housing allowed) | Mixed use with housing | Residential | Commercial | Open space, civic, other |
 |---|---|---|---|---|---|---|---|---
 |
-| Hazardous trades before 1960 (street level) | Denver County |  378 |  4.8 |  8.7 | 73.3 | 5.6 | 0.3 | 7.4 |
-| Hazardous trades before 1960 (street level) | Study area |  383 |  5.5 |  8.6 | 72.8 | 5.5 | 0.3 | 7.3 |
-| Hazardous-sector manufacturers 1965-1992 | Denver County |  969 | 43.3 | 16.0 | 29.9 | 7.4 | 0.3 | 3.0 |
-| Hazardous-sector manufacturers 1965-1992 | Study area | 1385 | 51.8 | 11.2 | 25.1 | 7.8 | 1.6 | 2.5 |
-| Hazardous-sector manufacturers 1965-1992 | Suburban study tracts |  416 | 71.4 |  0.0 | 13.9 | 8.7 | 4.6 | 1.4 |
+| Hazardous trades before 1960 (street level) | Denver County |  378 |  4.8 |  8.7 | 73.3 |  5.6 | 0.3 | 7.4 |
+| Hazardous trades before 1960 (street level) | Study area |  383 |  5.5 |  8.6 | 72.8 |  5.5 | 0.3 | 7.3 |
+| Hazardous-sector manufacturers 1965-1992 | Denver County | 1332 | 40.3 | 15.1 | 30.2 | 10.6 | 0.4 | 3.5 |
+| Hazardous-sector manufacturers 1965-1992 | Study area | 1883 | 47.8 | 10.7 | 25.8 | 11.0 | 1.9 | 2.8 |
+| Hazardous-sector manufacturers 1965-1992 | Suburban study tracts |  551 | 66.1 |  0.0 | 15.2 | 12.2 | 5.4 | 1.1 |
 
 ## 1965-92 sites by the decade last listed
 | last_decade | n | Industrial (housing not allowed) | Industrial mixed use (housing allowed) | Mixed use with housing | Residential | Commercial | Open space, civic, other |
 |---|---|---|---|---|---|---|---
 |
-| 1965-1970 | 210 | 27.1 | 13.3 | 41.4 | 11.0 | 2.4 | 4.8 |
-| 1971-1980 | 366 | 42.3 |  9.8 | 32.0 |  9.6 | 2.7 | 3.6 |
-| 1981-1992 | 809 | 62.4 | 11.2 | 17.8 |  6.2 | 0.9 | 1.5 |
+| 1965-1970 | 154 | 23.4 | 14.3 | 42.2 | 12.3 | 2.6 | 5.2 |
+| 1971-1980 | 363 | 34.2 |  9.9 | 35.8 | 12.9 | 2.8 | 4.4 |
+| 1981-1992 | 591 | 48.9 |  9.1 | 24.0 | 13.9 | 1.4 | 2.7 |
+| 1993-2002 | 775 | 58.3 | 11.5 | 19.2 |  7.7 | 1.7 | 1.5 |
 
 ## 2020 composition by the tract's 2023 industrial share (population-weighted means)
 | group | tracts | residents | pct_hispanic | pct_black | pct_white | pct_foreign_born | pct_poverty | pct_owner_occupied |
