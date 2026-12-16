@@ -50,3 +50,18 @@ done). Do not open any code. Validate before finishing: same number of rows and 
 hazardous in {yes,no,''}; every `no` and every fix has a note.
 Final message (under 120 words): counts per verdict, counts of hazardous yes/no, and any systematic pattern (a whole page misread, a
 volume whose codes are offset, etc.).
+
+## 16 December 2026: the nine editions added from the full scans
+
+The same review was carried out for every hazardous-sector listing of the nine editions added on 16 December 2026 (1971, 1976, 1979,
+1982, 1985, 1986, 1993, 1999, 2002): 13,606 listings, read against 991 page images in 112 chunks of at most 130 rows (a page never
+split), each page shown as four overlapping tiles. The rows are appended after the 10,586 rows of the first review, which are
+unchanged; the key is the same (volume, page, and the name and street as read before the review). Adjustments to the instructions:
+
+- 1985 and 1986 print entries under town headings, but those listings are placed by their ZIP: city_fix is left empty there, and a
+  wrong parsed ZIP is given with the printed town in the note (the file has no ZIP field).
+- 1999 prints NAICS codes, some of 5 digits; they are recorded as printed (as in 2002), and the pipeline accepts 5- and 6-digit codes.
+- Sixteen doubtful rows (matches inferred from codes or position, town questions, a possible home address) were decided again from
+  the images by a second reviewer; the three disagreements replace the first reading.
+- A blind re-check of 150 of these listings by reviewers who did not do the first pass is in
+  data/results/scan_review_check_2026-12-16.csv.

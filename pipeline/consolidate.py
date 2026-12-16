@@ -286,7 +286,7 @@ SCAN_REVIEW = 'data/raw/dcm_scan_review.csv'
 def apply_scan_review(df, path=SCAN_REVIEW):
     """The hand review of every hazardous-sector listing against the page scans (14 Nov 2026; key: volume, page and the name and
     street as parsed). not_listing rows are dropped; name_fix / street_fix / city_fix replace the parsed field; sic_printed (the
-    codes printed for the firm) replaces the codes (sic_source 'directory', or 'naics' in 2002, mapped as in assign_sic); a 'no'
+    codes printed for the firm) replaces the codes (sic_source 'directory', or 'naics' in 1999 and 2002, mapped as in assign_sic); a 'no'
     verdict on an edition that prints no codes removes the hazardous codes. not_found rows are left as parsed. Returns df."""
     if not os.path.exists(path): df['name_parsed'] = df['name']; return df
     R = pd.read_csv(path, dtype=str, keep_default_na=False)
@@ -328,11 +328,11 @@ def apply_scan_review(df, path=SCAN_REVIEW):
         if r.city_fix: df.at[i, 'city_ctx'] = r.city_fix
         codes = [c.strip() for c in r.sic_printed.split(';') if c.strip()]
         if codes:
-            sic = [c for c in codes if len(c) == 4] + sic_from_naics([c for c in codes if len(c) == 6])
+            sic = [c for c in codes if len(c) == 4] + sic_from_naics([c for c in codes if len(c) in (5, 6)])   # 1999 prints 5- and 6-digit NAICS
             # the codes read from the page are the directory's printed codes: the source stays 'directory' ('naics' in 2002), so a
             # reviewed listing counts as printed evidence downstream; the printed descriptions are kept when the codes did not change
             if sic != list(df.at[i, 'sic']): df.at[i, 'sic'] = sic; df.at[i, 'sic_desc'] = []
-            df.at[i, 'sic_source'] = 'naics' if any(len(c) == 6 for c in codes) else 'directory'
+            df.at[i, 'sic_source'] = 'naics' if any(len(c) in (5, 6) for c in codes) else 'directory'
         elif r.hazardous == 'no':
             df.at[i, 'sic'] = [c for c in df.at[i, 'sic'] if c[:2] not in FE_MAJOR]
             if not df.at[i, 'sic']: df.at[i, 'sic_source'] = ''
