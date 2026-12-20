@@ -195,7 +195,7 @@ def test_full_inventory_internally_consistent():
     bad = [sid for sid, (mn, mx) in yrs.items() if sid in m.index and (int(m.at[sid, "first_year"]), int(m.at[sid, "last_year"])) != (mn, mx)]
     assert not bad, bad[:5]
     assert not ((s.fe_hazard == "FALSE") & (s.ext_hazard == "FALSE")).any()
-    assert len(L) == 91229   # all 25 editions after the 16 December 2026 rebuild (nine editions rescanned in full; 2002 read in four columns)
+    assert len(L) == 91131   # all 25 editions after the 16 December 2026 rebuild (nine editions rescanned in full; 2002 read in four columns) and their scan review (98 not listings dropped)
     by = sorted((fi / "by_year").glob("*.csv"))
     assert len(by) == 25
 

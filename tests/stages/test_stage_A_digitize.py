@@ -182,9 +182,13 @@ def test_printed_codes_are_mining_or_manufacturing_codes(L):
     """Catches OCR-garbled printed codes: a printed SIC must be mining (10-14), manufacturing (20-39) or 73 (software), <=0.5% otherwise."""
     ok = {str(i) for i in list(range(10, 15)) + list(range(20, 40))} | {'73'}
     d = L[L.sic_source == 'directory']
+    # codes read off the page in the scan review are printed codes, not OCR: 1993 prints engineering and testing services (8711, 8734)
+    # beside the manufacturing codes of some firms
+    rv = pd.read_csv(ROOT / 'data' / 'raw' / 'dcm_scan_review.csv', dtype=str, keep_default_na=False)
+    seen = {(y, c) for y, s in zip(rv.year, rv.sic_printed) for c in s.split(';') if c}
     bad = {}
     for y, g in d.groupby('year'):
-        cs = [c for s in g.sic for c in s.split(';') if c]
+        cs = [c for s in g.sic for c in s.split(';') if c and (str(y), c) not in seen]
         share = np.mean([c[:2] not in ok for c in cs])
         if share > 0.005: bad[y] = round(float(share), 4)
     assert not bad, bad
@@ -289,14 +293,21 @@ def test_parsed_volumes_all_reach_records_pkl_in_order():
     R = pd.read_pickle(WORK / 'inv' / 'records.pkl')
     rv = _csv(ROOT / 'data' / 'raw' / 'dcm_scan_review.csv')
     nl = rv[rv.verdict == 'not_listing']
-    gone = {(v, int(float(p)), n.strip()) for v, p, n in zip(nl.vol, nl.page, nl['name'])}
+    # one dropped line per not_listing row, the first line in page order with its key (as consolidate.apply_scan_review pops them):
+    # two lines of a page can share a junk name ('AVE' twice on 1985 p.61, one of them not a listing)
+    gone = collections.Counter((v, int(float(p)), n.strip(), s.strip()) for v, p, n, s in zip(nl.vol, nl.page, nl['name'], nl.street))
     vols = dict(_volumes())
     assert {os.path.basename(f)[:-6] for f in glob.glob(str(WORK / 'parsed' / '*.jsonl'))} == set(vols)
     n = 0
     for f in sorted(glob.glob(str(WORK / 'parsed' / '*.jsonl'))):
         v = os.path.basename(f)[:-6]
         rows = [json.loads(l) for l in open(f)]
-        rows = [r for r in rows if (v, int(r.get('page')), (r.get('name') or '').replace('"', '').strip()) not in gone]
+        kept = []
+        for r in rows:
+            k = (v, int(r.get('page')), (r.get('name') or '').replace('"', '').strip(), (r.get('street') or '').replace('"', '').strip())
+            if gone[k] > 0: gone[k] -= 1
+            else: kept.append(r)
+        rows = kept
         seg = R.iloc[n:n + len(rows)]
         assert (seg.vol == v).all() and (seg.year == vols[v]).all(), v
         assert [(r.get('name') or '').replace('"', '').strip() for r in rows] == seg.name_parsed.fillna('').tolist(), v

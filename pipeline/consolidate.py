@@ -323,9 +323,10 @@ def apply_scan_review(df, path=SCAN_REVIEW):
         if r is None: continue
         if r.verdict == 'not_listing': drop.append(i); continue
         if r.verdict == 'not_found': continue
-        if r.name_fix: df.at[i, 'name'] = r.name_fix
-        if r.street_fix: df.at[i, 'street'] = r.street_fix
-        if r.city_fix: df.at[i, 'city_ctx'] = r.city_fix
+        q = lambda s: s.replace('"', '').strip()                 # a fix is written as printed; quotes never reach the exports (strip_quotes)
+        if r.name_fix: df.at[i, 'name'] = q(r.name_fix)
+        if r.street_fix: df.at[i, 'street'] = q(r.street_fix)
+        if r.city_fix: df.at[i, 'city_ctx'] = q(r.city_fix)
         codes = [c.strip() for c in r.sic_printed.split(';') if c.strip()]
         if codes:
             sic = [c for c in codes if len(c) == 4] + sic_from_naics([c for c in codes if len(c) in (5, 6)])   # 1999 prints 5- and 6-digit NAICS

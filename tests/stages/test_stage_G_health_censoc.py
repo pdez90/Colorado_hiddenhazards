@@ -590,7 +590,7 @@ def test_placebo_is_manufacturers_sic_20_39_away_from_hazardous_sites():
     for f in ["build_exposures.R", "mortality_bg.R", "mortality_block.R"]:
         assert re.search(r"%between% c\(20L, 39L\)", rsrc(f)), f
     P = _placebo_points(True)
-    assert 2000 < len(P) < 3500                                      # 2,697 points at commit 2a2610e
+    assert 2000 < len(P) < 4000                                      # 2,697 points at commit 2a2610e; 3,502 after the 22-edition scan review
     assert pd.to_numeric(P.sic.str[:2]).between(20, 39).all() and not (P.fe_hazard | P.ext_hazard).any()
 
 
