@@ -26,12 +26,12 @@
 | Numident (men and women, deaths 1988-2005) | M3: + 1940 ED fixed effects | Placebo: commercial land within 250 m, 1937 (per 10 points) | -0.018 | -0.13 to 0.09 | 7.46e-01 | 13376 |
 | Numident (men and women, deaths 1988-2005) | M1: birth year (and sex) only | 1929 industrial district | -0.065 | -0.48 to 0.35 | 7.60e-01 | 13376 |
 | Numident (men and women, deaths 1988-2005) | M2: + 1940 person and household controls | 1929 industrial district | 0.088 | -0.33 to 0.51 | 6.82e-01 | 13376 |
-| Numident (men and women, deaths 1988-2005) | M1: birth year (and sex) only | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | -0.139 | -0.24 to -0.04 | 4.73e-03 | 13376 |
-| Numident (men and women, deaths 1988-2005) | M2: + 1940 person and household controls | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | -0.070 | -0.17 to 0.03 | 1.86e-01 | 13376 |
-| Numident (men and women, deaths 1988-2005) | M3: + 1940 ED fixed effects | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | -0.004 | -0.52 to 0.51 | 9.89e-01 | 13376 |
-| Numident (men and women, deaths 1988-2005) | M1: birth year (and sex) only | Later (1965-92) manufacturers on an inventory, kernel (per SD) | -0.102 | -0.20 to -0.01 | 3.72e-02 | 13376 |
-| Numident (men and women, deaths 1988-2005) | M2: + 1940 person and household controls | Later (1965-92) manufacturers on an inventory, kernel (per SD) | 0.004 | -0.11 to 0.12 | 9.40e-01 | 13376 |
-| Numident (men and women, deaths 1988-2005) | M3: + 1940 ED fixed effects | Later (1965-92) manufacturers on an inventory, kernel (per SD) | 0.371 | -0.11 to 0.85 | 1.34e-01 | 13376 |
+| Numident (men and women, deaths 1988-2005) | M1: birth year (and sex) only | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | -0.125 | -0.22 to -0.03 | 1.42e-02 | 13376 |
+| Numident (men and women, deaths 1988-2005) | M2: + 1940 person and household controls | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | -0.049 | -0.16 to 0.06 | 3.78e-01 | 13376 |
+| Numident (men and women, deaths 1988-2005) | M3: + 1940 ED fixed effects | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | 0.012 | -0.42 to 0.45 | 9.58e-01 | 13376 |
+| Numident (men and women, deaths 1988-2005) | M1: birth year (and sex) only | Later (1965-92) manufacturers on an inventory, kernel (per SD) | -0.103 | -0.20 to -0.01 | 3.50e-02 | 13376 |
+| Numident (men and women, deaths 1988-2005) | M2: + 1940 person and household controls | Later (1965-92) manufacturers on an inventory, kernel (per SD) | 0.003 | -0.12 to 0.12 | 9.60e-01 | 13376 |
+| Numident (men and women, deaths 1988-2005) | M3: + 1940 ED fixed effects | Later (1965-92) manufacturers on an inventory, kernel (per SD) | 0.311 | -0.17 to 0.79 | 2.00e-01 | 13376 |
 | Numident (men and women, deaths 1988-2005) | M1: birth year (and sex) only | HOLC grade D (vs A/B) | -0.460 | -0.75 to -0.17 | 1.69e-03 | 13376 |
 | Numident (men and women, deaths 1988-2005) | M2: + 1940 person and household controls | HOLC grade D (vs A/B) | -0.262 | -0.64 to 0.11 | 1.69e-01 | 13376 |
 | Numident (men and women, deaths 1988-2005) | M2 joint | Hazardous trades kernel, with industrial and commercial land | -0.008 | -0.16 to 0.14 | 9.12e-01 | 13376 |
@@ -50,12 +50,12 @@
 | DMF (men, deaths 1975 on) | M3: + 1940 ED fixed effects | Placebo: commercial land within 250 m, 1937 (per 10 points) | 0.027 | -0.21 to 0.27 | 8.26e-01 | 8390 |
 | DMF (men, deaths 1975 on) | M1: birth year (and sex) only | 1929 industrial district | -1.289 | -2.14 to -0.43 | 3.15e-03 | 8390 |
 | DMF (men, deaths 1975 on) | M2: + 1940 person and household controls | 1929 industrial district | -0.720 | -1.56 to 0.12 | 9.18e-02 | 8390 |
-| DMF (men, deaths 1975 on) | M1: birth year (and sex) only | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | -0.319 | -0.65 to 0.01 | 6.09e-02 | 8390 |
-| DMF (men, deaths 1975 on) | M2: + 1940 person and household controls | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | -0.033 | -0.39 to 0.33 | 8.56e-01 | 8390 |
-| DMF (men, deaths 1975 on) | M3: + 1940 ED fixed effects | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | 0.093 | -1.06 to 1.25 | 8.75e-01 | 8390 |
-| DMF (men, deaths 1975 on) | M1: birth year (and sex) only | Later (1965-92) manufacturers on an inventory, kernel (per SD) | -0.521 | -0.84 to -0.20 | 1.39e-03 | 8390 |
-| DMF (men, deaths 1975 on) | M2: + 1940 person and household controls | Later (1965-92) manufacturers on an inventory, kernel (per SD) | -0.225 | -0.61 to 0.16 | 2.50e-01 | 8390 |
-| DMF (men, deaths 1975 on) | M3: + 1940 ED fixed effects | Later (1965-92) manufacturers on an inventory, kernel (per SD) | -0.336 | -1.13 to 0.46 | 4.10e-01 | 8390 |
+| DMF (men, deaths 1975 on) | M1: birth year (and sex) only | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | -0.294 | -0.64 to 0.05 | 9.42e-02 | 8390 |
+| DMF (men, deaths 1975 on) | M2: + 1940 person and household controls | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | 0.015 | -0.36 to 0.39 | 9.38e-01 | 8390 |
+| DMF (men, deaths 1975 on) | M3: + 1940 ED fixed effects | Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD) | 0.091 | -0.88 to 1.06 | 8.54e-01 | 8390 |
+| DMF (men, deaths 1975 on) | M1: birth year (and sex) only | Later (1965-92) manufacturers on an inventory, kernel (per SD) | -0.492 | -0.81 to -0.17 | 2.85e-03 | 8390 |
+| DMF (men, deaths 1975 on) | M2: + 1940 person and household controls | Later (1965-92) manufacturers on an inventory, kernel (per SD) | -0.185 | -0.57 to 0.20 | 3.52e-01 | 8390 |
+| DMF (men, deaths 1975 on) | M3: + 1940 ED fixed effects | Later (1965-92) manufacturers on an inventory, kernel (per SD) | -0.256 | -1.06 to 0.55 | 5.33e-01 | 8390 |
 | DMF (men, deaths 1975 on) | M1: birth year (and sex) only | HOLC grade D (vs A/B) | -1.294 | -2.01 to -0.58 | 4.08e-04 | 8390 |
 | DMF (men, deaths 1975 on) | M2: + 1940 person and household controls | HOLC grade D (vs A/B) | -0.161 | -1.14 to 0.82 | 7.47e-01 | 8390 |
 | DMF (men, deaths 1975 on) | M2 joint | Hazardous trades kernel, with industrial and commercial land | 0.185 | -0.11 to 0.48 | 2.22e-01 | 8390 |

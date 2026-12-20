@@ -1,61 +1,55 @@
 rule,status,grade,N,pct
-wider,hidden,A,4,2.6
-wider,hidden,B,6,3.9
-wider,hidden,C,15,9.7
-wider,hidden,D,38,24.5
-wider,hidden,Outside the 1938 map,92,59.4
+wider,hidden,B,4,3.1
+wider,hidden,C,17,13
+wider,hidden,D,36,27.5
+wider,hidden,Outside the 1938 map,74,56.5
 wider,known,A,1,0.1
-wider,known,B,12,1
-wider,known,C,56,4.7
-wider,known,D,323,26.8
-wider,known,Outside the 1938 map,811,67.4
-published,hidden,A,4,1.1
-published,hidden,B,10,2.7
-published,hidden,C,36,9.9
-published,hidden,D,96,26.3
-published,hidden,Outside the 1938 map,219,60
+wider,known,B,9,0.8
+wider,known,C,43,3.8
+wider,known,D,302,26.8
+wider,known,Outside the 1938 map,770,68.4
+published,hidden,B,7,2.2
+published,hidden,C,35,11
+published,hidden,D,87,27.4
+published,hidden,Outside the 1938 map,189,59.4
 published,known,A,1,0.1
-published,known,B,8,0.8
-published,known,C,35,3.5
-published,known,D,265,26.7
-published,known,Outside the 1938 map,684,68.9
-cleanup_tri_prox,hidden,A,4,0.7
-cleanup_tri_prox,hidden,B,13,2.1
-cleanup_tri_prox,hidden,C,57,9.4
-cleanup_tri_prox,hidden,D,172,28.3
-cleanup_tri_prox,hidden,Outside the 1938 map,362,59.5
+published,known,B,6,0.6
+published,known,C,25,2.7
+published,known,D,251,26.8
+published,known,Outside the 1938 map,655,69.8
+cleanup_tri_prox,hidden,B,9,1.7
+cleanup_tri_prox,hidden,C,48,8.9
+cleanup_tri_prox,hidden,D,162,29.9
+cleanup_tri_prox,hidden,Outside the 1938 map,323,59.6
 cleanup_tri_prox,known,A,1,0.1
-cleanup_tri_prox,known,B,5,0.7
-cleanup_tri_prox,known,C,14,1.9
-cleanup_tri_prox,known,D,189,25.2
-cleanup_tri_prox,known,Outside the 1938 map,541,72.1
-prox25,hidden,A,4,0.7
-prox25,hidden,B,13,2.2
-prox25,hidden,C,50,8.5
-prox25,hidden,D,147,25
-prox25,hidden,Outside the 1938 map,373,63.5
+cleanup_tri_prox,known,B,4,0.6
+cleanup_tri_prox,known,C,12,1.7
+cleanup_tri_prox,known,D,176,24.6
+cleanup_tri_prox,known,Outside the 1938 map,521,73
+prox25,hidden,B,9,1.7
+prox25,hidden,C,47,8.9
+prox25,hidden,D,141,26.8
+prox25,hidden,Outside the 1938 map,329,62.5
 prox25,known,A,1,0.1
-prox25,known,B,5,0.6
-prox25,known,C,21,2.7
-prox25,known,D,214,27.8
-prox25,known,Outside the 1938 map,530,68.7
-prox10,hidden,A,4,0.5
-prox10,hidden,B,16,2.1
-prox10,hidden,C,61,7.9
-prox10,hidden,D,203,26.2
-prox10,hidden,Outside the 1938 map,490,63.3
+prox25,known,B,4,0.5
+prox25,known,C,13,1.8
+prox25,known,D,197,27
+prox25,known,Outside the 1938 map,515,70.5
+prox10,hidden,B,11,1.6
+prox10,hidden,C,52,7.5
+prox10,hidden,D,196,28.1
+prox10,hidden,Outside the 1938 map,438,62.8
 prox10,known,A,1,0.2
-prox10,known,B,2,0.3
-prox10,known,C,10,1.7
-prox10,known,D,158,27.1
-prox10,known,Outside the 1938 map,413,70.7
-strict,hidden,A,4,0.5
-strict,hidden,B,17,2.1
-strict,hidden,C,62,7.7
-strict,hidden,D,209,26.1
-strict,hidden,Outside the 1938 map,509,63.5
+prox10,known,B,2,0.4
+prox10,known,C,8,1.4
+prox10,known,D,142,25.4
+prox10,known,Outside the 1938 map,406,72.6
+strict,hidden,B,12,1.7
+strict,hidden,C,53,7.4
+strict,hidden,D,199,27.6
+strict,hidden,Outside the 1938 map,456,63.3
 strict,known,A,1,0.2
 strict,known,B,1,0.2
-strict,known,C,9,1.6
-strict,known,D,152,27.3
-strict,known,Outside the 1938 map,394,70.7
+strict,known,C,7,1.3
+strict,known,D,139,25.9
+strict,known,Outside the 1938 map,388,72.4

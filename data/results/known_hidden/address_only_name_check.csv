@@ -1,3 +1,3 @@
 variant,fe_hazard_sites,same_entity_sites,address_only_sites,no_shared_token,newly_hidden_published_rule,hidden_published_pct,newly_hidden_strict_rule,hidden_strict_pct,hidden_now,strict_hidden_now
-hazardous firm names only,5080,1752,900,745,161,40.2,700,76.4,1880,3182
-all firm names at the site,5080,1752,900,646,144,39.8,606,74.6,1880,3182
+hazardous firm names only,4797,1726,883,732,160,39.3,685,75.5,1723,2937
+all firm names at the site,4797,1726,883,634,141,38.9,594,73.6,1723,2937

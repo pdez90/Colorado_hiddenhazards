@@ -2,9 +2,9 @@
 
 ## Sites (R/build_sites.R vs pipeline/build_sites.py + finalize.py)
 
-* sites: Python 12,572, R 12,572, identical membership 12,572
-* hazardous-sector sites with the same inventory status: 5,080 of 5,080
-* same confidence class: 5,080 of 5,080
+* sites: Python 12,443, R 12,443, identical membership 12,443
+* hazardous-sector sites with the same inventory status: 4,797 of 4,797
+* same confidence class: 4,797 of 4,797
 * max coordinate difference: 0.000 m
 
 ## Exposures (R/build_exposures.R vs pipeline/health/build_exposures.py; not rerun here: restricted inputs)
@@ -21,12 +21,12 @@
 | r2_ols | 0 | 0.732 |
 | aic_sem | 0 | 1.2e+04 |
 | lambda_sem | 0 | 0.75 |
-| z_hidden_b | 0 | 1.3 |
-| z_hidden_se | 0 | 0.918 |
-| z_hidden_p | 0 | 0.949 |
-| z_hidden_b_ols | 0 | 1.29 |
-| z_known_hist_b | 0 | 1.15 |
-| z_placebo_b | 0 | 3.05 |
+| z_hidden_b | 0 | 1.18 |
+| z_hidden_se | 0 | 0.909 |
+| z_hidden_p | 0 | 0.963 |
+| z_hidden_b_ols | 0 | 1.52 |
+| z_known_hist_b | 0 | 1.5 |
+| z_placebo_b | 0 | 3.02 |
 | lr | 0 | 63.2 |
 
 ## Block-group mortality (R/mortality_bg.R vs pipeline/health/mortality_bg.py)
@@ -41,8 +41,8 @@
 | aic | 0 | 3.14e+04 |
 | z_hidden_rr | 0 | 1.05 |
 | z_hidden_lo | 0 | 1.01 |
-| z_hidden_hi | 0 | 1.09 |
-| z_hidden_p | 0 | 0.0958 |
-| z_placebo_rr | 0 | 1.07 |
+| z_hidden_hi | 0 | 1.08 |
+| z_hidden_p | 0 | 0.0916 |
+| z_placebo_rr | 0 | 1.06 |
 | z_known_hist_rr | 0 | 1.05 |
 

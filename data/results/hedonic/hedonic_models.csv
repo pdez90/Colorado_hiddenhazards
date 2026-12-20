@@ -1,64 +1,64 @@
 model,sample,kind,distance,pct,lo,hi,p,estimate,se,n
-M1 base: neighbourhood x year FE,All residential sales,Hidden (no current inventory),0-200 m,2.03,-0.79,4.93,0.162,0.0201,0.0143,153651
-M1 base: neighbourhood x year FE,All residential sales,Hidden (no current inventory),200-400 m,0.8,-1.86,3.54,0.56,0.008,0.0137,153651
-M1 base: neighbourhood x year FE,All residential sales,Hidden (no current inventory),400-800 m,1.01,-1.54,3.62,0.442,0.0101,0.013,153651
-M1 base: neighbourhood x year FE,All residential sales,Known (on a current inventory),0-200 m,-3.27,-6.65,0.24,0.0696,-0.0332,0.0182,153651
-M1 base: neighbourhood x year FE,All residential sales,Known (on a current inventory),200-400 m,-2.16,-5.48,1.28,0.218,-0.0218,0.0176,153651
-M1 base: neighbourhood x year FE,All residential sales,Known (on a current inventory),400-800 m,-1.71,-4.06,0.7,0.165,-0.0172,0.0123,153651
-M1 base: neighbourhood x year FE,All residential sales,Pre-1960 hazardous trade,0-200 m,0.79,-2.35,4.02,0.628,0.0078,0.0161,153651
-M1 base: neighbourhood x year FE,All residential sales,Pre-1960 hazardous trade,200-400 m,1.43,-1.15,4.08,0.281,0.0142,0.0132,153651
-M1 base: neighbourhood x year FE,All residential sales,Pre-1960 hazardous trade,400-800 m,0.25,-2.14,2.71,0.839,0.0025,0.0123,153651
-M2 + present-day hazards,All residential sales,Hidden (no current inventory),0-200 m,2.26,-0.52,5.11,0.114,0.0223,0.014,153651
-M2 + present-day hazards,All residential sales,Hidden (no current inventory),200-400 m,0.89,-1.73,3.59,0.509,0.0089,0.0135,153651
-M2 + present-day hazards,All residential sales,Hidden (no current inventory),400-800 m,1.05,-1.44,3.61,0.413,0.0105,0.0128,153651
-M2 + present-day hazards,All residential sales,Known (on a current inventory),0-200 m,-3.04,-6.55,0.6,0.103,-0.0309,0.0188,153651
-M2 + present-day hazards,All residential sales,Known (on a current inventory),200-400 m,-2.05,-5.41,1.44,0.248,-0.0207,0.0178,153651
-M2 + present-day hazards,All residential sales,Known (on a current inventory),400-800 m,-1.68,-4.01,0.71,0.17,-0.0169,0.0122,153651
-M2 + present-day hazards,All residential sales,Pre-1960 hazardous trade,0-200 m,0.76,-2.42,4.04,0.644,0.0076,0.0164,153651
-M2 + present-day hazards,All residential sales,Pre-1960 hazardous trade,200-400 m,1.32,-1.24,3.94,0.316,0.0131,0.013,153651
-M2 + present-day hazards,All residential sales,Pre-1960 hazardous trade,400-800 m,0.15,-2.17,2.53,0.899,0.0015,0.012,153651
-M2 + present-day hazards,All residential sales,Present-day control,petro_100,0.62,-1.23,2.5,0.516,0.0062,0.0095,153651
-M2 + present-day hazards,All residential sales,Present-day control,tri_500,-2.29,-7.28,2.97,0.388,-0.0232,0.0268,153651
-M2 + present-day hazards,All residential sales,Present-day control,superfund,2.95,-12.99,21.82,0.735,0.0291,0.0858,153651
-M2 + present-day hazards,All residential sales,Present-day control,freeway_250,-4.37,-7.22,-1.44,0.0043,-0.0447,0.0154,153651
-M2 + present-day hazards,All residential sales,Present-day control,zoned_ind,-1.77,-6.9,3.64,0.514,-0.0179,0.0274,153651
-M3 tract x year FE,All residential sales,Hidden (no current inventory),0-200 m,1.62,-1.65,5,0.337,0.0161,0.0167,153682
-M3 tract x year FE,All residential sales,Hidden (no current inventory),200-400 m,0.66,-2.45,3.87,0.681,0.0066,0.016,153682
-M3 tract x year FE,All residential sales,Hidden (no current inventory),400-800 m,1.15,-1.67,4.05,0.429,0.0114,0.0144,153682
-M3 tract x year FE,All residential sales,Known (on a current inventory),0-200 m,-2.06,-6.06,2.11,0.33,-0.0208,0.0213,153682
-M3 tract x year FE,All residential sales,Known (on a current inventory),200-400 m,-1.95,-5.81,2.06,0.336,-0.0197,0.0205,153682
-M3 tract x year FE,All residential sales,Known (on a current inventory),400-800 m,-2.17,-4.48,0.21,0.0754,-0.0219,0.0122,153682
-M3 tract x year FE,All residential sales,Pre-1960 hazardous trade,0-200 m,4.06,-1.78,10.26,0.179,0.0398,0.0295,153682
-M3 tract x year FE,All residential sales,Pre-1960 hazardous trade,200-400 m,2.16,-2.07,6.57,0.323,0.0214,0.0216,153682
-M3 tract x year FE,All residential sales,Pre-1960 hazardous trade,400-800 m,1.92,-1.75,5.72,0.312,0.019,0.0187,153682
-M3 tract x year FE,All residential sales,Present-day control,petro_100,1.81,-0.47,4.13,0.122,0.0179,0.0115,153682
-M3 tract x year FE,All residential sales,Present-day control,tri_500,-0.73,-5.49,4.28,0.771,-0.0073,0.0251,153682
-M3 tract x year FE,All residential sales,Present-day control,superfund,-8.78,-24.84,10.72,0.354,-0.0919,0.0988,153682
-M3 tract x year FE,All residential sales,Present-day control,freeway_250,-6.05,-8.95,-3.07,0.000138,-0.0625,0.016,153682
-M3 tract x year FE,All residential sales,Present-day control,zoned_ind,-0.08,-5.4,5.54,0.977,-8e-04,0.0279,153682
-M4 single-family homes (as M2),Single-family homes,Hidden (no current inventory),0-200 m,0.92,-0.9,2.78,0.325,0.0092,0.0093,90241
-M4 single-family homes (as M2),Single-family homes,Hidden (no current inventory),200-400 m,0.44,-1.23,2.13,0.61,0.0043,0.0085,90241
-M4 single-family homes (as M2),Single-family homes,Hidden (no current inventory),400-800 m,0.29,-1.14,1.74,0.691,0.0029,0.0073,90241
-M4 single-family homes (as M2),Single-family homes,Known (on a current inventory),0-200 m,-2.18,-4.31,-0.01,0.0512,-0.0221,0.0112,90241
-M4 single-family homes (as M2),Single-family homes,Known (on a current inventory),200-400 m,-1.49,-3.38,0.43,0.129,-0.015,0.0099,90241
-M4 single-family homes (as M2),Single-family homes,Known (on a current inventory),400-800 m,-1.09,-2.57,0.41,0.157,-0.0109,0.0077,90241
-M4 single-family homes (as M2),Single-family homes,Pre-1960 hazardous trade,0-200 m,0.51,-2.52,3.63,0.747,0.005,0.0156,90241
-M4 single-family homes (as M2),Single-family homes,Pre-1960 hazardous trade,200-400 m,0.78,-1.34,2.95,0.474,0.0078,0.0109,90241
-M4 single-family homes (as M2),Single-family homes,Pre-1960 hazardous trade,400-800 m,0.31,-1.24,1.89,0.698,0.0031,0.008,90241
-M4 single-family homes (as M2),Single-family homes,Present-day control,petro_100,-2.73,-3.64,-1.81,4.75e-08,-0.0276,0.0048,90241
-M4 single-family homes (as M2),Single-family homes,Present-day control,tri_500,-1.63,-3.26,0.03,0.0557,-0.0164,0.0085,90241
-M4 single-family homes (as M2),Single-family homes,Present-day control,superfund,-14.26,-16.52,-11.94,1.3e-21,-0.1539,0.0136,90241
-M4 single-family homes (as M2),Single-family homes,Present-day control,freeway_250,-5.4,-7.95,-2.79,1e-04,-0.0556,0.0139,90241
-M4 single-family homes (as M2),Single-family homes,Present-day control,zoned_ind,-4.42,-8.73,0.1,0.057,-0.0452,0.0236,90241
-M5 site counts within 400 m,All residential sales,Hidden (no current inventory),per site within 400 m,0.23,-0.47,0.93,0.527,0.0023,0.0036,153651
-M5 site counts within 400 m,All residential sales,Known (on a current inventory),per site within 400 m,-0.24,-0.54,0.07,0.128,-0.0024,0.0016,153651
-M5 site counts within 400 m,All residential sales,Pre-1960 hazardous trade,per site within 400 m,-0.09,-0.61,0.43,0.737,-9e-04,0.0026,153651
-M5 site counts within 400 m,All residential sales,Present-day control,petro_100,0.68,-1.19,2.59,0.479,0.0068,0.0096,153651
-M5 site counts within 400 m,All residential sales,Present-day control,tri_500,-1.81,-7.22,3.92,0.529,-0.0182,0.0289,153651
-M5 site counts within 400 m,All residential sales,Present-day control,superfund,4.53,-11.86,23.96,0.611,0.0443,0.087,153651
-M5 site counts within 400 m,All residential sales,Present-day control,freeway_250,-4.42,-7.24,-1.5,0.00367,-0.0452,0.0153,153651
-M5 site counts within 400 m,All residential sales,Present-day control,zoned_ind,-1.02,-5.82,4.04,0.688,-0.0102,0.0254,153651
-M6 within 400 m (pooled),All residential sales,Hidden (no current inventory),0-400 m,0.36,-0.88,1.6,0.573,0.0036,0.0063,153651
-M6 within 400 m (pooled),All residential sales,Known (on a current inventory),0-400 m,-0.89,-2.95,1.2,0.403,-0.009,0.0107,153651
-M6 within 400 m (pooled),All residential sales,Pre-1960 hazardous trade,0-400 m,1.02,-0.29,2.35,0.129,0.0102,0.0067,153651
-M6 within 400 m (pooled),All residential sales,Hidden minus known,0-400 m,1.26,-1.46,4.05,0.367,0.0125,0.0139,153651
+M1 base: neighbourhood x year FE,All residential sales,Hidden (no current inventory),0-200 m,-0.56,-3.73,2.71,0.734,-0.0056,0.0165,153651
+M1 base: neighbourhood x year FE,All residential sales,Hidden (no current inventory),200-400 m,-2.32,-5.39,0.85,0.152,-0.0234,0.0163,153651
+M1 base: neighbourhood x year FE,All residential sales,Hidden (no current inventory),400-800 m,-0.15,-2.59,2.35,0.906,-0.0015,0.0126,153651
+M1 base: neighbourhood x year FE,All residential sales,Known (on a current inventory),0-200 m,-2.63,-6.2,1.07,0.163,-0.0267,0.019,153651
+M1 base: neighbourhood x year FE,All residential sales,Known (on a current inventory),200-400 m,-1.57,-4.99,1.97,0.381,-0.0158,0.018,153651
+M1 base: neighbourhood x year FE,All residential sales,Known (on a current inventory),400-800 m,-1.41,-3.73,0.97,0.245,-0.0142,0.0122,153651
+M1 base: neighbourhood x year FE,All residential sales,Pre-1960 hazardous trade,0-200 m,1.28,-1.74,4.39,0.412,0.0127,0.0154,153651
+M1 base: neighbourhood x year FE,All residential sales,Pre-1960 hazardous trade,200-400 m,1.82,-0.74,4.44,0.167,0.018,0.013,153651
+M1 base: neighbourhood x year FE,All residential sales,Pre-1960 hazardous trade,400-800 m,0.51,-1.85,2.92,0.675,0.0051,0.0121,153651
+M2 + present-day hazards,All residential sales,Hidden (no current inventory),0-200 m,-0.32,-3.44,2.9,0.845,-0.0032,0.0162,153651
+M2 + present-day hazards,All residential sales,Hidden (no current inventory),200-400 m,-2.22,-5.21,0.86,0.159,-0.0224,0.0158,153651
+M2 + present-day hazards,All residential sales,Hidden (no current inventory),400-800 m,-0.13,-2.52,2.31,0.915,-0.0013,0.0123,153651
+M2 + present-day hazards,All residential sales,Known (on a current inventory),0-200 m,-2.63,-6.32,1.21,0.179,-0.0266,0.0197,153651
+M2 + present-day hazards,All residential sales,Known (on a current inventory),200-400 m,-1.69,-5.14,1.89,0.353,-0.017,0.0183,153651
+M2 + present-day hazards,All residential sales,Known (on a current inventory),400-800 m,-1.45,-3.76,0.92,0.231,-0.0146,0.0121,153651
+M2 + present-day hazards,All residential sales,Pre-1960 hazardous trade,0-200 m,1.28,-1.79,4.43,0.42,0.0127,0.0157,153651
+M2 + present-day hazards,All residential sales,Pre-1960 hazardous trade,200-400 m,1.74,-0.78,4.32,0.179,0.0173,0.0128,153651
+M2 + present-day hazards,All residential sales,Pre-1960 hazardous trade,400-800 m,0.44,-1.82,2.75,0.706,0.0044,0.0116,153651
+M2 + present-day hazards,All residential sales,Present-day control,petro_100,0.63,-1.23,2.51,0.511,0.0062,0.0095,153651
+M2 + present-day hazards,All residential sales,Present-day control,tri_500,-2.09,-7.02,3.09,0.423,-0.0212,0.0263,153651
+M2 + present-day hazards,All residential sales,Present-day control,superfund,2.52,-13.49,21.5,0.774,0.0249,0.0866,153651
+M2 + present-day hazards,All residential sales,Present-day control,freeway_250,-4.43,-7.25,-1.53,0.00344,-0.0453,0.0153,153651
+M2 + present-day hazards,All residential sales,Present-day control,zoned_ind,-1.95,-7.12,3.51,0.478,-0.0197,0.0277,153651
+M3 tract x year FE,All residential sales,Hidden (no current inventory),0-200 m,0.52,-2.94,4.11,0.77,0.0052,0.0179,153682
+M3 tract x year FE,All residential sales,Hidden (no current inventory),200-400 m,-1.08,-4.31,2.26,0.523,-0.0109,0.017,153682
+M3 tract x year FE,All residential sales,Hidden (no current inventory),400-800 m,0.83,-1.6,3.33,0.508,0.0083,0.0125,153682
+M3 tract x year FE,All residential sales,Known (on a current inventory),0-200 m,-1.38,-5.92,3.38,0.564,-0.0139,0.024,153682
+M3 tract x year FE,All residential sales,Known (on a current inventory),200-400 m,-1.71,-5.79,2.54,0.426,-0.0173,0.0216,153682
+M3 tract x year FE,All residential sales,Known (on a current inventory),400-800 m,-1.98,-4.37,0.47,0.114,-0.02,0.0126,153682
+M3 tract x year FE,All residential sales,Pre-1960 hazardous trade,0-200 m,4.19,-1.44,10.14,0.15,0.041,0.0283,153682
+M3 tract x year FE,All residential sales,Pre-1960 hazardous trade,200-400 m,2.26,-1.93,6.64,0.296,0.0224,0.0214,153682
+M3 tract x year FE,All residential sales,Pre-1960 hazardous trade,400-800 m,1.97,-1.67,5.74,0.294,0.0195,0.0185,153682
+M3 tract x year FE,All residential sales,Present-day control,petro_100,1.74,-0.5,4.02,0.13,0.0172,0.0113,153682
+M3 tract x year FE,All residential sales,Present-day control,tri_500,-0.71,-5.46,4.29,0.778,-0.0071,0.025,153682
+M3 tract x year FE,All residential sales,Present-day control,superfund,-9.07,-25.18,10.5,0.34,-0.0951,0.0995,153682
+M3 tract x year FE,All residential sales,Present-day control,freeway_250,-6.11,-8.91,-3.23,7.09e-05,-0.0631,0.0154,153682
+M3 tract x year FE,All residential sales,Present-day control,zoned_ind,-0.18,-5.67,5.62,0.949,-0.0018,0.0288,153682
+M4 single-family homes (as M2),Single-family homes,Hidden (no current inventory),0-200 m,-0.39,-2.17,1.42,0.671,-0.0039,0.0092,90241
+M4 single-family homes (as M2),Single-family homes,Hidden (no current inventory),200-400 m,-0.79,-2.29,0.72,0.304,-0.008,0.0077,90241
+M4 single-family homes (as M2),Single-family homes,Hidden (no current inventory),400-800 m,-0.43,-1.7,0.85,0.509,-0.0043,0.0065,90241
+M4 single-family homes (as M2),Single-family homes,Known (on a current inventory),0-200 m,-2.03,-4.21,0.2,0.0762,-0.0205,0.0115,90241
+M4 single-family homes (as M2),Single-family homes,Known (on a current inventory),200-400 m,-1.63,-3.51,0.29,0.0983,-0.0164,0.0099,90241
+M4 single-family homes (as M2),Single-family homes,Known (on a current inventory),400-800 m,-0.95,-2.44,0.56,0.219,-0.0095,0.0077,90241
+M4 single-family homes (as M2),Single-family homes,Pre-1960 hazardous trade,0-200 m,0.79,-2.17,3.84,0.605,0.0079,0.0152,90241
+M4 single-family homes (as M2),Single-family homes,Pre-1960 hazardous trade,200-400 m,1.07,-1.01,3.2,0.317,0.0107,0.0106,90241
+M4 single-family homes (as M2),Single-family homes,Pre-1960 hazardous trade,400-800 m,0.49,-1.06,2.07,0.538,0.0049,0.0079,90241
+M4 single-family homes (as M2),Single-family homes,Present-day control,petro_100,-2.72,-3.63,-1.8,5e-08,-0.0275,0.0048,90241
+M4 single-family homes (as M2),Single-family homes,Present-day control,tri_500,-1.59,-3.25,0.11,0.0685,-0.016,0.0087,90241
+M4 single-family homes (as M2),Single-family homes,Present-day control,superfund,-14.36,-16.55,-12.12,8.18e-23,-0.1551,0.0132,90241
+M4 single-family homes (as M2),Single-family homes,Present-day control,freeway_250,-5.56,-8.2,-2.83,0.000126,-0.0572,0.0145,90241
+M4 single-family homes (as M2),Single-family homes,Present-day control,zoned_ind,-4.56,-8.93,0.01,0.0526,-0.0467,0.0239,90241
+M5 site counts within 400 m,All residential sales,Hidden (no current inventory),per site within 400 m,-0.28,-1,0.45,0.45,-0.0028,0.0037,153651
+M5 site counts within 400 m,All residential sales,Known (on a current inventory),per site within 400 m,-0.21,-0.53,0.12,0.212,-0.0021,0.0017,153651
+M5 site counts within 400 m,All residential sales,Pre-1960 hazardous trade,per site within 400 m,-0.06,-0.61,0.48,0.816,-6e-04,0.0028,153651
+M5 site counts within 400 m,All residential sales,Present-day control,petro_100,0.72,-1.15,2.63,0.456,0.0072,0.0096,153651
+M5 site counts within 400 m,All residential sales,Present-day control,tri_500,-1.6,-7.03,4.15,0.579,-0.0161,0.029,153651
+M5 site counts within 400 m,All residential sales,Present-day control,superfund,3.92,-12.7,23.69,0.666,0.0384,0.0889,153651
+M5 site counts within 400 m,All residential sales,Present-day control,freeway_250,-4.34,-7.22,-1.38,0.00493,-0.0444,0.0156,153651
+M5 site counts within 400 m,All residential sales,Present-day control,zoned_ind,-0.83,-5.6,4.18,0.741,-0.0083,0.0251,153651
+M6 within 400 m (pooled),All residential sales,Hidden (no current inventory),0-400 m,-1.68,-3.23,-0.1,0.0385,-0.0169,0.0081,153651
+M6 within 400 m (pooled),All residential sales,Known (on a current inventory),0-400 m,-0.7,-2.9,1.54,0.539,-0.007,0.0114,153651
+M6 within 400 m (pooled),All residential sales,Pre-1960 hazardous trade,0-400 m,1.25,-0.02,2.53,0.056,0.0124,0.0064,153651
+M6 within 400 m (pooled),All residential sales,Hidden minus known,0-400 m,-0.98,-4.07,2.21,0.541,-0.0099,0.0162,153651

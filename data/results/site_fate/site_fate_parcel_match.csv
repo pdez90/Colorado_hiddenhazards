@@ -3,9 +3,9 @@ same address,Business-directory hazardous trades 1891-1956,72,18.9
 "same street and side, nearest number",Business-directory hazardous trades 1891-1956,181,47.6
 "same street, nearest parcel",Business-directory hazardous trades 1891-1956,68,17.9
 nearest parcel,Business-directory hazardous trades 1891-1956,59,15.5
-same address,Manufacturers' directory sites 1965-1992,648,47.7
-"same street and side, nearest number",Manufacturers' directory sites 1965-1992,396,29.2
-"same street, nearest parcel",Manufacturers' directory sites 1965-1992,104,7.7
-nearest parcel,Manufacturers' directory sites 1965-1992,210,15.5
-agreement rate: situs address = site address (numbered addresses with a parcel),Manufacturers' directory sites 1965-1992,1358,47.7
+same address,Manufacturers' directory sites 1965-1992,653,52
+"same street and side, nearest number",Manufacturers' directory sites 1965-1992,365,29.1
+"same street, nearest parcel",Manufacturers' directory sites 1965-1992,83,6.6
+nearest parcel,Manufacturers' directory sites 1965-1992,155,12.3
+agreement rate: situs address = site address (numbered addresses with a parcel),Manufacturers' directory sites 1965-1992,1256,52
 agreement rate: situs address = site address (numbered addresses with a parcel),Business-directory hazardous trades 1891-1956,380,18.9
