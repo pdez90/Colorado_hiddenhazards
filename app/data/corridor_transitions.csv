@@ -1,374 +1,373 @@
 from,to,N,share_of_from
-Printing,Printing,3091,0.684606866002215
-Food,Food,2016,0.673346693386774
-Fabricated metals,Fabricated metals,1511,0.633012149141181
-Machinery,Machinery,1071,0.565469904963041
-"Stone, clay & glass","Stone, clay & glass",779,0.644334160463193
-Lumber & wood,Lumber & wood,772,0.564740307242136
-,,648,0.427722772277228
-Misc. manufacturing,Misc. manufacturing,560,0.54421768707483
-Printing,,478,0.105869324473976
-Furniture,Furniture,471,0.511400651465798
-Apparel,Apparel,464,0.524293785310734
-Chemicals,Chemicals,432,0.572944297082228
-Rubber & plastics,Rubber & plastics,412,0.525510204081633
-Electronics,Electronics,385,0.521680216802168
-Instruments,Instruments,281,0.459150326797386
-Food,,258,0.0861723446893788
-Food,Printing,213,0.0711422845691383
-Transportation eq.,Transportation eq.,197,0.542699724517906
-Machinery,Fabricated metals,178,0.0939809926082365
-Printing,Food,175,0.0387596899224806
-Fabricated metals,,174,0.0728948470883955
-,Printing,169,0.111551155115512
-Machinery,,156,0.0823653643083421
-Lumber & wood,,153,0.111923920994879
-Petroleum,Petroleum,143,0.76063829787234
-Misc. manufacturing,,130,0.126336248785228
-Primary metals,Primary metals,128,0.573991031390135
-"Stone, clay & glass",,120,0.0992555831265509
-Paper,Paper,117,0.36
-Fabricated metals,Machinery,115,0.0481776288227901
-Printing,Fabricated metals,108,0.0239202657807309
-Machinery,Printing,107,0.0564941921858501
-,Fabricated metals,105,0.0693069306930693
-Instruments,,102,0.166666666666667
-,Food,101,0.0666666666666667
-Apparel,,100,0.112994350282486
-Printing,Machinery,93,0.0205980066445183
-Electronics,,93,0.126016260162602
-Printing,Apparel,92,0.0203765227021041
-Fabricated metals,Printing,90,0.0377042312526184
-,Machinery,87,0.0574257425742574
-Misc. manufacturing,Printing,84,0.0816326530612245
-Food,Fabricated metals,82,0.0273881095524382
-Printing,Misc. manufacturing,78,0.0172757475083056
-Furniture,,78,0.0846905537459283
-Leather,Leather,73,0.470967741935484
-Fabricated metals,Food,72,0.0301633850020947
-Lumber & wood,Fabricated metals,72,0.0526700804681785
-Rubber & plastics,,70,0.0892857142857143
-Apparel,Printing,68,0.0768361581920904
-Printing,Lumber & wood,64,0.0141749723145072
-Fabricated metals,Lumber & wood,64,0.0268118977796397
-Furniture,Printing,62,0.0673181324647123
-Food,Machinery,62,0.0207080828323313
-Printing,Furniture,60,0.0132890365448505
-Chemicals,,55,0.0729442970822281
-Instruments,Printing,55,0.0898692810457516
-Furniture,Fabricated metals,53,0.0575461454940282
-,Electronics,52,0.0343234323432343
-,Lumber & wood,51,0.0336633663366337
-Lumber & wood,Printing,51,0.0373079736649598
-Food,Furniture,50,0.0167000668002672
-"Stone, clay & glass",Printing,49,0.0405293631100083
-Lumber & wood,Furniture,49,0.035844915874177
-Machinery,Rubber & plastics,48,0.0253431890179514
-Printing,Instruments,48,0.0106312292358804
-Food,"Stone, clay & glass",47,0.0156980627922512
-Misc. manufacturing,Fabricated metals,47,0.0456754130223518
-Apparel,Food,46,0.0519774011299435
-Food,Chemicals,46,0.0153640614562458
-Machinery,Electronics,45,0.0237592397043295
-Printing,"Stone, clay & glass",45,0.00996677740863787
-,Chemicals,45,0.0297029702970297
-Lumber & wood,Food,45,0.0329188002926116
-Furniture,Lumber & wood,45,0.0488599348534202
-Fabricated metals,Furniture,43,0.0180142438206954
-Fabricated metals,Rubber & plastics,43,0.0180142438206954
-Machinery,Food,43,0.0227032734952482
-Electronics,Printing,43,0.0582655826558266
-Rubber & plastics,Printing,42,0.0535714285714286
-Lumber & wood,Machinery,42,0.0307242136064375
-Food,Lumber & wood,42,0.0140280561122245
-Electronics,Machinery,41,0.0555555555555556
-,Misc. manufacturing,41,0.0270627062706271
-Printing,Electronics,40,0.008859357696567
-Fabricated metals,Apparel,39,0.016338500209468
-Misc. manufacturing,Food,39,0.0379008746355685
-Apparel,Fabricated metals,39,0.0440677966101695
-Food,Apparel,39,0.0130260521042084
-Instruments,Machinery,39,0.0637254901960784
-Rubber & plastics,Lumber & wood,38,0.048469387755102
-"Stone, clay & glass",Food,38,0.0314309346567411
-"Stone, clay & glass",Fabricated metals,38,0.0314309346567411
-Furniture,Machinery,38,0.0412595005428882
-Rubber & plastics,Fabricated metals,38,0.048469387755102
-Fabricated metals,Misc. manufacturing,38,0.0159195643066611
-Fabricated metals,"Stone, clay & glass",38,0.0159195643066611
-Rubber & plastics,Machinery,37,0.0471938775510204
-Furniture,Food,37,0.0401737242128122
-Food,Misc. manufacturing,37,0.0123580494321977
-,"Stone, clay & glass",37,0.0244224422442244
-Chemicals,Food,37,0.0490716180371353
-Electronics,Instruments,37,0.0501355013550136
+Printing,Printing,3097,0.685025436850254
+Food,Food,2019,0.673898531375167
+Fabricated metals,Fabricated metals,1531,0.636590436590437
+Machinery,Machinery,1094,0.571279373368146
+"Stone, clay & glass","Stone, clay & glass",777,0.644278606965174
+Lumber & wood,Lumber & wood,774,0.565789473684211
+,,648,0.428005284015852
+Misc. manufacturing,Misc. manufacturing,557,0.542356377799416
+Printing,,478,0.105728821057288
+Furniture,Furniture,473,0.513015184381779
+Apparel,Apparel,462,0.52262443438914
+Chemicals,Chemicals,438,0.574049803407602
+Rubber & plastics,Rubber & plastics,417,0.527180783817952
+Electronics,Electronics,385,0.524523160762943
+Instruments,Instruments,282,0.45928338762215
+Food,,259,0.0864485981308411
+Food,Printing,212,0.0707610146862483
+Transportation eq.,Transportation eq.,202,0.553424657534247
+Machinery,Fabricated metals,175,0.0913838120104439
+Fabricated metals,,174,0.0723492723492724
+Printing,Food,174,0.0384870603848706
+,Printing,169,0.111624834874505
+Machinery,,153,0.0798955613577023
+Lumber & wood,,153,0.111842105263158
+Petroleum,Petroleum,146,0.772486772486773
+Primary metals,Primary metals,132,0.591928251121076
+Misc. manufacturing,,130,0.126582278481013
+"Stone, clay & glass",,120,0.0995024875621891
+Paper,Paper,120,0.36697247706422
+Fabricated metals,Machinery,112,0.0465696465696466
+Printing,Fabricated metals,109,0.0241097102410971
+Machinery,Printing,108,0.0563968668407311
+,Fabricated metals,105,0.0693527080581242
+Instruments,,102,0.166123778501629
+Apparel,,100,0.113122171945701
+,Food,100,0.0660501981505945
+Printing,Machinery,94,0.0207918602079186
+Printing,Apparel,93,0.0205706702057067
+Electronics,,93,0.126702997275204
+Fabricated metals,Printing,90,0.0374220374220374
+,Machinery,87,0.0574636723910172
+Misc. manufacturing,Printing,86,0.0837390457643622
+Food,Fabricated metals,84,0.0280373831775701
+Furniture,,79,0.0856832971800434
+Printing,Misc. manufacturing,78,0.0172528201725282
+Fabricated metals,Food,74,0.0307692307692308
+Leather,Leather,73,0.477124183006536
+Lumber & wood,Fabricated metals,72,0.0526315789473684
+Rubber & plastics,,69,0.0872313527180784
+Apparel,Printing,68,0.0769230769230769
+Fabricated metals,Lumber & wood,64,0.0266112266112266
+Printing,Lumber & wood,62,0.0137137801371378
+Furniture,Printing,61,0.0661605206073753
+Printing,Furniture,60,0.013271400132714
+Food,Machinery,60,0.0200267022696929
+Chemicals,,57,0.0747051114023591
+Instruments,Printing,56,0.0912052117263844
+Furniture,Fabricated metals,53,0.0574837310195228
+,Electronics,52,0.0343461030383091
+,Lumber & wood,51,0.0336856010568032
+Food,Furniture,50,0.0166889185580774
+Lumber & wood,Printing,50,0.0365497076023392
+"Stone, clay & glass",Printing,49,0.0406301824212272
+Lumber & wood,Furniture,49,0.0358187134502924
+Machinery,Rubber & plastics,48,0.025065274151436
+Misc. manufacturing,Fabricated metals,48,0.0467380720545278
+Printing,Instruments,48,0.0106171201061712
+Food,Chemicals,48,0.0160213618157543
+Food,"Stone, clay & glass",47,0.0156875834445928
+Machinery,Electronics,46,0.0240208877284595
+Apparel,Food,46,0.0520361990950226
+Fabricated metals,Rubber & plastics,46,0.0191268191268191
+Printing,"Stone, clay & glass",45,0.0099535500995355
+,Chemicals,45,0.0297225891677675
+Lumber & wood,Food,45,0.0328947368421053
+Furniture,Lumber & wood,45,0.0488069414316703
+Machinery,Food,43,0.0224543080939948
+Electronics,Printing,43,0.05858310626703
+Rubber & plastics,Printing,42,0.0530973451327434
+Lumber & wood,Machinery,42,0.0307017543859649
+Fabricated metals,Furniture,42,0.0174636174636175
+Food,Lumber & wood,42,0.014018691588785
+Electronics,Machinery,41,0.055858310626703
+,Misc. manufacturing,41,0.0270805812417437
+Apparel,Fabricated metals,40,0.0452488687782805
+Printing,Electronics,40,0.008847600088476
+Fabricated metals,Apparel,39,0.0162162162162162
+Misc. manufacturing,Food,39,0.0379746835443038
+"Stone, clay & glass",Food,39,0.0323383084577114
+Furniture,Machinery,39,0.0422993492407809
+Rubber & plastics,Fabricated metals,39,0.0493046776232617
+Fabricated metals,Misc. manufacturing,39,0.0162162162162162
+Food,Apparel,39,0.0130173564753004
+Rubber & plastics,Lumber & wood,38,0.0480404551201011
+Fabricated metals,"Stone, clay & glass",38,0.0158004158004158
+Instruments,Machinery,38,0.0618892508143323
+Rubber & plastics,Machinery,37,0.0467762326169406
+Furniture,Food,37,0.0401301518438178
+Food,Misc. manufacturing,37,0.0123497997329773
+,"Stone, clay & glass",37,0.0244385733157199
+Chemicals,Food,37,0.0484927916120577
+Electronics,Instruments,37,0.0504087193460491
 Textiles,Textiles,37,0.430232558139535
-Printing,Rubber & plastics,36,0.0079734219269103
-,Furniture,35,0.0231023102310231
-"Stone, clay & glass",Machinery,35,0.0289495450785773
-Instruments,Electronics,34,0.0555555555555556
-Machinery,Lumber & wood,34,0.0179514255543823
-Chemicals,Fabricated metals,33,0.0437665782493369
-Paper,,32,0.0984615384615385
-,Instruments,32,0.0211221122112211
-Machinery,Furniture,32,0.016895459345301
-Lumber & wood,Rubber & plastics,32,0.0234089246525238
-Chemicals,Machinery,31,0.0411140583554377
-Apparel,Furniture,31,0.0350282485875706
-Misc. manufacturing,Lumber & wood,31,0.0301263362487852
-Furniture,Apparel,31,0.0336590662323561
-Fabricated metals,Electronics,31,0.012987012987013
-Electronics,Fabricated metals,30,0.040650406504065
-Food,Rubber & plastics,30,0.0100200400801603
-Lumber & wood,Misc. manufacturing,29,0.0212143379663497
-Machinery,Chemicals,28,0.0147835269271383
-Chemicals,Printing,28,0.0371352785145889
-Misc. manufacturing,Apparel,28,0.0272108843537415
-Rubber & plastics,Food,28,0.0357142857142857
-Printing,Chemicals,27,0.00598006644518272
-Chemicals,Paper,27,0.0358090185676393
-Transportation eq.,Fabricated metals,27,0.0743801652892562
-Paper,Food,27,0.0830769230769231
-,Transportation eq.,26,0.0171617161716172
-Machinery,"Stone, clay & glass",26,0.013727560718057
-Fabricated metals,Instruments,26,0.0108923334729786
-Machinery,Apparel,26,0.013727560718057
-Printing,Transportation eq.,26,0.00575858250276855
-,Apparel,25,0.0165016501650165
-Fabricated metals,Chemicals,25,0.0104733975701718
-Machinery,Instruments,25,0.0131995776135164
-Fabricated metals,Transportation eq.,25,0.0104733975701718
-"Stone, clay & glass",Lumber & wood,25,0.0206782464846981
-Machinery,Misc. manufacturing,24,0.0126715945089757
-Paper,Chemicals,24,0.0738461538461539
-,Rubber & plastics,24,0.0158415841584158
-Apparel,Machinery,24,0.0271186440677966
-"Stone, clay & glass",Misc. manufacturing,24,0.0198511166253102
-Lumber & wood,"Stone, clay & glass",24,0.0175566934893928
-Printing,Paper,23,0.00509413067552602
-Food,Paper,23,0.00768203072812291
-Fabricated metals,Paper,23,0.00963552576455802
-Transportation eq.,Printing,22,0.0606060606060606
-Chemicals,Rubber & plastics,22,0.0291777188328912
-Paper,Fabricated metals,21,0.0646153846153846
-Transportation eq.,,21,0.0578512396694215
-Transportation eq.,Machinery,20,0.0550964187327824
-Paper,Printing,19,0.0584615384615385
-Apparel,Misc. manufacturing,19,0.0214689265536723
-Transportation eq.,Lumber & wood,19,0.0523415977961433
-Lumber & wood,Apparel,19,0.013899049012436
-Rubber & plastics,Chemicals,19,0.024234693877551
-Lumber & wood,Paper,19,0.013899049012436
-Fabricated metals,Primary metals,19,0.00795978215333054
-Apparel,Rubber & plastics,18,0.0203389830508475
-Furniture,Misc. manufacturing,18,0.0195439739413681
-"Stone, clay & glass",Rubber & plastics,18,0.0148883374689826
-Machinery,Transportation eq.,18,0.00950369588173178
-Electronics,Rubber & plastics,18,0.024390243902439
-Paper,Lumber & wood,18,0.0553846153846154
-Leather,,18,0.116129032258065
+"Stone, clay & glass",Machinery,36,0.0298507462686567
+"Stone, clay & glass",Fabricated metals,36,0.0298507462686567
+Printing,Rubber & plastics,36,0.0079628400796284
+,Furniture,35,0.0231175693527081
+Machinery,Lumber & wood,35,0.0182767624020888
+Instruments,Electronics,34,0.0553745928338762
+Chemicals,Fabricated metals,33,0.0432503276539974
+,Instruments,32,0.0211360634081902
+Machinery,Furniture,32,0.016710182767624
+Lumber & wood,Rubber & plastics,32,0.0233918128654971
+Apparel,Furniture,31,0.0350678733031674
+Paper,,31,0.0948012232415902
+Misc. manufacturing,Lumber & wood,31,0.0301850048685492
+Furniture,Apparel,31,0.0336225596529284
+Chemicals,Machinery,30,0.0393184796854522
+Lumber & wood,Misc. manufacturing,29,0.0211988304093567
+Electronics,Fabricated metals,29,0.0395095367847411
+Rubber & plastics,Food,29,0.0366624525916561
+Food,Rubber & plastics,29,0.00967957276368491
+Machinery,Chemicals,28,0.014621409921671
+Chemicals,Printing,28,0.036697247706422
+Printing,Chemicals,28,0.0061933200619332
+Machinery,"Stone, clay & glass",27,0.0140992167101828
+Chemicals,Paper,27,0.0353866317169069
+Paper,Food,27,0.0825688073394496
+Fabricated metals,Electronics,27,0.0112266112266112
+,Transportation eq.,26,0.0171730515191546
+Fabricated metals,Chemicals,26,0.0108108108108108
+Machinery,Instruments,26,0.0135770234986945
+Fabricated metals,Instruments,26,0.0108108108108108
+Machinery,Apparel,26,0.0135770234986945
+Misc. manufacturing,Apparel,26,0.0253164556962025
+,Apparel,25,0.0165125495376486
+Transportation eq.,Fabricated metals,25,0.0684931506849315
+"Stone, clay & glass",Lumber & wood,25,0.0207296849087894
+Machinery,Misc. manufacturing,24,0.012532637075718
+Printing,Paper,24,0.0053085600530856
+Paper,Chemicals,24,0.073394495412844
+,Rubber & plastics,24,0.0158520475561427
+Apparel,Machinery,24,0.0271493212669683
+Fabricated metals,Transportation eq.,24,0.00997920997920998
+Printing,Transportation eq.,24,0.0053085600530856
+"Stone, clay & glass",Misc. manufacturing,24,0.0199004975124378
+Food,Paper,23,0.00767690253671562
+Fabricated metals,Paper,23,0.00956340956340956
+Lumber & wood,"Stone, clay & glass",23,0.016812865497076
+Paper,Fabricated metals,22,0.0672782874617737
+Chemicals,Rubber & plastics,22,0.0288335517693316
+Transportation eq.,,21,0.0575342465753425
+Transportation eq.,Printing,21,0.0575342465753425
+Rubber & plastics,Chemicals,20,0.0252844500632111
+Transportation eq.,Machinery,20,0.0547945205479452
+Paper,Printing,19,0.0581039755351682
+Transportation eq.,Lumber & wood,19,0.052054794520548
+Lumber & wood,Apparel,19,0.0138888888888889
+Lumber & wood,Paper,19,0.0138888888888889
+Apparel,Rubber & plastics,18,0.0203619909502262
+Furniture,Misc. manufacturing,18,0.0195227765726681
+Apparel,Misc. manufacturing,18,0.0203619909502262
+"Stone, clay & glass",Rubber & plastics,18,0.0149253731343284
+Chemicals,Lumber & wood,18,0.0235910878112713
+Machinery,Transportation eq.,18,0.00939947780678851
+Paper,Lumber & wood,18,0.055045871559633
+Fabricated metals,Primary metals,18,0.00748440748440749
 Textiles,,18,0.209302325581395
-Furniture,Rubber & plastics,17,0.0184581976112921
-Apparel,Lumber & wood,17,0.0192090395480226
-Chemicals,Lumber & wood,17,0.0225464190981432
-Misc. manufacturing,Machinery,16,0.0155490767735666
-Misc. manufacturing,"Stone, clay & glass",16,0.0155490767735666
-Electronics,Food,16,0.021680216802168
-Misc. manufacturing,Rubber & plastics,16,0.0155490767735666
-Rubber & plastics,Electronics,15,0.0191326530612245
-Lumber & wood,Chemicals,15,0.0109729334308705
-Misc. manufacturing,Electronics,15,0.0145772594752187
-Food,Instruments,15,0.00501002004008016
-Rubber & plastics,Apparel,14,0.0178571428571429
-Instruments,Fabricated metals,14,0.0228758169934641
-Furniture,Chemicals,14,0.0152008686210641
-Apparel,Chemicals,14,0.015819209039548
-Electronics,Lumber & wood,14,0.018970189701897
+Furniture,Rubber & plastics,17,0.0184381778741866
+Apparel,Lumber & wood,17,0.0192307692307692
+Electronics,Rubber & plastics,17,0.0231607629427793
+Misc. manufacturing,Rubber & plastics,17,0.0165530671859786
+Leather,,17,0.111111111111111
+Misc. manufacturing,Machinery,16,0.0155793573515093
+Lumber & wood,Chemicals,15,0.0109649122807018
+Misc. manufacturing,"Stone, clay & glass",15,0.0146056475170399
+Electronics,Food,15,0.0204359673024523
+Misc. manufacturing,Electronics,15,0.0146056475170399
+Rubber & plastics,Electronics,14,0.0176991150442478
+Rubber & plastics,Apparel,14,0.0176991150442478
+Instruments,Fabricated metals,14,0.0228013029315961
+Apparel,Chemicals,14,0.0158371040723982
+Electronics,Lumber & wood,14,0.0190735694822888
+Food,Instruments,14,0.00467289719626168
 Primary metals,Machinery,14,0.062780269058296
-Lumber & wood,Electronics,13,0.00950987564008778
+Rubber & plastics,"Stone, clay & glass",13,0.0164348925410872
+Furniture,Chemicals,13,0.0140997830802603
+Instruments,Apparel,13,0.0211726384364821
+Lumber & wood,Electronics,13,0.00950292397660819
+Food,Electronics,13,0.00433911882510013
 Primary metals,Fabricated metals,13,0.0582959641255605
-Instruments,Chemicals,12,0.0196078431372549
-Electronics,Chemicals,12,0.016260162601626
-Rubber & plastics,"Stone, clay & glass",12,0.0153061224489796
-Instruments,Apparel,12,0.0196078431372549
-Rubber & plastics,Misc. manufacturing,12,0.0153061224489796
-Machinery,Primary metals,12,0.00633579725448786
-Furniture,Electronics,12,0.0130293159609121
-Food,Electronics,12,0.00400801603206413
-Printing,Primary metals,12,0.0026578073089701
-Rubber & plastics,Furniture,12,0.0153061224489796
-Machinery,Paper,11,0.0058078141499472
-,Paper,11,0.00726072607260726
-Chemicals,Furniture,11,0.0145888594164456
-,Petroleum,11,0.00726072607260726
-Food,Leather,11,0.00367401469605878
-Electronics,"Stone, clay & glass",11,0.0149051490514905
-"Stone, clay & glass",Instruments,11,0.00909842845326716
-Instruments,Furniture,11,0.0179738562091503
-Chemicals,"Stone, clay & glass",11,0.0145888594164456
-Electronics,Misc. manufacturing,11,0.0149051490514905
-Paper,Machinery,11,0.0338461538461538
-Instruments,Rubber & plastics,11,0.0179738562091503
-Misc. manufacturing,Furniture,10,0.00971817298347911
-Paper,Furniture,10,0.0307692307692308
-Leather,Printing,10,0.0645161290322581
-"Stone, clay & glass",Chemicals,10,0.00827129859387924
-Lumber & wood,Transportation eq.,10,0.00731528895391368
-"Stone, clay & glass",Transportation eq.,10,0.00827129859387924
-"Stone, clay & glass",Primary metals,10,0.00827129859387924
-Rubber & plastics,Instruments,10,0.0127551020408163
-Chemicals,Instruments,9,0.0119363395225464
-Misc. manufacturing,Instruments,9,0.0087463556851312
-"Stone, clay & glass",Furniture,9,0.00744416873449132
-Paper,"Stone, clay & glass",9,0.0276923076923077
-Furniture,"Stone, clay & glass",9,0.00977198697068404
-Paper,Electronics,9,0.0276923076923077
-Leather,Apparel,9,0.0580645161290323
-Printing,Textiles,9,0.00199335548172757
-"Stone, clay & glass",Electronics,9,0.00744416873449132
+Instruments,Chemicals,12,0.0195439739413681
+Chemicals,Furniture,12,0.0157273918741809
+Rubber & plastics,Misc. manufacturing,12,0.0151706700379267
+Machinery,Primary metals,12,0.00626631853785901
+Furniture,Electronics,12,0.0130151843817787
+Printing,Primary metals,12,0.0026542800265428
+Rubber & plastics,Furniture,12,0.0151706700379267
+Electronics,Chemicals,11,0.0149863760217984
+,Paper,11,0.00726552179656539
+,Petroleum,11,0.00726552179656539
+Electronics,"Stone, clay & glass",11,0.0149863760217984
+"Stone, clay & glass",Instruments,11,0.00912106135986733
+Instruments,Furniture,11,0.0179153094462541
+Lumber & wood,Transportation eq.,11,0.00804093567251462
+Chemicals,"Stone, clay & glass",11,0.0144167758846658
+Electronics,Misc. manufacturing,11,0.0149863760217984
+Instruments,Rubber & plastics,11,0.0179153094462541
+Machinery,Paper,10,0.00522193211488251
+Misc. manufacturing,Furniture,10,0.00973709834469328
+Paper,Furniture,10,0.0305810397553517
+Leather,Printing,10,0.065359477124183
+Food,Leather,10,0.00333778371161549
+"Stone, clay & glass",Chemicals,10,0.00829187396351576
+"Stone, clay & glass",Transportation eq.,10,0.00829187396351576
+Paper,Machinery,10,0.0305810397553517
+Rubber & plastics,Instruments,10,0.0126422250316056
+Chemicals,Instruments,9,0.0117955439056356
+Misc. manufacturing,Instruments,9,0.00876338851022396
+"Stone, clay & glass",Furniture,9,0.00746268656716418
+Paper,"Stone, clay & glass",9,0.0275229357798165
+Furniture,"Stone, clay & glass",9,0.00976138828633406
+Paper,Electronics,9,0.0275229357798165
+Chemicals,Misc. manufacturing,9,0.0117955439056356
+Apparel,Instruments,9,0.0101809954751131
+Leather,Apparel,9,0.0588235294117647
+Printing,Textiles,9,0.0019907100199071
+"Stone, clay & glass",Primary metals,9,0.00746268656716418
+"Stone, clay & glass",Electronics,9,0.00746268656716418
 Primary metals,Printing,9,0.0403587443946188
-"Stone, clay & glass",Apparel,9,0.00744416873449132
-Furniture,Transportation eq.,8,0.00868621064060804
-Chemicals,Petroleum,8,0.0106100795755968
-Furniture,Leather,8,0.00868621064060804
-Chemicals,Misc. manufacturing,8,0.0106100795755968
-Instruments,Food,8,0.0130718954248366
-Apparel,Instruments,8,0.00903954802259887
-Chemicals,Apparel,8,0.0106100795755968
-Instruments,"Stone, clay & glass",8,0.0130718954248366
-Instruments,Misc. manufacturing,8,0.0130718954248366
-Primary metals,,8,0.0358744394618834
-Transportation eq.,Food,8,0.0220385674931129
-Electronics,Furniture,8,0.010840108401084
-Chemicals,Electronics,8,0.0106100795755968
-Transportation eq.,Apparel,8,0.0220385674931129
-Electronics,Apparel,8,0.010840108401084
-Lumber & wood,Primary metals,8,0.00585223116313094
-Apparel,Textiles,8,0.00903954802259887
-Leather,Misc. manufacturing,7,0.0451612903225806
-Paper,Misc. manufacturing,7,0.0215384615384615
-Misc. manufacturing,Chemicals,7,0.00680272108843537
-Leather,Food,7,0.0451612903225806
-"Stone, clay & glass",Paper,7,0.00578990901571547
-Misc. manufacturing,Transportation eq.,7,0.00680272108843537
-Machinery,Petroleum,7,0.00369588173178458
-Petroleum,Machinery,7,0.0372340425531915
-Paper,Rubber & plastics,7,0.0215384615384615
-Leather,Fabricated metals,7,0.0451612903225806
-Apparel,"Stone, clay & glass",6,0.00677966101694915
-Petroleum,Chemicals,6,0.0319148936170213
+"Stone, clay & glass",Apparel,9,0.00746268656716418
+Furniture,Transportation eq.,8,0.0086767895878525
+Furniture,Leather,8,0.0086767895878525
+Instruments,Food,8,0.0130293159609121
+Chemicals,Apparel,8,0.0104849279161206
+Instruments,"Stone, clay & glass",8,0.0130293159609121
+Instruments,Misc. manufacturing,8,0.0130293159609121
+Transportation eq.,Food,8,0.0219178082191781
+Electronics,Furniture,8,0.0108991825613079
+Chemicals,Electronics,8,0.0104849279161206
+Transportation eq.,Apparel,8,0.0219178082191781
+Electronics,Apparel,8,0.0108991825613079
+Lumber & wood,Primary metals,8,0.00584795321637427
+Apparel,Textiles,8,0.00904977375565611
+Leather,Misc. manufacturing,7,0.0457516339869281
+Paper,Misc. manufacturing,7,0.0214067278287462
+Misc. manufacturing,Chemicals,7,0.0068159688412853
+Leather,Food,7,0.0457516339869281
+"Stone, clay & glass",Paper,7,0.00580431177446103
+Primary metals,,7,0.031390134529148
+Misc. manufacturing,Transportation eq.,7,0.0068159688412853
+Chemicals,Petroleum,7,0.0091743119266055
+Machinery,Petroleum,7,0.00365535248041775
+Petroleum,Machinery,7,0.037037037037037
+Paper,Rubber & plastics,7,0.0214067278287462
+Leather,Fabricated metals,7,0.0457516339869281
+Petroleum,Chemicals,6,0.0317460317460317
 Primary metals,Apparel,6,0.0269058295964126
-Misc. manufacturing,Leather,6,0.00583090379008746
-Paper,Apparel,6,0.0184615384615385
-Furniture,Instruments,6,0.00651465798045603
-Petroleum,,6,0.0319148936170213
-Instruments,Lumber & wood,6,0.00980392156862745
-Transportation eq.,Furniture,6,0.0165289256198347
-Transportation eq.,Misc. manufacturing,6,0.0165289256198347
-Rubber & plastics,Primary metals,6,0.0076530612244898
-Furniture,Paper,6,0.00651465798045603
-Apparel,Leather,6,0.00677966101694915
+Misc. manufacturing,Leather,6,0.00584225900681597
+Paper,Apparel,6,0.018348623853211
+Furniture,Instruments,6,0.00650759219088937
+Petroleum,,6,0.0317460317460317
+Instruments,Lumber & wood,6,0.00977198697068404
+Transportation eq.,Furniture,6,0.0164383561643836
+Transportation eq.,Misc. manufacturing,6,0.0164383561643836
+Rubber & plastics,Primary metals,6,0.00758533501896334
+Furniture,Paper,6,0.00650759219088937
+Apparel,Leather,6,0.00678733031674208
 Textiles,Printing,6,0.0697674418604651
-Primary metals,"Stone, clay & glass",6,0.0269058295964126
-"Stone, clay & glass",Petroleum,6,0.00496277915632754
+"Stone, clay & glass",Petroleum,6,0.00497512437810945
 Primary metals,Rubber & plastics,6,0.0269058295964126
 Primary metals,Lumber & wood,6,0.0269058295964126
-Transportation eq.,Electronics,6,0.0165289256198347
+Transportation eq.,"Stone, clay & glass",6,0.0164383561643836
+Transportation eq.,Electronics,6,0.0164383561643836
 Textiles,Apparel,6,0.0697674418604651
-,Primary metals,5,0.0033003300330033
-Petroleum,Lumber & wood,5,0.0265957446808511
-Lumber & wood,Leather,5,0.00365764447695684
-Printing,Leather,5,0.00110741971207087
-Petroleum,"Stone, clay & glass",5,0.0265957446808511
-Food,Transportation eq.,5,0.00167000668002672
-Transportation eq.,Instruments,5,0.0137741046831956
-Electronics,Paper,5,0.00677506775067751
+,Primary metals,5,0.00330250990752972
+Lumber & wood,Leather,5,0.00365497076023392
+Printing,Leather,5,0.0011059500110595
+Fabricated metals,Petroleum,5,0.00207900207900208
+Petroleum,"Stone, clay & glass",5,0.0264550264550265
+Food,Transportation eq.,5,0.00166889185580774
+Transportation eq.,Instruments,5,0.0136986301369863
+Electronics,Paper,5,0.00681198910081744
 Primary metals,Food,5,0.0224215246636771
-Rubber & plastics,Paper,5,0.00637755102040816
-Printing,Petroleum,5,0.00110741971207087
-,Textiles,5,0.0033003300330033
-Apparel,Paper,5,0.00564971751412429
-Rubber & plastics,Transportation eq.,5,0.00637755102040816
-,Leather,5,0.0033003300330033
-Primary metals,Chemicals,5,0.0224215246636771
-Transportation eq.,"Stone, clay & glass",5,0.0137741046831956
-Chemicals,Transportation eq.,5,0.00663129973474801
-Apparel,Electronics,5,0.00564971751412429
-Fabricated metals,Petroleum,4,0.00167574361122748
-Instruments,Transportation eq.,4,0.0065359477124183
+Apparel,"Stone, clay & glass",5,0.00565610859728507
+Rubber & plastics,Paper,5,0.00632111251580278
+Printing,Petroleum,5,0.0011059500110595
+,Textiles,5,0.00330250990752972
+Primary metals,"Stone, clay & glass",5,0.0224215246636771
+Apparel,Paper,5,0.00565610859728507
+Apparel,Transportation eq.,5,0.00565610859728507
+Rubber & plastics,Transportation eq.,5,0.00632111251580278
+,Leather,5,0.00330250990752972
+Chemicals,Transportation eq.,5,0.00655307994757536
+Apparel,Electronics,5,0.00565610859728507
+Petroleum,Lumber & wood,4,0.0211640211640212
+Instruments,Transportation eq.,4,0.00651465798045603
 Textiles,Food,4,0.0465116279069768
 Primary metals,Furniture,4,0.0179372197309417
-Electronics,Transportation eq.,4,0.00542005420054201
-Petroleum,Printing,4,0.0212765957446809
-Rubber & plastics,Petroleum,4,0.00510204081632653
-Leather,"Stone, clay & glass",4,0.0258064516129032
-Leather,Machinery,4,0.0258064516129032
-Apparel,Transportation eq.,4,0.00451977401129944
-Fabricated metals,Leather,4,0.00167574361122748
-Lumber & wood,Instruments,4,0.00292611558156547
-Furniture,Primary metals,4,0.00434310532030402
-Paper,Instruments,4,0.0123076923076923
-Lumber & wood,Petroleum,3,0.0021945866861741
-Transportation eq.,Primary metals,3,0.00826446280991736
-Primary metals,Transportation eq.,3,0.0134529147982063
-Furniture,Textiles,3,0.00325732899022801
+Electronics,Transportation eq.,4,0.00544959128065395
+Petroleum,Printing,4,0.0211640211640212
+Rubber & plastics,Petroleum,4,0.00505689001264223
+Leather,"Stone, clay & glass",4,0.0261437908496732
+Leather,Machinery,4,0.0261437908496732
+Petroleum,Fabricated metals,4,0.0211640211640212
+Fabricated metals,Leather,4,0.00166320166320166
+Lumber & wood,Instruments,4,0.00292397660818713
+Primary metals,Chemicals,4,0.0179372197309417
+Paper,Instruments,4,0.0122324159021407
+Lumber & wood,Petroleum,3,0.00219298245614035
+Furniture,Textiles,3,0.00325379609544469
 Textiles,Furniture,3,0.0348837209302326
-Transportation eq.,Paper,3,0.00826446280991736
-Petroleum,Fabricated metals,3,0.0159574468085106
+Transportation eq.,Paper,3,0.00821917808219178
 Primary metals,Leather,3,0.0134529147982063
-Leather,Rubber & plastics,3,0.0193548387096774
-Transportation eq.,Rubber & plastics,3,0.00826446280991736
-Instruments,Paper,3,0.00490196078431373
-Apparel,Primary metals,3,0.00338983050847458
-Transportation eq.,Chemicals,3,0.00826446280991736
+Leather,Rubber & plastics,3,0.0196078431372549
+Transportation eq.,Rubber & plastics,3,0.00821917808219178
+Instruments,Paper,3,0.00488599348534202
+Furniture,Primary metals,3,0.00325379609544469
+Apparel,Primary metals,3,0.00339366515837104
+Transportation eq.,Chemicals,3,0.00821917808219178
 Primary metals,Misc. manufacturing,3,0.0134529147982063
-Petroleum,Rubber & plastics,3,0.0159574468085106
-Fabricated metals,Textiles,3,0.00125680770842061
-Rubber & plastics,Leather,3,0.0038265306122449
-Misc. manufacturing,Paper,3,0.00291545189504373
-Machinery,Leather,3,0.00158394931362196
-Leather,Lumber & wood,2,0.0129032258064516
-Food,Petroleum,2,0.000668002672010688
-Misc. manufacturing,Petroleum,2,0.00194363459669582
-Food,Textiles,2,0.000668002672010688
-Leather,Instruments,2,0.0129032258064516
-Lumber & wood,Textiles,2,0.00146305779078274
-Petroleum,Food,2,0.0106382978723404
-Leather,Chemicals,2,0.0129032258064516
-Chemicals,Leather,2,0.0026525198938992
-Leather,Transportation eq.,2,0.0129032258064516
-Food,Primary metals,2,0.000668002672010688
+Petroleum,Rubber & plastics,3,0.0158730158730159
+Fabricated metals,Textiles,3,0.00124740124740125
+Rubber & plastics,Leather,3,0.00379266750948167
+Misc. manufacturing,Paper,3,0.00292112950340798
+Machinery,Leather,3,0.00156657963446475
+Leather,Lumber & wood,2,0.0130718954248366
+Misc. manufacturing,Petroleum,2,0.00194741966893866
+Transportation eq.,Primary metals,2,0.00547945205479452
+Primary metals,Transportation eq.,2,0.00896860986547085
+Food,Textiles,2,0.000667556742323098
+Leather,Instruments,2,0.0130718954248366
+Lumber & wood,Textiles,2,0.00146198830409357
+Petroleum,Food,2,0.0105820105820106
+Leather,Chemicals,2,0.0130718954248366
+Chemicals,Leather,2,0.00262123197903014
+Leather,Transportation eq.,2,0.0130718954248366
+Food,Primary metals,2,0.000667556742323098
 Primary metals,Electronics,2,0.00896860986547085
-Electronics,Primary metals,2,0.002710027100271
-Paper,Primary metals,2,0.00615384615384615
-Misc. manufacturing,Primary metals,2,0.00194363459669582
-Rubber & plastics,Textiles,2,0.00255102040816327
-Chemicals,Primary metals,2,0.0026525198938992
-Textiles,Fabricated metals,2,0.0232558139534884
+Electronics,Primary metals,2,0.00272479564032698
+Paper,Primary metals,2,0.00611620795107034
+Misc. manufacturing,Primary metals,2,0.00194741966893866
+Rubber & plastics,Textiles,2,0.00252844500632111
+Chemicals,Primary metals,2,0.00262123197903014
 Textiles,Misc. manufacturing,2,0.0232558139534884
-Instruments,Textiles,2,0.00326797385620915
+Instruments,Textiles,2,0.00325732899022801
 Textiles,Instruments,2,0.0232558139534884
-Petroleum,Leather,2,0.0106382978723404
 Textiles,Primary metals,2,0.0232558139534884
-Petroleum,Misc. manufacturing,1,0.00531914893617021
-Petroleum,Furniture,1,0.00531914893617021
-Furniture,Petroleum,1,0.001085776330076
-Paper,Textiles,1,0.00307692307692308
+Petroleum,Furniture,1,0.00529100529100529
+Furniture,Petroleum,1,0.00108459869848156
+Paper,Textiles,1,0.00305810397553517
 Textiles,Lumber & wood,1,0.0116279069767442
+Food,Petroleum,1,0.000333778371161549
 Textiles,"Stone, clay & glass",1,0.0116279069767442
-Misc. manufacturing,Textiles,1,0.000971817298347911
-Leather,Paper,1,0.00645161290322581
-Leather,Textiles,1,0.00645161290322581
-"Stone, clay & glass",Textiles,1,0.000827129859387924
+Textiles,Machinery,1,0.0116279069767442
+Misc. manufacturing,Textiles,1,0.000973709834469328
+Textiles,Fabricated metals,1,0.0116279069767442
+Leather,Paper,1,0.0065359477124183
+Leather,Textiles,1,0.0065359477124183
+"Stone, clay & glass",Textiles,1,0.000829187396351576
 Textiles,Paper,1,0.0116279069767442
-Leather,Electronics,1,0.00645161290322581
+Leather,Electronics,1,0.0065359477124183
 Textiles,Electronics,1,0.0116279069767442
-Instruments,Leather,1,0.00163398692810458
-Instruments,Primary metals,1,0.00163398692810458
-Leather,Furniture,1,0.00645161290322581
-Transportation eq.,Petroleum,1,0.00275482093663912
-Leather,Petroleum,1,0.00645161290322581
-"Stone, clay & glass",Leather,1,0.000827129859387924
+Instruments,Leather,1,0.00162866449511401
+Instruments,Primary metals,1,0.00162866449511401
+Leather,Furniture,1,0.0065359477124183
+Transportation eq.,Petroleum,1,0.00273972602739726
+Petroleum,Leather,1,0.00529100529100529
+"Stone, clay & glass",Leather,1,0.000829187396351576
 Primary metals,Textiles,1,0.00448430493273543
-Paper,Transportation eq.,1,0.00307692307692308
+Paper,Transportation eq.,1,0.00305810397553517
 Primary metals,Paper,1,0.00448430493273543

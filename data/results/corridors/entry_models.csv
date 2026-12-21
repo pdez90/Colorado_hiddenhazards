@@ -1,6 +1,6 @@
 model,term,estimate,se
-"Poisson, pooled (cell-years)",log1p(stock_lag),1.01187672554195,0.0143189138719396
-"Poisson, pooled (cell-years)",log1p(nb_lag),0.29243276964906,0.0118471012032052
-"Poisson, pooled (cell-years)",dist_km,0.00249011836048281,0.00202924142054694
-within-cell (demeaned OLS),s_dm,0.188188959974353,0.0114555960654697
-within-cell (demeaned OLS),n_dm,0.0508581751280071,0.00847078733644839
+"Poisson, pooled (cell-years)",log1p(stock_lag),1.00668119534434,0.014357728153426
+"Poisson, pooled (cell-years)",log1p(nb_lag),0.293430324014439,0.0118785567277527
+"Poisson, pooled (cell-years)",dist_km,0.00281415289316501,0.0020369805408204
+within-cell (demeaned OLS),s_dm,0.182757960365418,0.011427848333377
+within-cell (demeaned OLS),n_dm,0.0512971322444227,0.00846442994224909

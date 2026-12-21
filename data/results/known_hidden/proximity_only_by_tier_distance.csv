@@ -2,15 +2,15 @@ tier,band,N,pct_of_proximity_only
 cleanup,0-10 m,21,1.7
 cleanup,10-25 m,50,4.1
 cleanup,25-40 m,36,3
-cleanup,40-75 m,42,3.5
-cleanup,over 75 m,10,0.8
+cleanup,40-75 m,42,3.4
+cleanup,over 75 m,9,0.7
 other_epa,0-10 m,28,2.3
-other_epa,10-25 m,222,18.3
-other_epa,25-40 m,155,12.8
+other_epa,10-25 m,225,18.5
+other_epa,25-40 m,156,12.8
 other_epa,40-75 m,34,2.8
-rcra_handler,0-10 m,42,3.5
-rcra_handler,10-25 m,276,22.7
-rcra_handler,25-40 m,179,14.7
+rcra_handler,0-10 m,42,3.4
+rcra_handler,10-25 m,277,22.7
+rcra_handler,25-40 m,180,14.8
 rcra_handler,40-75 m,32,2.6
 rcra_handler,over 75 m,2,0.2
 solid_waste,25-40 m,3,0.2

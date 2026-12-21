@@ -13,12 +13,12 @@ file,model,exposure,term,years,se,lo,hi,p,n
 "Numident (men and women, deaths 1988-2005)",M3: + 1940 ED fixed effects,"Placebo: commercial land within 250 m, 1937 (per 10 points)",com10,-0.018,0.057,-0.129,0.093,0.746,13376
 "Numident (men and women, deaths 1988-2005)",M1: birth year (and sex) only,1929 industrial district,zone_ind,-0.065,0.213,-0.482,0.352,0.76,13376
 "Numident (men and women, deaths 1988-2005)",M2: + 1940 person and household controls,1929 industrial district,zone_ind,0.088,0.215,-0.333,0.508,0.682,13376
-"Numident (men and women, deaths 1988-2005)",M1: birth year (and sex) only,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,-0.125,0.051,-0.224,-0.025,0.0142,13376
-"Numident (men and women, deaths 1988-2005)",M2: + 1940 person and household controls,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,-0.049,0.056,-0.158,0.06,0.378,13376
-"Numident (men and women, deaths 1988-2005)",M3: + 1940 ED fixed effects,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,0.012,0.222,-0.423,0.446,0.958,13376
-"Numident (men and women, deaths 1988-2005)",M1: birth year (and sex) only,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,-0.103,0.049,-0.198,-0.007,0.035,13376
-"Numident (men and women, deaths 1988-2005)",M2: + 1940 person and household controls,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,0.003,0.06,-0.115,0.12,0.96,13376
-"Numident (men and women, deaths 1988-2005)",M3: + 1940 ED fixed effects,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,0.311,0.243,-0.165,0.786,0.2,13376
+"Numident (men and women, deaths 1988-2005)",M1: birth year (and sex) only,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,-0.124,0.051,-0.224,-0.024,0.0146,13376
+"Numident (men and women, deaths 1988-2005)",M2: + 1940 person and household controls,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,-0.049,0.056,-0.158,0.061,0.383,13376
+"Numident (men and women, deaths 1988-2005)",M3: + 1940 ED fixed effects,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,0.019,0.222,-0.415,0.454,0.931,13376
+"Numident (men and women, deaths 1988-2005)",M1: birth year (and sex) only,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,-0.103,0.049,-0.198,-0.008,0.0344,13376
+"Numident (men and women, deaths 1988-2005)",M2: + 1940 person and household controls,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,0.003,0.06,-0.115,0.12,0.964,13376
+"Numident (men and women, deaths 1988-2005)",M3: + 1940 ED fixed effects,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,0.307,0.243,-0.17,0.784,0.207,13376
 "Numident (men and women, deaths 1988-2005)",M1: birth year (and sex) only,HOLC grade D (vs A/B),holc_D,-0.46,0.146,-0.747,-0.173,0.00169,13376
 "Numident (men and women, deaths 1988-2005)",M2: + 1940 person and household controls,HOLC grade D (vs A/B),holc_D,-0.262,0.19,-0.635,0.111,0.169,13376
 "Numident (men and women, deaths 1988-2005)",M2 joint,"Hazardous trades kernel, with industrial and commercial land",haz_kz,-0.008,0.077,-0.159,0.142,0.912,13376
@@ -37,12 +37,12 @@ file,model,exposure,term,years,se,lo,hi,p,n
 "DMF (men, deaths 1975 on)",M3: + 1940 ED fixed effects,"Placebo: commercial land within 250 m, 1937 (per 10 points)",com10,0.027,0.122,-0.213,0.267,0.826,8390
 "DMF (men, deaths 1975 on)",M1: birth year (and sex) only,1929 industrial district,zone_ind,-1.289,0.436,-2.144,-0.433,0.00315,8390
 "DMF (men, deaths 1975 on)",M2: + 1940 person and household controls,1929 industrial district,zone_ind,-0.72,0.427,-1.558,0.117,0.0918,8390
-"DMF (men, deaths 1975 on)",M1: birth year (and sex) only,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,-0.294,0.176,-0.639,0.05,0.0942,8390
-"DMF (men, deaths 1975 on)",M2: + 1940 person and household controls,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,0.015,0.19,-0.358,0.388,0.938,8390
-"DMF (men, deaths 1975 on)",M3: + 1940 ED fixed effects,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,0.091,0.496,-0.882,1.064,0.854,8390
-"DMF (men, deaths 1975 on)",M1: birth year (and sex) only,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,-0.492,0.165,-0.815,-0.169,0.00285,8390
-"DMF (men, deaths 1975 on)",M2: + 1940 person and household controls,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,-0.185,0.199,-0.574,0.205,0.352,8390
-"DMF (men, deaths 1975 on)",M3: + 1940 ED fixed effects,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,-0.256,0.411,-1.062,0.55,0.533,8390
+"DMF (men, deaths 1975 on)",M1: birth year (and sex) only,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,-0.295,0.176,-0.64,0.049,0.0928,8390
+"DMF (men, deaths 1975 on)",M2: + 1940 person and household controls,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,0.014,0.19,-0.359,0.387,0.94,8390
+"DMF (men, deaths 1975 on)",M3: + 1940 ED fixed effects,"Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)",hidden_kz,0.096,0.496,-0.876,1.067,0.847,8390
+"DMF (men, deaths 1975 on)",M1: birth year (and sex) only,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,-0.492,0.165,-0.815,-0.17,0.00279,8390
+"DMF (men, deaths 1975 on)",M2: + 1940 person and household controls,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,-0.186,0.199,-0.575,0.203,0.35,8390
+"DMF (men, deaths 1975 on)",M3: + 1940 ED fixed effects,"Later (1965-92) manufacturers on an inventory, kernel (per SD)",known_kz,-0.268,0.413,-1.078,0.541,0.516,8390
 "DMF (men, deaths 1975 on)",M1: birth year (and sex) only,HOLC grade D (vs A/B),holc_D,-1.294,0.366,-2.012,-0.577,0.000408,8390
 "DMF (men, deaths 1975 on)",M2: + 1940 person and household controls,HOLC grade D (vs A/B),holc_D,-0.161,0.499,-1.139,0.818,0.747,8390
 "DMF (men, deaths 1975 on)",M2 joint,"Hazardous trades kernel, with industrial and commercial land",haz_kz,0.185,0.152,-0.112,0.483,0.222,8390

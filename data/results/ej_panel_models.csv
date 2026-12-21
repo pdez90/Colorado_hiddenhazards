@@ -1,65 +1,65 @@
 outcome,model,term,b,se,p,n,tracts
-p_black,"hybrid panel, tract-clustered SE",act_w,-0.373415085031455,0.540278374178757,0.489843138661711,437,147
-p_black,"hybrid panel, tract-clustered SE",act_b,-2.33340423283108,3.89170198203049,0.549099702068369,437,147
-p_black,"hybrid panel, tract-clustered SE",leg_b,2.12475064926237,3.58661527734645,0.553887453673548,437,147
-p_black,"between tracts, spatial error (lambda 0.94)",act_b,-0.181013293019515,2.13201659107279,0.93233899583761,147,147
-p_black,"between tracts, spatial error (lambda 0.94)",leg_b,-0.437429391226931,1.67483173508526,0.793955156221172,147,147
-p_black,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.37420199872637,0.477651871598022,0.433812837346549,437,147
-p_black,"sensitivity: all manufacturers, tract-clustered SE",act_b,2.69784808398006,4.49273583094399,0.548496050363706,437,147
-p_black,"sensitivity: all manufacturers, tract-clustered SE",leg_b,-4.81139437002416,3.88566208083178,0.216303088900095,437,147
-p_hisp,"hybrid panel, tract-clustered SE",act_w,-1.16178315306519,1.27839861841153,0.363976488909071,437,147
-p_hisp,"hybrid panel, tract-clustered SE",act_b,16.8743687711657,2.91230360297916,1.33065441159888e-08,437,147
-p_hisp,"hybrid panel, tract-clustered SE",leg_b,-2.37615737335939,3.33734268654814,0.476857463053848,437,147
-p_hisp,"between tracts, spatial error (lambda 0.88)",act_b,7.80770964347188,2.06287687896079,0.000153792295985333,147,147
-p_hisp,"between tracts, spatial error (lambda 0.88)",leg_b,-1.49051266874939,1.63707946815185,0.362574398053042,147,147
-p_hisp,"sensitivity: all manufacturers, tract-clustered SE",act_w,-1.29070420463588,1.00284022684314,0.198771310226754,437,147
-p_hisp,"sensitivity: all manufacturers, tract-clustered SE",act_b,9.09230007002417,2.80236227576294,0.00126858007364943,437,147
-p_hisp,"sensitivity: all manufacturers, tract-clustered SE",leg_b,-1.26874225784864,3.10832157711367,0.683348112962317,437,147
-p_white,"hybrid panel, tract-clustered SE",act_w,-0.0740925003374257,2.60939191420446,0.977360677626455,437,147
-p_white,"hybrid panel, tract-clustered SE",act_b,-6.89331595665952,3.93108837023104,0.0802236932487117,437,147
-p_white,"hybrid panel, tract-clustered SE",leg_b,-1.95353301460994,3.84651212710543,0.61180463693802,437,147
-p_white,"between tracts, spatial error (lambda 0.88)",act_b,-4.87866312470668,2.61998302365863,0.0625893867398761,147,147
-p_white,"between tracts, spatial error (lambda 0.88)",leg_b,1.26587984634123,2.07791414802265,0.542387240440152,147,147
-p_white,"sensitivity: all manufacturers, tract-clustered SE",act_w,2.4135059449845,2.02678664420877,0.234388943086859,437,147
-p_white,"sensitivity: all manufacturers, tract-clustered SE",act_b,-8.54216831326893,4.45623106254266,0.0559140562003803,437,147
-p_white,"sensitivity: all manufacturers, tract-clustered SE",leg_b,5.16886814912291,4.05918023279397,0.203573708205126,437,147
-p_fb,"hybrid panel, tract-clustered SE",act_w,0.529797679280542,0.679443120109153,0.435966354230325,437,147
-p_fb,"hybrid panel, tract-clustered SE",act_b,0.997961630977507,0.555066444142517,0.0728936551628449,437,147
-p_fb,"hybrid panel, tract-clustered SE",leg_b,-0.115971038156174,0.538162860726093,0.829484355728296,437,147
-p_fb,"between tracts, spatial error (lambda 0.61)",act_b,1.16683200104554,0.5791227779756,0.0439228166732775,147,147
-p_fb,"between tracts, spatial error (lambda 0.61)",leg_b,-0.483913445262263,0.486586460303853,0.31997629482076,147,147
-p_fb,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.0490033562519682,0.479770536343449,0.918693946997892,437,147
-p_fb,"sensitivity: all manufacturers, tract-clustered SE",act_b,0.497982082699138,0.515512308535275,0.334591138903942,437,147
-p_fb,"sensitivity: all manufacturers, tract-clustered SE",leg_b,0.239482519179873,0.500685674555888,0.63267386709393,437,147
-ppov,"hybrid panel, tract-clustered SE",act_w,0.445245478436652,1.55409679765613,0.774635104317284,437,147
-ppov,"hybrid panel, tract-clustered SE",act_b,3.97186444072682,1.47555237485949,0.00738514522274944,437,147
-ppov,"hybrid panel, tract-clustered SE",leg_b,4.2124050536884,1.54757752595557,0.00675444118227251,437,147
-ppov,"between tracts, spatial error (lambda 0.70)",act_b,3.16738998013124,1.29384480915371,0.0143633818729529,147,147
-ppov,"between tracts, spatial error (lambda 0.70)",leg_b,2.01869052438092,1.06445913816072,0.0579009389980687,147,147
-ppov,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.494003776135885,1.01816238438251,0.627788152174263,437,147
-ppov,"sensitivity: all manufacturers, tract-clustered SE",act_b,4.17779808561825,1.5976330983714,0.00923728323751521,437,147
-ppov,"sensitivity: all manufacturers, tract-clustered SE",leg_b,1.25107786296783,1.50144316561354,0.405167282909216,437,147
-p_owner,"hybrid panel, tract-clustered SE",act_w,-1.18065265025576,1.59933234141759,0.460786862797028,437,147
-p_owner,"hybrid panel, tract-clustered SE",act_b,4.03607343199518,3.11171047356122,0.195307866140348,437,147
-p_owner,"hybrid panel, tract-clustered SE",leg_b,-7.1837924098875,3.18129297849064,0.0244388923444086,437,147
-p_owner,"between tracts, spatial error (lambda 0.63)",act_b,-0.162534091424339,3.73760486225642,0.965313995025798,147,147
-p_owner,"between tracts, spatial error (lambda 0.63)",leg_b,-3.71426939984761,3.13038528745242,0.235416421914771,147,147
-p_owner,"sensitivity: all manufacturers, tract-clustered SE",act_w,-1.40429419159093,1.10817701869693,0.205767285591547,437,147
-p_owner,"sensitivity: all manufacturers, tract-clustered SE",act_b,-1.88826837135254,2.91388227646432,0.517315490975975,437,147
-p_owner,"sensitivity: all manufacturers, tract-clustered SE",leg_b,-3.78455052268822,2.94116887933186,0.198875164403185,437,147
-lmval,"hybrid panel, tract-clustered SE",act_w,-0.0329125955414121,0.0351663742252727,0.34985302525096,431,146
-lmval,"hybrid panel, tract-clustered SE",act_b,-0.222038989366733,0.0405375206812739,7.42184459669054e-08,431,146
-lmval,"hybrid panel, tract-clustered SE",leg_b,0.0177066209476148,0.0538309282684185,0.742371194759075,431,146
-lmval,"between tracts, spatial error (lambda 0.72)",act_b,-0.13518377417654,0.0459081708513536,0.00323313833376604,146,146
-lmval,"between tracts, spatial error (lambda 0.72)",leg_b,0.0200190546769498,0.0377496607012279,0.595896424796359,146,146
-lmval,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.0483406782574515,0.0266577211601197,0.0704812124613299,431,146
-lmval,"sensitivity: all manufacturers, tract-clustered SE",act_b,-0.121363450202392,0.0472863860441183,0.0106143600021257,431,146
-lmval,"sensitivity: all manufacturers, tract-clustered SE",leg_b,0.00586702510563963,0.0486948208060206,0.904155686857191,431,146
-lmrent,"hybrid panel, tract-clustered SE",act_w,0.0211799213777033,0.0296464541815746,0.475371204629527,423,146
-lmrent,"hybrid panel, tract-clustered SE",act_b,-0.0583640695943169,0.0280161113281306,0.0378415954315036,423,146
-lmrent,"hybrid panel, tract-clustered SE",leg_b,-0.0984681951396797,0.0316448528791265,0.00198891911675495,423,146
-lmrent,"between tracts, spatial error (lambda 0.57)",act_b,-0.0298298976947339,0.0332234523834153,0.369261977728328,146,146
-lmrent,"between tracts, spatial error (lambda 0.57)",leg_b,-0.0697830694896836,0.0282938074854497,0.0136489299997995,146,146
-lmrent,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.0137963967679959,0.0242064972785248,0.569022713061528,423,146
-lmrent,"sensitivity: all manufacturers, tract-clustered SE",act_b,-0.0820275552636214,0.032979182114111,0.0132652815282028,423,146
-lmrent,"sensitivity: all manufacturers, tract-clustered SE",leg_b,-0.0348799851864988,0.030945992631025,0.260341137286964,423,146
+p_black,"hybrid panel, tract-clustered SE",act_w,-0.373439152917065,0.54028238650944,0.489818397549679,437,147
+p_black,"hybrid panel, tract-clustered SE",act_b,-2.3255130837657,3.89690040148394,0.55098262061145,437,147
+p_black,"hybrid panel, tract-clustered SE",leg_b,2.11062733200207,3.58075936823634,0.555879325938352,437,147
+p_black,"between tracts, spatial error (lambda 0.94)",act_b,-0.178953016380428,2.1342166190821,0.933176083807701,147,147
+p_black,"between tracts, spatial error (lambda 0.94)",leg_b,-0.438131633668156,1.67206119712778,0.793297650232457,147,147
+p_black,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.374202021751965,0.477652485070903,0.433813399111625,437,147
+p_black,"sensitivity: all manufacturers, tract-clustered SE",act_b,2.7020229103815,4.49668125641059,0.548228798097962,437,147
+p_black,"sensitivity: all manufacturers, tract-clustered SE",leg_b,-4.81264678924496,3.88524572189672,0.216134627441258,437,147
+p_hisp,"hybrid panel, tract-clustered SE",act_w,-1.16184200802627,1.27839659431148,0.363951452171619,437,147
+p_hisp,"hybrid panel, tract-clustered SE",act_b,16.915589850244,2.91134813534801,1.21755334798458e-08,437,147
+p_hisp,"hybrid panel, tract-clustered SE",leg_b,-2.42508650638457,3.33453050583506,0.467460472813681,437,147
+p_hisp,"between tracts, spatial error (lambda 0.88)",act_b,7.82771948709143,2.06474517059569,0.000149962807137527,147,147
+p_hisp,"between tracts, spatial error (lambda 0.88)",leg_b,-1.51321154531849,1.63430319779273,0.354494702955037,147,147
+p_hisp,"sensitivity: all manufacturers, tract-clustered SE",act_w,-1.29071404281023,1.00284651785647,0.198770705600901,437,147
+p_hisp,"sensitivity: all manufacturers, tract-clustered SE",act_b,9.10933064681642,2.80316359500238,0.0012463862542784,437,147
+p_hisp,"sensitivity: all manufacturers, tract-clustered SE",leg_b,-1.28813106908506,3.10669803534391,0.678619834024634,437,147
+p_white,"hybrid panel, tract-clustered SE",act_w,-0.0741034114949417,2.60939923306865,0.977357408058808,437,147
+p_white,"hybrid panel, tract-clustered SE",act_b,-6.88129308850919,3.93399285011857,0.0809736371087986,437,147
+p_white,"hybrid panel, tract-clustered SE",leg_b,-1.96547986916733,3.83814462197887,0.608850739264919,437,147
+p_white,"between tracts, spatial error (lambda 0.88)",act_b,-4.86248274378162,2.62284305369146,0.0637537948993372,147,147
+p_white,"between tracts, spatial error (lambda 0.88)",leg_b,1.23413604369538,2.07480030361914,0.551962725190639,147,147
+p_white,"sensitivity: all manufacturers, tract-clustered SE",act_w,2.41349602037042,2.02679484379893,0.234392753485741,437,147
+p_white,"sensitivity: all manufacturers, tract-clustered SE",act_b,-8.53053366202427,4.45884224108315,0.0563913614453754,437,147
+p_white,"sensitivity: all manufacturers, tract-clustered SE",leg_b,5.15092779239742,4.05835501620892,0.205052291252179,437,147
+p_fb,"hybrid panel, tract-clustered SE",act_w,0.529790015686463,0.679443734109046,0.435973401862044,437,147
+p_fb,"hybrid panel, tract-clustered SE",act_b,1.00276901696177,0.554735375326043,0.0713608191632759,437,147
+p_fb,"hybrid panel, tract-clustered SE",leg_b,-0.121974510684607,0.537115087701579,0.820460422806822,437,147
+p_fb,"between tracts, spatial error (lambda 0.61)",act_b,1.17029429065176,0.579579536731759,0.0434651295377111,147,147
+p_fb,"between tracts, spatial error (lambda 0.61)",leg_b,-0.487043909653896,0.485894118361345,0.316166692183279,147,147
+p_fb,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.0490051417583046,0.479770650735031,0.918691014128322,437,147
+p_fb,"sensitivity: all manufacturers, tract-clustered SE",act_b,0.500668968442269,0.515579367504635,0.332055474575303,437,147
+p_fb,"sensitivity: all manufacturers, tract-clustered SE",leg_b,0.236081608931337,0.500506193582808,0.637390956085786,437,147
+ppov,"hybrid panel, tract-clustered SE",act_w,0.445199599922894,1.55409090204274,0.774656864735962,437,147
+ppov,"hybrid panel, tract-clustered SE",act_b,3.98643707196204,1.47663626604248,0.00721512347453933,437,147
+ppov,"hybrid panel, tract-clustered SE",leg_b,4.18579126277854,1.54792576674428,0.00712072622862581,437,147
+ppov,"between tracts, spatial error (lambda 0.70)",act_b,3.17374120904407,1.29523645190413,0.014273009316113,147,147
+ppov,"between tracts, spatial error (lambda 0.70)",leg_b,1.99911970402195,1.0630513316877,0.0600333480050965,147,147
+ppov,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.494008208732876,1.01815966010481,0.627784146772065,437,147
+ppov,"sensitivity: all manufacturers, tract-clustered SE",act_b,4.18390379925709,1.59873540613472,0.00918377137760512,437,147
+ppov,"sensitivity: all manufacturers, tract-clustered SE",leg_b,1.24279976746927,1.5010451431927,0.408155602129245,437,147
+p_owner,"hybrid panel, tract-clustered SE",act_w,-1.18058520074302,1.59931685781281,0.460808122528719,437,147
+p_owner,"hybrid panel, tract-clustered SE",act_b,4.01751794655207,3.11158890219374,0.197348081075021,437,147
+p_owner,"hybrid panel, tract-clustered SE",leg_b,-7.14654872068577,3.17648480074788,0.024965931919327,437,147
+p_owner,"between tracts, spatial error (lambda 0.63)",act_b,-0.175703511665505,3.74104797918303,0.962540016283013,147,147
+p_owner,"between tracts, spatial error (lambda 0.63)",leg_b,-3.68144094080079,3.12629896383305,0.238967428830189,147,147
+p_owner,"sensitivity: all manufacturers, tract-clustered SE",act_w,-1.40428281511819,1.10817219857824,0.205768983429937,437,147
+p_owner,"sensitivity: all manufacturers, tract-clustered SE",act_b,-1.90344571605495,2.91461689616959,0.514061676537559,437,147
+p_owner,"sensitivity: all manufacturers, tract-clustered SE",leg_b,-3.76344838209293,2.9404040958588,0.201268986436575,437,147
+lmval,"hybrid panel, tract-clustered SE",act_w,-0.0328968539376695,0.0351657844012303,0.35007522240734,431,146
+lmval,"hybrid panel, tract-clustered SE",act_b,-0.222268370553168,0.0405614505029615,7.32755056230421e-08,431,146
+lmval,"hybrid panel, tract-clustered SE",leg_b,0.0179742309272458,0.0536997375640533,0.738004261548662,431,146
+lmval,"between tracts, spatial error (lambda 0.72)",act_b,-0.135278590611462,0.0459501597202519,0.00323969918452294,146,146
+lmval,"between tracts, spatial error (lambda 0.72)",leg_b,0.0200680043909113,0.0376949224392303,0.594463172624776,146,146
+lmval,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.0483400111039361,0.0266584029743397,0.0704922395646368,431,146
+lmval,"sensitivity: all manufacturers, tract-clustered SE",act_b,-0.121396112031012,0.0473140104097653,0.0106387323775837,431,146
+lmval,"sensitivity: all manufacturers, tract-clustered SE",leg_b,0.0059019032021337,0.0486590881261556,0.903518245310413,431,146
+lmrent,"hybrid panel, tract-clustered SE",act_w,0.0211633615308692,0.0296460271923954,0.475709853656053,423,146
+lmrent,"hybrid panel, tract-clustered SE",act_b,-0.0586181938189748,0.0280692155440975,0.037375752210331,423,146
+lmrent,"hybrid panel, tract-clustered SE",leg_b,-0.0979537559472382,0.0316411437883256,0.00209608957357478,423,146
+lmrent,"between tracts, spatial error (lambda 0.57)",act_b,-0.0300075139882479,0.0332593361771561,0.36693561002191,146,146
+lmrent,"between tracts, spatial error (lambda 0.57)",leg_b,-0.0692358354811399,0.0282616897815892,0.0142930697952541,146,146
+lmrent,"sensitivity: all manufacturers, tract-clustered SE",act_w,-0.0138004025458674,0.0242064232492294,0.568909398860126,423,146
+lmrent,"sensitivity: all manufacturers, tract-clustered SE",act_b,-0.0821437316707481,0.0330024824146477,0.0132006240032525,423,146
+lmrent,"sensitivity: all manufacturers, tract-clustered SE",leg_b,-0.0347121116378831,0.0309351867696524,0.262472312096832,423,146

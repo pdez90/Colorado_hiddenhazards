@@ -16,7 +16,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.99709,39.64854,persistent,1965,2002,22,13,TRUE,Fabricated metals,Fabricated metals,6,,,TRUE
 -104.99709,39.65305,"persistent, sector turnover",1965,2002,20,6,TRUE,Machinery,Primary metals,7,1956,1,TRUE
 -104.99709,39.65755,intermittent,1965,2002,13,3,TRUE,Machinery,,6,,,TRUE
--104.99709,39.66206,"persistent, sector turnover",1965,2002,22,9,TRUE,Machinery,,9,1935,1,TRUE
+-104.99709,39.66206,"persistent, sector turnover",1965,2002,22,9,TRUE,Machinery,,8,1935,1,TRUE
 -104.99709,39.66656,persistent,1965,2002,21,5,TRUE,,,8,,,TRUE
 -104.99709,39.67107,"persistent, sector turnover",1967,2002,20,5,TRUE,Machinery,,5,,,TRUE
 -104.99708,39.67557,persistent,1965,2002,22,10,TRUE,,,5,,,TRUE
@@ -27,7 +27,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.99708,39.7026,"persistent, sector turnover",1965,2002,19,4,TRUE,Printing,,6,,,TRUE
 -104.99708,39.70711,"persistent, sector turnover",1965,2002,19,2,TRUE,Chemicals,,7,,,TRUE
 -104.99708,39.71161,"persistent, sector turnover",1965,2002,22,11,TRUE,Printing,,7,,,TRUE
--104.99708,39.71612,"persistent, sector turnover",1965,2002,22,8,TRUE,Furniture,,7,,,TRUE
+-104.99708,39.71612,"persistent, sector turnover",1965,2002,22,8,TRUE,Furniture,,6,,,TRUE
 -104.99708,39.72062,"persistent, sector turnover",1966,2002,15,2,TRUE,Printing,,5,,,TRUE
 -104.99708,39.72513,"persistent, sector turnover",1965,2002,22,7,TRUE,Food,,5,,,TRUE
 -104.99708,39.72963,"persistent, sector turnover",1966,2002,21,11,TRUE,Printing,,7,,,TRUE
@@ -56,7 +56,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.99707,39.91434,emerging,1992,1993,2,1,FALSE,Misc. manufacturing,,2,,,TRUE
 -104.99707,39.97291,emerging,1980,1990,4,1,FALSE,Printing,Printing,1,,,FALSE
 -104.99706,40.23419,emerging,1990,1990,1,1,FALSE,Lumber & wood,Lumber & wood,1,,,FALSE
--104.99706,40.23869,emerging,1982,2002,8,2,TRUE,Instruments,Chemicals,3,,,FALSE
+-104.99706,40.23869,emerging,1982,2002,9,2,TRUE,Instruments,Chemicals,3,,,FALSE
 -104.99705,40.45041,emerging,1993,2002,2,1,TRUE,Machinery,Machinery,1,,,FALSE
 -104.99705,40.52248,emerging,1982,1986,3,1,FALSE,Electronics,Electronics,1,,,FALSE
 -104.99145,38.07602,emerging,1983,1990,4,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
@@ -71,10 +71,9 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.99126,39.60799,emerging,1980,1986,5,1,FALSE,Printing,Printing,1,,,TRUE
 -104.99126,39.6125,emerging,2002,2002,1,2,FALSE,,,1,,,TRUE
 -104.99126,39.61701,"persistent, sector turnover",1965,2002,18,1,TRUE,Rubber & plastics,Fabricated metals,5,,,TRUE
--104.99126,39.62151,intermittent,1965,2002,10,2,TRUE,Instruments,,8,,,TRUE
+-104.99126,39.62151,intermittent,1965,2002,9,2,TRUE,Instruments,,7,,,TRUE
 -104.99126,39.62602,intermittent,1965,1982,5,1,TRUE,Rubber & plastics,"Stone, clay & glass",2,,,TRUE
 -104.99126,39.63052,intermittent,1974,2002,4,1,FALSE,"Stone, clay & glass",Electronics,3,,,TRUE
--104.99126,39.63503,emerging,1986,1986,1,1,TRUE,Transportation eq.,Transportation eq.,1,,,TRUE
 -104.99126,39.64404,intermittent,1979,1983,3,1,FALSE,Apparel,Apparel,1,,,TRUE
 -104.99126,39.65305,"persistent, sector turnover",1965,2002,16,5,FALSE,Printing,,3,,,TRUE
 -104.99126,39.65755,"persistent, sector turnover",1966,2002,14,2,FALSE,Printing,,3,,,TRUE
@@ -86,7 +85,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.99125,39.68458,"persistent, sector turnover",1966,2002,21,6,TRUE,Transportation eq.,,10,1933,1,TRUE
 -104.99125,39.68909,"persistent, sector turnover",1965,2002,22,8,TRUE,Lumber & wood,,8,1914,2,TRUE
 -104.99125,39.69359,"persistent, sector turnover",1965,2002,22,10,TRUE,Fabricated metals,,4,1950,2,TRUE
--104.99125,39.6981,persistent,1965,2002,21,7,TRUE,,,7,1950,1,TRUE
+-104.99125,39.6981,persistent,1965,2002,21,7,TRUE,,,8,1950,1,TRUE
 -104.99125,39.7026,persistent,1965,2002,20,3,TRUE,,,5,,,TRUE
 -104.99125,39.70711,intermittent,1965,2002,11,4,TRUE,Machinery,Machinery,4,1956,1,TRUE
 -104.99125,39.71161,"persistent, sector turnover",1965,2002,22,7,TRUE,Food,,8,1950,1,TRUE
@@ -103,17 +102,17 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.99124,39.76117,emerging,1990,2002,5,3,TRUE,Food,,3,,,TRUE
 -104.99124,39.77018,intermittent,1971,2002,17,4,TRUE,Instruments,Petroleum,7,,,TRUE
 -104.99124,39.77469,"persistent, sector turnover",1966,2002,21,7,TRUE,Fabricated metals,,4,,,TRUE
--104.99124,39.77919,intermittent,1976,2002,13,4,TRUE,Chemicals,,4,,,TRUE
+-104.99124,39.77919,intermittent,1976,2002,13,4,TRUE,Chemicals,,3,,,TRUE
 -104.99124,39.7837,persistent,1965,2002,20,3,TRUE,,,4,,,TRUE
 -104.99124,39.7882,persistent,1966,2002,20,5,TRUE,Machinery,Machinery,5,,,TRUE
 -104.99124,39.79271,persistent,1966,2002,20,2,TRUE,Petroleum,Petroleum,2,1956,1,TRUE
--104.99124,39.79721,"persistent, sector turnover",1965,2002,20,4,TRUE,,Lumber & wood,9,,,TRUE
+-104.99124,39.79721,"persistent, sector turnover",1965,2002,20,4,TRUE,,Lumber & wood,10,,,TRUE
 -104.99124,39.80622,former (gone by 1980s),1965,1967,2,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,TRUE
 -104.99124,39.81073,emerging,1980,2002,8,3,TRUE,Apparel,,3,,,TRUE
 -104.99124,39.81523,emerging,1980,1980,1,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,TRUE
 -104.99124,39.82424,emerging,1988,1988,1,1,FALSE,Apparel,Apparel,1,,,TRUE
 -104.99123,39.84677,intermittent,1973,2002,13,2,TRUE,Printing,Transportation eq.,2,,,TRUE
--104.99123,39.85127,intermittent,1974,2002,13,2,TRUE,Fabricated metals,Fabricated metals,4,,,TRUE
+-104.99123,39.85127,intermittent,1974,2002,14,2,TRUE,Fabricated metals,Fabricated metals,4,,,TRUE
 -104.99123,39.86028,former (gone by 1980s),1965,1965,1,1,FALSE,Printing,Printing,1,,,TRUE
 -104.99123,39.8738,emerging,1983,1985,2,2,FALSE,Instruments,Food,2,,,TRUE
 -104.99123,39.8783,emerging,1999,1999,1,1,TRUE,Chemicals,Chemicals,1,,,TRUE
@@ -178,7 +177,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.9854,39.7927,"persistent, sector turnover",1966,2002,14,5,TRUE,Chemicals,Rubber & plastics,8,,,TRUE
 -104.9854,39.79721,emerging,1982,2002,8,3,TRUE,Apparel,,3,,,TRUE
 -104.9854,39.80171,persistent,1966,2002,21,5,TRUE,,,7,,,TRUE
--104.9854,39.80622,"persistent, sector turnover",1966,2002,17,7,TRUE,"Stone, clay & glass",,6,,,TRUE
+-104.9854,39.80622,"persistent, sector turnover",1966,2002,18,7,TRUE,"Stone, clay & glass",,6,,,TRUE
 -104.9854,39.81073,"persistent, sector turnover",1966,2002,20,5,TRUE,Food,,5,,,TRUE
 -104.9854,39.81523,intermittent,1979,1983,2,1,FALSE,Lumber & wood,Lumber & wood,1,,,TRUE
 -104.98539,39.81974,emerging,1993,2002,3,5,TRUE,Electronics,,3,,,TRUE
@@ -239,7 +238,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.97955,39.82424,emerging,1985,2002,7,4,TRUE,Printing,,4,,,TRUE
 -104.97955,39.82874,intermittent,1973,2002,9,6,TRUE,Machinery,,4,,,TRUE
 -104.97955,39.83325,intermittent,1976,2002,13,5,TRUE,Furniture,,4,,,TRUE
--104.97955,39.83775,intermittent,1965,2002,13,2,TRUE,Food,Fabricated metals,5,,,TRUE
+-104.97955,39.83775,"persistent, sector turnover",1965,2002,14,2,TRUE,Food,Fabricated metals,5,,,TRUE
 -104.97955,39.84226,emerging,1985,1985,1,1,FALSE,Lumber & wood,Lumber & wood,1,,,TRUE
 -104.97954,39.84676,intermittent,1965,2002,3,1,TRUE,Printing,Transportation eq.,2,,,TRUE
 -104.97954,39.85127,intermittent,1965,2002,4,1,TRUE,Food,Transportation eq.,3,,,TRUE
@@ -248,8 +247,8 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.97953,39.8783,intermittent,1974,1999,5,1,TRUE,Chemicals,Transportation eq.,3,,,TRUE
 -104.97953,39.89181,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
 -104.97953,39.90983,emerging,1993,1999,2,4,TRUE,,Lumber & wood,2,,,TRUE
--104.97952,39.91434,emerging,1980,1993,6,2,TRUE,Printing,,2,,,TRUE
--104.97952,39.91884,emerging,1986,2002,6,2,TRUE,Electronics,,3,,,TRUE
+-104.97952,39.91434,emerging,1980,1993,7,2,TRUE,Printing,,2,,,TRUE
+-104.97952,39.91884,emerging,1986,2002,6,2,TRUE,Machinery,,3,,,TRUE
 -104.97952,39.92335,emerging,1980,1999,9,3,TRUE,Machinery,,4,,,TRUE
 -104.9795,39.98642,emerging,1980,1988,5,2,TRUE,Lumber & wood,Fabricated metals,3,,,FALSE
 -104.9795,39.99092,former (gone by 1980s),1979,1979,1,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
@@ -264,7 +263,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.97944,40.20715,emerging,1999,2002,2,7,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -104.97943,40.21166,emerging,1999,2002,2,2,TRUE,Machinery,Fabricated metals,2,,,FALSE
 -104.97937,40.43239,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
--104.97934,40.53149,intermittent,1973,2002,12,2,TRUE,Machinery,Fabricated metals,2,,,FALSE
+-104.97934,40.53149,intermittent,1973,2002,13,2,TRUE,Machinery,Fabricated metals,2,,,FALSE
 -104.97385,39.4458,emerging,1986,1986,1,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
 -104.97385,39.45031,emerging,1990,1999,2,1,FALSE,Lumber & wood,Lumber & wood,1,,,FALSE
 -104.97381,39.54942,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
@@ -280,7 +279,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.97375,39.70711,emerging,1986,1986,1,1,FALSE,Leather,Leather,1,,,TRUE
 -104.97375,39.71161,former (gone by 1980s),1971,1971,1,1,FALSE,Lumber & wood,Lumber & wood,1,1950,1,TRUE
 -104.97375,39.71612,emerging,1999,2002,2,1,TRUE,Chemicals,Chemicals,1,,,TRUE
--104.97375,39.72062,persistent,1966,1990,15,3,FALSE,Lumber & wood,Lumber & wood,2,,,TRUE
+-104.97375,39.72062,persistent,1966,1990,16,3,FALSE,Lumber & wood,Lumber & wood,2,,,TRUE
 -104.97375,39.72513,emerging,1980,2002,10,2,TRUE,Machinery,,4,,,TRUE
 -104.97374,39.72963,emerging,1986,1988,2,1,FALSE,"Stone, clay & glass",Printing,2,,,TRUE
 -104.97374,39.73864,"persistent, sector turnover",1967,2002,14,3,TRUE,Printing,Machinery,4,,,TRUE
@@ -499,7 +498,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.94452,39.79269,persistent,1965,1999,18,3,TRUE,Fabricated metals,Fabricated metals,4,,,TRUE
 -104.94452,39.7972,intermittent,1977,2002,11,2,TRUE,Fabricated metals,Petroleum,3,,,TRUE
 -104.94451,39.81071,intermittent,1974,1993,2,1,FALSE,Misc. manufacturing,,2,,,TRUE
--104.9445,39.81972,emerging,1985,2002,4,2,TRUE,Fabricated metals,,4,,,TRUE
+-104.9445,39.81972,emerging,1985,2002,4,2,TRUE,Fabricated metals,,3,,,TRUE
 -104.94447,39.85126,emerging,1985,1985,1,1,FALSE,Paper,Paper,1,,,TRUE
 -104.94447,39.86027,former (gone by 1980s),1977,1977,1,1,FALSE,Electronics,Electronics,1,,,TRUE
 -104.94446,39.86477,former (gone by 1980s),1971,1980,3,1,FALSE,Apparel,Food,3,,,TRUE
@@ -520,7 +519,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.93877,39.68907,intermittent,1973,2002,14,3,FALSE,Printing,,3,,,TRUE
 -104.93877,39.69358,"persistent, sector turnover",1966,2002,16,10,TRUE,Petroleum,,3,,,TRUE
 -104.93876,39.69808,emerging,1980,2002,5,3,TRUE,Printing,,2,,,TRUE
--104.93876,39.70259,intermittent,1965,2002,9,4,TRUE,,,5,,,TRUE
+-104.93876,39.70259,intermittent,1965,2002,10,4,TRUE,,,6,,,TRUE
 -104.93876,39.70709,intermittent,1966,2002,12,3,TRUE,,Fabricated metals,5,,,TRUE
 -104.93875,39.7116,intermittent,1977,2002,9,1,FALSE,Printing,,2,,,TRUE
 -104.93875,39.7161,intermittent,1965,1992,4,2,FALSE,,Misc. manufacturing,4,,,TRUE
@@ -570,16 +569,16 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.93286,39.77016,"persistent, sector turnover",1965,2002,21,4,TRUE,Paper,,7,,,TRUE
 -104.93286,39.77467,intermittent,1974,2002,15,4,TRUE,Machinery,,4,,,TRUE
 -104.93285,39.77917,"persistent, sector turnover",1965,2002,21,5,TRUE,Paper,,6,,,TRUE
--104.93285,39.78368,persistent,1966,2002,15,3,TRUE,Fabricated metals,,2,,,TRUE
+-104.93285,39.78368,persistent,1966,2002,16,3,TRUE,Fabricated metals,,2,,,TRUE
 -104.93285,39.78818,intermittent,1977,2002,11,3,TRUE,Fabricated metals,,4,,,TRUE
 -104.93284,39.79269,"persistent, sector turnover",1966,2002,13,2,TRUE,Printing,Machinery,4,,,TRUE
 -104.93283,39.8017,"persistent, sector turnover",1966,2002,14,4,TRUE,Transportation eq.,,6,,,TRUE
 -104.93283,39.8062,persistent,1965,2002,22,6,TRUE,,,6,,,TRUE
 -104.93282,39.81071,"persistent, sector turnover",1966,2002,19,5,TRUE,Fabricated metals,,6,,,TRUE
--104.93281,39.81972,persistent,1965,1993,16,2,TRUE,Primary metals,"Stone, clay & glass",2,,,TRUE
+-104.93281,39.81972,persistent,1965,1993,17,2,TRUE,Primary metals,"Stone, clay & glass",2,,,TRUE
 -104.93281,39.82873,emerging,1986,1993,5,1,TRUE,Transportation eq.,Transportation eq.,1,,,TRUE
 -104.9328,39.83323,"persistent, sector turnover",1968,2002,12,2,TRUE,Machinery,Transportation eq.,4,,,TRUE
--104.9328,39.83774,intermittent,1965,1990,2,1,TRUE,,Petroleum,2,,,TRUE
+-104.9328,39.83774,intermittent,1965,1990,3,1,TRUE,,Petroleum,2,,,TRUE
 -104.92889,37.92278,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -104.928,38.82852,emerging,1999,1999,1,1,FALSE,Food,Food,1,,,FALSE
 -104.92724,39.56743,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
@@ -605,14 +604,14 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.92702,39.77016,persistent,1965,2002,22,11,TRUE,,,6,,,TRUE
 -104.92702,39.77466,"persistent, sector turnover",1965,2002,22,9,TRUE,Apparel,,3,,,TRUE
 -104.92702,39.77917,"persistent, sector turnover",1965,2002,21,7,TRUE,Paper,,8,,,TRUE
--104.92701,39.78367,intermittent,1979,2002,6,2,TRUE,Rubber & plastics,,3,,,TRUE
+-104.92701,39.78367,intermittent,1979,2002,7,2,TRUE,Rubber & plastics,,3,,,TRUE
 -104.92701,39.78818,intermittent,1976,2002,9,1,FALSE,Paper,,3,,,TRUE
 -104.927,39.79268,intermittent,1966,2002,11,3,TRUE,Machinery,,5,,,TRUE
 -104.927,39.79719,intermittent,1973,2002,11,2,TRUE,Electronics,,3,,,TRUE
--104.92699,39.80169,persistent,1966,2002,18,2,TRUE,Machinery,Fabricated metals,2,,,TRUE
+-104.92699,39.80169,persistent,1966,2002,19,2,TRUE,Machinery,Fabricated metals,2,,,TRUE
 -104.92698,39.8107,intermittent,1971,1986,7,1,TRUE,Transportation eq.,Transportation eq.,2,,,TRUE
 -104.92697,39.81971,intermittent,1973,1999,10,1,TRUE,"Stone, clay & glass",Lumber & wood,5,,,TRUE
--104.92697,39.82422,"persistent, sector turnover",1966,2002,15,3,TRUE,Fabricated metals,Machinery,5,,,TRUE
+-104.92697,39.82422,"persistent, sector turnover",1966,2002,16,3,TRUE,Fabricated metals,Machinery,5,,,TRUE
 -104.92696,39.82872,"persistent, sector turnover",1965,2002,19,3,TRUE,Food,,3,,,TRUE
 -104.92696,39.83323,emerging,1985,2002,8,3,TRUE,Printing,Transportation eq.,2,,,TRUE
 -104.92695,39.83773,emerging,1999,2002,2,2,TRUE,Fabricated metals,Petroleum,2,,,TRUE
@@ -622,7 +621,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.92689,39.8963,intermittent,1974,2002,8,1,TRUE,Rubber & plastics,Fabricated metals,3,,,TRUE
 -104.92669,40.081,emerging,2002,2002,1,1,TRUE,Transportation eq.,Transportation eq.,1,,,FALSE
 -104.92221,38.85555,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
--104.9222,38.86006,"persistent, sector turnover",1965,2002,20,3,TRUE,Misc. manufacturing,,6,,,FALSE
+-104.9222,38.86006,"persistent, sector turnover",1965,2002,21,3,TRUE,Misc. manufacturing,,7,,,FALSE
 -104.9222,38.86456,former (gone by 1980s),1965,1968,4,1,TRUE,Food,Chemicals,4,,,FALSE
 -104.92142,39.56742,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
 -104.92141,39.57193,emerging,1993,1993,1,1,FALSE,Electronics,Electronics,1,,,TRUE
@@ -652,13 +651,13 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.92119,39.77015,"persistent, sector turnover",1966,2002,16,3,TRUE,Printing,,4,,,TRUE
 -104.92118,39.77466,"persistent, sector turnover",1966,2002,18,3,TRUE,Misc. manufacturing,,7,,,TRUE
 -104.92118,39.77916,intermittent,1970,2002,17,4,TRUE,Machinery,Rubber & plastics,5,,,TRUE
--104.92117,39.78367,"persistent, sector turnover",1968,2002,18,4,TRUE,Paper,Chemicals,5,,,TRUE
+-104.92117,39.78367,"persistent, sector turnover",1968,2002,19,4,TRUE,Paper,Chemicals,5,,,TRUE
 -104.92116,39.79268,emerging,1993,1999,2,2,TRUE,Transportation eq.,Fabricated metals,2,,,TRUE
 -104.92116,39.79718,intermittent,1974,2002,14,4,TRUE,Fabricated metals,,4,,,TRUE
 -104.92115,39.80169,emerging,1983,2002,8,4,TRUE,Fabricated metals,,6,,,TRUE
 -104.92114,39.8107,intermittent,1966,1983,13,2,TRUE,Food,Food,1,,,TRUE
 -104.92114,39.8152,"persistent, sector turnover",1966,2002,19,2,TRUE,Transportation eq.,,3,,,TRUE
--104.92112,39.82421,intermittent,1970,2002,13,2,TRUE,Machinery,Machinery,2,,,TRUE
+-104.92112,39.82421,intermittent,1970,2002,14,2,TRUE,Machinery,Machinery,2,,,TRUE
 -104.92112,39.82872,intermittent,1973,2002,4,1,FALSE,Apparel,,2,,,TRUE
 -104.92111,39.83773,intermittent,1974,2002,4,2,TRUE,Fabricated metals,Fabricated metals,2,,,TRUE
 -104.9211,39.84674,former (gone by 1980s),1965,1965,1,2,FALSE,Food,Food,1,,,TRUE
@@ -706,10 +705,10 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.91527,39.83322,emerging,1999,2002,2,4,TRUE,Fabricated metals,Fabricated metals,1,,,TRUE
 -104.91527,39.83773,emerging,1985,2002,4,1,FALSE,Food,,2,,,TRUE
 -104.91526,39.84223,intermittent,1965,1999,6,1,TRUE,Fabricated metals,Petroleum,3,,,TRUE
--104.91524,39.85575,intermittent,1966,1983,10,1,TRUE,Fabricated metals,Apparel,4,,,TRUE
+-104.91524,39.85575,intermittent,1966,1986,11,1,TRUE,Fabricated metals,Transportation eq.,5,,,TRUE
 -104.91524,39.86025,emerging,1988,2002,2,2,TRUE,Misc. manufacturing,Chemicals,2,,,TRUE
 -104.91489,40.13955,emerging,1992,1992,1,1,FALSE,Lumber & wood,Lumber & wood,1,,,FALSE
--104.91465,40.33326,emerging,1990,1993,3,1,TRUE,Chemicals,Chemicals,1,,,FALSE
+-104.91465,40.33326,emerging,1986,1993,4,1,TRUE,Chemicals,Chemicals,1,,,FALSE
 -104.91447,40.4774,emerging,1983,1990,4,1,FALSE,Food,Food,1,,,FALSE
 -104.91068,38.85554,intermittent,1970,1999,10,3,TRUE,Machinery,Apparel,6,,,FALSE
 -104.91068,38.86005,emerging,1990,1999,3,1,FALSE,Printing,Printing,1,,,FALSE
@@ -718,7 +717,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.90975,39.58994,emerging,1999,1999,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,TRUE
 -104.90974,39.59444,emerging,1982,1983,2,1,FALSE,Printing,Printing,1,,,TRUE
 -104.9097,39.62598,emerging,1982,1993,3,2,TRUE,Rubber & plastics,,3,,,TRUE
--104.90966,39.65301,intermittent,1977,2002,5,2,TRUE,"Stone, clay & glass",Fabricated metals,4,,,TRUE
+-104.90966,39.65301,intermittent,1977,2002,6,2,TRUE,"Stone, clay & glass",Fabricated metals,4,,,TRUE
 -104.90965,39.66202,emerging,1999,1999,1,1,TRUE,Chemicals,Chemicals,1,,,TRUE
 -104.90963,39.67554,emerging,1993,2002,3,1,TRUE,Electronics,Machinery,3,,,TRUE
 -104.90963,39.68004,intermittent,1973,2002,9,3,TRUE,Electronics,,5,,,TRUE
@@ -751,8 +750,8 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.90442,39.22951,emerging,1993,1999,2,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -104.90395,39.56741,emerging,1993,1999,2,1,FALSE,,Printing,2,,,TRUE
 -104.90393,39.58092,emerging,1983,2002,7,2,TRUE,Printing,Electronics,2,,,TRUE
--104.90392,39.59444,emerging,1985,1993,2,3,TRUE,Machinery,,2,,,TRUE
--104.90391,39.59895,emerging,1988,2002,4,5,TRUE,,,2,,,TRUE
+-104.90392,39.59444,emerging,1993,1993,1,3,FALSE,,,1,,,TRUE
+-104.90391,39.59895,emerging,1985,2002,5,5,TRUE,Machinery,,3,,,TRUE
 -104.9039,39.60345,emerging,1986,1993,2,4,FALSE,Printing,,2,,,TRUE
 -104.9039,39.60796,emerging,1983,2002,6,9,TRUE,Printing,,2,,,TRUE
 -104.90389,39.61246,emerging,1986,1993,2,2,FALSE,,,1,,,TRUE
@@ -806,8 +805,8 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.89795,39.69355,emerging,1985,2002,5,2,TRUE,Printing,,3,,,TRUE
 -104.89788,39.7386,former (gone by 1980s),1971,1971,1,1,TRUE,Transportation eq.,Transportation eq.,1,,,TRUE
 -104.89783,39.77464,"persistent, sector turnover",1965,2002,21,6,TRUE,Food,,9,,,TRUE
--104.89773,39.84222,emerging,1990,1993,2,1,TRUE,Fabricated metals,Fabricated metals,1,,,TRUE
--104.89771,39.85123,intermittent,1973,1999,8,1,FALSE,Furniture,Furniture,2,,,TRUE
+-104.89773,39.84222,emerging,1985,1993,4,1,TRUE,Fabricated metals,Fabricated metals,1,,,TRUE
+-104.89771,39.85123,intermittent,1973,1999,9,1,FALSE,Furniture,Furniture,2,,,TRUE
 -104.89769,39.86925,emerging,1999,2002,2,1,TRUE,,Fabricated metals,2,,,TRUE
 -104.89677,40.47739,emerging,1985,2002,7,2,FALSE,Lumber & wood,,3,,,FALSE
 -104.89676,40.48189,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
@@ -834,7 +833,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.8922,39.63948,emerging,1983,2002,5,1,TRUE,,,4,,,TRUE
 -104.89215,39.67102,intermittent,1965,2002,5,2,TRUE,Fabricated metals,,4,,,TRUE
 -104.89214,39.67552,intermittent,1973,2002,16,6,TRUE,Lumber & wood,,4,,,TRUE
--104.89214,39.68003,intermittent,1979,2002,12,6,TRUE,Rubber & plastics,,6,,,TRUE
+-104.89214,39.68003,intermittent,1979,2002,12,6,TRUE,Rubber & plastics,,5,,,TRUE
 -104.89212,39.69354,emerging,1986,2002,7,4,TRUE,Printing,,3,,,TRUE
 -104.89211,39.69805,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
 -104.89205,39.73859,intermittent,1965,1993,3,1,TRUE,Printing,Fabricated metals,2,,,TRUE
@@ -844,7 +843,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.89198,39.78365,emerging,1986,1986,1,1,FALSE,Apparel,Apparel,1,,,TRUE
 -104.89197,39.78815,former (gone by 1980s),1967,1967,1,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,TRUE
 -104.89187,39.85122,intermittent,1965,2002,6,2,TRUE,Fabricated metals,Fabricated metals,2,,,TRUE
--104.89184,39.86924,intermittent,1970,2002,13,3,TRUE,Transportation eq.,Machinery,5,,,TRUE
+-104.89184,39.86924,intermittent,1970,2002,14,3,TRUE,Transportation eq.,Machinery,5,,,TRUE
 -104.89182,39.88276,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
 -104.8911,40.33324,emerging,1988,2002,4,1,FALSE,Food,,2,,,FALSE
 -104.89089,40.46387,emerging,1999,2002,2,1,TRUE,Instruments,Rubber & plastics,2,,,FALSE
@@ -890,7 +889,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.88183,38.87805,intermittent,1967,1988,8,2,TRUE,Rubber & plastics,Electronics,3,,,FALSE
 -104.88148,39.08981,emerging,1999,1999,1,1,FALSE,Electronics,Electronics,1,,,FALSE
 -104.88146,39.10333,emerging,1999,2002,2,1,FALSE,Electronics,Electronics,1,,,FALSE
--104.88093,39.41421,emerging,1980,1999,7,1,TRUE,Fabricated metals,Machinery,3,,,FALSE
+-104.88093,39.41421,emerging,1980,1999,8,2,TRUE,Fabricated metals,Machinery,3,,,FALSE
 -104.88067,39.56739,emerging,1986,2002,5,3,TRUE,Instruments,,4,,,TRUE
 -104.88066,39.57189,emerging,1993,1993,1,1,FALSE,,,1,,,TRUE
 -104.88065,39.5764,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
@@ -1038,7 +1037,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.86276,39.79262,intermittent,1976,2002,7,3,TRUE,Chemicals,Chemicals,2,,,TRUE
 -104.86275,39.79713,intermittent,1979,2002,6,3,TRUE,Instruments,,5,,,TRUE
 -104.8625,39.92327,intermittent,1979,1983,3,1,TRUE,Transportation eq.,Transportation eq.,1,,,TRUE
--104.86249,39.92777,emerging,1980,2002,8,1,TRUE,Machinery,Fabricated metals,3,,,TRUE
+-104.86249,39.92777,emerging,1980,2002,9,1,TRUE,Machinery,Fabricated metals,3,,,TRUE
 -104.8589,38.81494,former (gone by 1980s),1965,1968,3,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
 -104.85889,38.81945,emerging,1986,1986,1,1,FALSE,Furniture,Furniture,1,,,FALSE
 -104.85888,38.82395,emerging,1980,1986,3,1,FALSE,Food,Textiles,2,,,FALSE
@@ -1070,7 +1069,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.85714,39.6845,emerging,1983,1983,1,1,FALSE,Printing,Printing,1,,,TRUE
 -104.85712,39.69801,emerging,2002,2002,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,TRUE
 -104.85707,39.72054,intermittent,1974,2002,5,1,TRUE,Primary metals,,2,,,TRUE
--104.85703,39.73856,"persistent, sector turnover",1966,1999,12,2,TRUE,Fabricated metals,,4,,,TRUE
+-104.85703,39.73856,"persistent, sector turnover",1966,1999,13,2,TRUE,Fabricated metals,,4,,,TRUE
 -104.85698,39.76559,intermittent,1970,2002,14,5,TRUE,Machinery,Fabricated metals,7,,,TRUE
 -104.85697,39.77009,intermittent,1974,2002,15,3,TRUE,Paper,,4,,,TRUE
 -104.85696,39.7746,intermittent,1974,1982,5,1,TRUE,Machinery,Machinery,1,,,TRUE
@@ -1184,7 +1183,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.83608,38.72029,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -104.83589,38.80139,persistent,1965,1993,18,1,FALSE,,Food,2,,,FALSE
 -104.83588,38.8059,emerging,1986,1993,4,1,FALSE,Apparel,Apparel,1,,,FALSE
--104.83583,38.82843,intermittent,1965,2002,9,2,TRUE,Misc. manufacturing,Machinery,4,,,FALSE
+-104.83583,38.82843,intermittent,1965,2002,10,2,TRUE,Misc. manufacturing,Machinery,5,,,FALSE
 -104.83582,38.83293,persistent,1965,2002,19,5,TRUE,,,7,1941,2,FALSE
 -104.83581,38.83744,former (gone by 1980s),1971,1976,4,2,TRUE,Transportation eq.,Fabricated metals,3,,,FALSE
 -104.8358,38.84194,intermittent,1966,2002,9,2,TRUE,Printing,,3,,,FALSE
@@ -1404,7 +1403,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.8094,40.08087,persistent,1968,1990,11,1,FALSE,Food,Food,1,,,FALSE
 -104.80939,40.08537,intermittent,1968,1999,10,2,TRUE,Food,Food,2,,,FALSE
 -104.80938,40.08988,intermittent,1968,2002,9,1,TRUE,Transportation eq.,,3,,,FALSE
--104.80937,40.09438,intermittent,1979,2002,5,1,TRUE,Machinery,Transportation eq.,3,,,FALSE
+-104.80937,40.09438,intermittent,1979,2002,6,1,TRUE,Machinery,Transportation eq.,3,,,FALSE
 -104.80935,40.09889,emerging,2002,2002,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -104.80715,38.78332,emerging,1982,1985,3,1,FALSE,Electronics,Electronics,1,,,FALSE
 -104.80714,38.78783,emerging,1992,2002,4,1,FALSE,Misc. manufacturing,Electronics,3,,,FALSE
@@ -1492,7 +1491,6 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.79287,39.72945,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
 -104.79211,39.98173,emerging,1983,1983,1,1,FALSE,Instruments,Instruments,1,,,FALSE
 -104.7921,39.98623,former (gone by 1980s),1977,1977,1,1,FALSE,Misc. manufacturing,Misc. manufacturing,1,,,FALSE
--104.7908,40.40968,emerging,1986,1986,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -104.79321,37.61617,intermittent,1965,2002,3,1,TRUE,Fabricated metals,,2,,,FALSE
 -104.78987,38.7878,emerging,1982,2002,10,3,TRUE,Electronics,,4,,,FALSE
 -104.78985,38.79231,emerging,1985,2002,7,3,TRUE,Electronics,,3,,,FALSE
@@ -1563,7 +1561,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.77803,38.89141,emerging,2002,2002,1,1,FALSE,Electronics,Electronics,1,,,FALSE
 -104.77799,38.90493,emerging,1990,1993,2,3,FALSE,,,1,,,FALSE
 -104.77798,38.90944,emerging,1999,1999,1,1,FALSE,Misc. manufacturing,Misc. manufacturing,1,,,FALSE
--104.77611,39.49965,emerging,1982,1993,6,1,TRUE,Fabricated metals,Fabricated metals,2,,,FALSE
+-104.77611,39.49965,emerging,1982,1993,7,1,TRUE,Fabricated metals,Fabricated metals,2,,,FALSE
 -104.77575,39.61228,emerging,1999,1999,1,1,FALSE,,,1,,,TRUE
 -104.77573,39.61679,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
 -104.77572,39.62129,emerging,1988,2002,3,1,FALSE,,,2,,,TRUE
@@ -1632,7 +1630,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.76099,38.81478,emerging,1993,2002,3,4,TRUE,,Transportation eq.,2,,,FALSE
 -104.76096,38.82379,emerging,1993,1993,1,1,FALSE,Food,Food,1,,,FALSE
 -104.76092,38.83731,intermittent,1973,2002,12,8,TRUE,Rubber & plastics,Transportation eq.,5,,,FALSE
--104.76089,38.84632,intermittent,1977,1999,8,2,TRUE,Printing,Apparel,4,,,FALSE
+-104.76089,38.84632,intermittent,1977,1999,7,2,FALSE,Printing,Apparel,3,,,FALSE
 -104.76086,38.85533,emerging,1990,2002,2,1,TRUE,Textiles,,2,,,FALSE
 -104.76084,38.85984,emerging,1985,1993,5,1,FALSE,Printing,Printing,2,,,FALSE
 -104.76083,38.86434,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
@@ -1699,7 +1697,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.74386,38.77419,intermittent,1977,1990,9,2,TRUE,Machinery,Lumber & wood,2,,,FALSE
 -104.74373,38.81024,emerging,1993,2002,3,1,TRUE,,,2,,,FALSE
 -104.74363,38.83727,emerging,1986,1988,2,1,TRUE,Machinery,Machinery,1,,,FALSE
--104.74362,38.84178,intermittent,1976,1993,8,3,TRUE,Fabricated metals,Instruments,5,,,FALSE
+-104.74362,38.84178,intermittent,1976,1993,9,3,TRUE,Fabricated metals,Instruments,5,,,FALSE
 -104.7436,38.84628,emerging,1993,1993,1,1,FALSE,,,1,,,FALSE
 -104.74352,38.86881,emerging,1986,1999,3,1,FALSE,Apparel,Printing,2,,,FALSE
 -104.74339,38.90486,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
@@ -1817,8 +1815,8 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.70898,38.85972,former (gone by 1980s),1977,1979,2,1,FALSE,Printing,Printing,1,,,FALSE
 -104.7084,38.9994,former (gone by 1980s),1979,1979,1,1,TRUE,Transportation eq.,Transportation eq.,1,,,FALSE
 -104.70653,39.44994,emerging,1993,1993,1,1,FALSE,,,1,,,FALSE
--104.70269,40.34642,intermittent,1973,1999,7,2,TRUE,Machinery,Fabricated metals,3,,,FALSE
--104.70267,40.35092,"persistent, sector turnover",1968,2002,17,3,TRUE,Furniture,Fabricated metals,5,,,FALSE
+-104.70269,40.34642,intermittent,1973,1999,8,2,TRUE,Machinery,Fabricated metals,3,,,FALSE
+-104.70267,40.35092,"persistent, sector turnover",1968,2002,18,3,TRUE,Furniture,Fabricated metals,5,,,FALSE
 -104.70265,40.35543,emerging,1985,2002,5,1,TRUE,Rubber & plastics,Transportation eq.,3,,,FALSE
 -104.70257,40.37345,emerging,1993,1993,1,1,FALSE,,,1,,,FALSE
 -104.70235,40.423,emerging,1980,2002,4,1,FALSE,Printing,,2,,,FALSE
@@ -1864,6 +1862,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.6904,40.459,emerging,2002,2002,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -104.69252,38.66593,emerging,2002,2002,1,2,TRUE,,,1,,,FALSE
 -104.69227,38.7245,emerging,1983,1983,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
+-104.69223,38.73351,emerging,1985,1985,1,1,TRUE,Transportation eq.,Transportation eq.,1,,,FALSE
 -104.69138,38.93177,emerging,1999,2002,2,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -104.6913,38.94979,emerging,1983,1986,2,1,FALSE,Lumber & wood,Lumber & wood,1,,,FALSE
 -104.69108,38.99935,emerging,1993,1993,1,1,FALSE,Printing,Printing,1,,,FALSE
@@ -1949,7 +1948,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.64522,40.07597,former (gone by 1980s),1971,1973,2,1,FALSE,Food,Food,1,,,FALSE
 -104.64341,40.42283,emerging,1990,1993,2,1,FALSE,Food,Food,1,,,FALSE
 -104.65256,37.40402,emerging,1980,1980,1,1,FALSE,Food,Food,1,,,FALSE
--104.64865,38.23322,intermittent,1979,1986,3,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
+-104.64865,38.23322,former (gone by 1980s),1979,1980,2,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -104.6486,38.24223,intermittent,1971,1983,9,1,FALSE,Apparel,Paper,3,,,FALSE
 -104.64849,38.26476,emerging,1993,1993,1,1,FALSE,,,1,,,FALSE
 -104.64843,38.27828,persistent,1967,1999,18,2,FALSE,Food,Food,2,,,FALSE
@@ -2014,7 +2013,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.61427,38.25114,persistent,1968,2002,13,1,FALSE,,,2,,,FALSE
 -104.61425,38.25564,former (gone by 1980s),1965,1965,1,1,FALSE,Food,Food,1,,,FALSE
 -104.61423,38.26015,emerging,1983,1993,6,1,TRUE,Fabricated metals,Fabricated metals,2,,,FALSE
--104.6142,38.26465,"persistent, sector turnover",1965,2002,21,12,TRUE,Chemicals,,6,1912,9,FALSE
+-104.6142,38.26465,"persistent, sector turnover",1965,2002,21,12,TRUE,Chemicals,,5,1912,9,FALSE
 -104.61418,38.26916,persistent,1966,2002,14,5,TRUE,,,7,1913,5,FALSE
 -104.61415,38.27367,"persistent, sector turnover",1965,2002,22,6,TRUE,Food,,6,1932,3,FALSE
 -104.61413,38.27817,intermittent,1965,1999,10,2,TRUE,Fabricated metals,Electronics,5,,,FALSE
@@ -2031,11 +2030,11 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.60846,38.26914,"persistent, sector turnover",1965,2002,19,7,TRUE,Misc. manufacturing,,6,1911,7,FALSE
 -104.60844,38.27365,intermittent,1965,2002,12,5,TRUE,Fabricated metals,,5,1912,5,FALSE
 -104.60841,38.27815,emerging,1990,2002,4,1,TRUE,Machinery,Fabricated metals,2,,,FALSE
--104.60834,38.29167,"persistent, sector turnover",1965,2002,20,2,TRUE,Machinery,,4,,,FALSE
--104.60832,38.29618,intermittent,1966,1988,11,2,TRUE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
+-104.60834,38.29167,"persistent, sector turnover",1965,2002,21,2,TRUE,Machinery,,4,,,FALSE
+-104.60832,38.29618,intermittent,1966,1988,10,2,TRUE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
 -104.60085,39.63885,emerging,2002,2002,1,1,TRUE,Chemicals,Chemicals,1,,,FALSE
 -104.59645,40.39114,emerging,2002,2002,1,1,TRUE,Chemicals,Chemicals,1,,,FALSE
--104.60289,38.24209,"persistent, sector turnover",1966,1999,16,2,TRUE,Chemicals,Fabricated metals,3,,,FALSE
+-104.60289,38.24209,"persistent, sector turnover",1966,1999,17,2,TRUE,Chemicals,Fabricated metals,3,,,FALSE
 -104.60284,38.2511,intermittent,1965,2002,10,2,TRUE,Fabricated metals,,5,,,FALSE
 -104.60275,38.26912,"persistent, sector turnover",1965,2002,18,4,FALSE,Food,,3,,,FALSE
 -104.60272,38.27363,intermittent,1966,1986,13,1,TRUE,Fabricated metals,Fabricated metals,1,1911,2,FALSE
@@ -2113,7 +2112,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -104.4769,38.28215,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -104.45411,38.27303,emerging,1999,1999,1,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
 -104.4377,38.9128,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
--104.43084,39.76428,emerging,1985,2002,3,1,TRUE,Fabricated metals,,3,,,FALSE
+-104.43084,39.76428,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -104.42504,39.75975,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -104.42497,39.76876,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -104.41924,39.75521,emerging,1982,1993,6,1,TRUE,Fabricated metals,,3,,,FALSE
@@ -2152,7 +2151,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -103.75769,38.21816,intermittent,1971,2002,12,1,FALSE,Printing,,2,,,FALSE
 -103.74888,38.06486,emerging,2002,2002,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -103.72625,38.0556,former (gone by 1980s),1965,1971,5,2,TRUE,Printing,Machinery,2,,,FALSE
--103.72063,38.05103,intermittent,1965,1986,11,4,TRUE,Fabricated metals,Printing,3,,,FALSE
+-103.72063,38.05103,former (gone by 1980s),1965,1977,10,4,TRUE,Fabricated metals,Food,2,,,FALSE
 -103.72055,38.05554,"persistent, sector turnover",1966,1990,15,3,TRUE,,Printing,3,1956,2,FALSE
 -103.72047,38.06005,former (gone by 1980s),1974,1980,5,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -103.6988,39.26733,former (gone by 1980s),1968,1973,3,1,FALSE,Food,Food,1,,,FALSE
@@ -2160,7 +2159,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -103.71493,38.05097,"persistent, sector turnover",1965,1999,20,2,TRUE,Machinery,,3,,,FALSE
 -103.69317,39.25826,intermittent,1979,1983,3,1,FALSE,Food,Food,1,,,FALSE
 -103.69309,39.26276,former (gone by 1980s),1973,1976,2,1,FALSE,Food,Food,1,,,FALSE
--103.70923,38.05091,intermittent,1974,1986,8,1,TRUE,Machinery,Machinery,1,,,FALSE
+-103.70923,38.05091,intermittent,1974,1986,8,2,TRUE,Machinery,Machinery,1,,,FALSE
 -103.68729,39.2627,persistent,1967,1993,15,2,TRUE,Printing,Printing,1,,,FALSE
 -103.68721,39.2672,former (gone by 1980s),1976,1976,1,1,FALSE,Food,Food,1,,,FALSE
 -103.6815,39.26263,intermittent,1970,1992,13,2,TRUE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
@@ -2186,16 +2185,15 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -103.53957,37.98584,persistent,1965,2002,19,1,FALSE,Food,,2,,,FALSE
 -103.53406,37.97676,emerging,1980,1985,4,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -103.53388,37.98577,persistent,1965,2002,17,2,FALSE,Food,,2,,,FALSE
--103.5337,37.99478,intermittent,1965,1985,5,1,TRUE,Food,Machinery,2,,,FALSE
+-103.5337,37.99478,former (gone by 1980s),1965,1968,4,1,FALSE,Food,Food,1,,,FALSE
 -103.52141,38.03969,emerging,1986,1990,3,2,TRUE,Fabricated metals,Apparel,2,,,FALSE
 -103.51571,38.03961,emerging,1986,2002,6,2,TRUE,Machinery,Fabricated metals,2,,,FALSE
 -103.51111,37.98548,emerging,1992,1992,1,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
 -103.50864,38.10711,intermittent,1973,1992,7,1,FALSE,Food,Food,1,,,FALSE
--103.50855,38.11162,emerging,1985,1985,1,1,TRUE,Chemicals,Chemicals,1,,,FALSE
 -103.46987,39.1339,emerging,1980,1992,6,1,FALSE,,Printing,2,,,FALSE
 -103.4583,39.13374,emerging,1986,1986,1,1,FALSE,Printing,Printing,1,,,FALSE
 -103.35115,40.48369,emerging,1999,2002,2,1,TRUE,Rubber & plastics,,2,,,FALSE
--103.27288,40.5456,intermittent,1976,1992,9,1,TRUE,Machinery,Electronics,2,,,FALSE
+-103.27288,40.5456,intermittent,1976,1992,10,1,TRUE,Machinery,Electronics,2,,,FALSE
 -103.26337,40.68509,emerging,1985,1999,7,1,TRUE,Instruments,,3,,,FALSE
 -103.24751,40.61278,emerging,1999,2002,2,1,TRUE,Chemicals,Chemicals,1,,,FALSE
 -103.22955,40.62152,intermittent,1977,1990,7,1,FALSE,Apparel,Apparel,1,,,FALSE
@@ -2213,7 +2211,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -103.21182,40.62125,intermittent,1965,1999,4,1,FALSE,Food,,3,,,FALSE
 -103.2117,40.62575,"persistent, sector turnover",1966,1999,15,2,TRUE,Apparel,Food,3,1956,1,FALSE
 -103.21818,40.15741,former (gone by 1980s),1966,1980,4,1,FALSE,Food,Food,1,,,FALSE
--103.20591,40.62115,intermittent,1965,1983,11,2,TRUE,Printing,Machinery,4,1956,1,FALSE
+-103.20591,40.62115,intermittent,1965,1985,12,2,TRUE,Printing,Machinery,4,1956,1,FALSE
 -103.20579,40.62566,"persistent, sector turnover",1965,2002,22,2,TRUE,Lumber & wood,,5,1920,1,FALSE
 -103.20567,40.63016,intermittent,1970,2002,14,2,TRUE,Printing,,2,1950,1,FALSE
 -103.21231,40.15732,"persistent, sector turnover",1966,2002,17,3,TRUE,Printing,,4,,,FALSE
@@ -2229,7 +2227,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -103.19349,40.64348,emerging,1988,1990,2,1,FALSE,Food,,2,,,FALSE
 -103.20058,40.15713,intermittent,1970,2002,12,1,FALSE,Food,,2,,,FALSE
 -103.18794,40.62988,emerging,1988,2002,2,1,TRUE,Food,Fabricated metals,2,,,FALSE
--103.17194,40.78277,emerging,1990,1990,1,1,FALSE,Furniture,Furniture,1,,,FALSE
+-103.17194,40.78277,emerging,1985,1990,2,1,FALSE,Furniture,Furniture,1,,,FALSE
 -103.23028,38.0627,former (gone by 1980s),1966,1976,7,1,FALSE,Food,Food,1,,,FALSE
 -103.23007,38.07171,former (gone by 1980s),1971,1971,1,1,FALSE,Food,Food,1,,,FALSE
 -103.22459,38.06261,former (gone by 1980s),1979,1980,2,1,FALSE,Printing,Printing,1,,,FALSE
@@ -2252,10 +2250,10 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -102.71453,40.12153,emerging,1980,1992,6,2,TRUE,"Stone, clay & glass",Transportation eq.,3,,,FALSE
 -102.70881,40.11692,emerging,2002,2002,1,1,TRUE,Machinery,Machinery,1,,,FALSE
 -102.70866,40.12142,emerging,1986,1988,2,1,TRUE,Machinery,Machinery,1,,,FALSE
--102.72041,38.14853,intermittent,1977,1993,9,1,TRUE,Chemicals,Food,2,,,FALSE
+-102.72041,38.14853,intermittent,1977,1993,10,1,TRUE,Chemicals,Food,2,,,FALSE
 -102.72027,38.15303,persistent,1965,1990,11,2,FALSE,Food,Food,2,,,FALSE
 -102.72013,38.15753,emerging,1985,1985,1,1,FALSE,Food,Food,1,,,FALSE
--102.71457,38.15292,intermittent,1965,1985,2,1,TRUE,Furniture,Chemicals,2,,,FALSE
+-102.71457,38.15292,former (gone by 1980s),1965,1965,1,1,FALSE,Furniture,Furniture,1,,,FALSE
 -102.62606,40.63771,intermittent,1974,1988,9,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
 -102.6259,40.64221,intermittent,1966,1990,10,1,FALSE,,Printing,2,,,FALSE
 -102.608,39.30408,intermittent,1966,1986,12,1,FALSE,,Printing,2,,,FALSE
@@ -2299,7 +2297,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -102.21756,40.07912,emerging,2002,2002,1,1,TRUE,Machinery,Machinery,1,,,FALSE
 -102.24252,39.30951,emerging,1993,2002,3,1,TRUE,Machinery,Machinery,2,,,FALSE
 -102.21946,38.11971,emerging,1999,1999,1,1,FALSE,Food,Food,1,,,FALSE
--102.12525,38.04987,"persistent, sector turnover",1965,2002,17,2,TRUE,Printing,,3,,,FALSE
+-102.12525,38.04987,"persistent, sector turnover",1965,2002,18,2,TRUE,Printing,,3,,,FALSE
 -102.11956,38.04973,intermittent,1973,1990,8,1,FALSE,Food,Food,1,,,FALSE
 -108.90743,37.75882,emerging,1990,1990,1,1,FALSE,Printing,Printing,1,,,FALSE
 -108.90177,37.759,emerging,1992,1992,1,1,FALSE,Printing,Printing,1,,,FALSE
@@ -2316,7 +2314,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -108.73494,39.15613,former (gone by 1980s),1967,1977,7,1,FALSE,Food,Food,1,,,FALSE
 -108.73518,39.16062,"persistent, sector turnover",1965,1992,15,2,TRUE,Food,Printing,4,,,FALSE
 -108.7359,39.17411,intermittent,1970,1993,15,1,FALSE,"Stone, clay & glass",Food,2,,,FALSE
--108.72893,39.15182,intermittent,1974,1993,10,1,TRUE,Fabricated metals,Misc. manufacturing,3,,,FALSE
+-108.72893,39.15182,intermittent,1974,1993,11,1,TRUE,Fabricated metals,Misc. manufacturing,3,,,FALSE
 -108.72917,39.15631,former (gone by 1980s),1966,1973,2,1,FALSE,Food,Food,1,,,FALSE
 -108.72244,39.13851,emerging,2002,2002,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -108.72316,39.152,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
@@ -2412,7 +2410,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -108.56937,39.08476,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -108.56959,39.08925,emerging,1992,1999,2,1,TRUE,Misc. manufacturing,Electronics,2,,,FALSE
 -108.56982,39.09375,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
--108.56179,39.04896,intermittent,1971,1988,11,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
+-108.56179,39.04896,intermittent,1971,1988,12,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -108.56224,39.05795,persistent,1965,2002,20,6,TRUE,,,9,1912,1,FALSE
 -108.56247,39.06245,persistent,1965,2002,21,5,TRUE,,,6,1933,2,FALSE
 -108.56269,39.06695,"persistent, sector turnover",1965,2002,20,7,TRUE,Food,,4,1932,2,FALSE
@@ -2430,7 +2428,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -108.55737,39.07612,"persistent, sector turnover",1967,2002,16,2,FALSE,Food,,4,,,FALSE
 -108.55783,39.08511,emerging,1988,1988,1,1,FALSE,Electronics,Electronics,1,,,FALSE
 -108.55805,39.08961,intermittent,1976,2002,9,1,TRUE,Instruments,Fabricated metals,2,,,FALSE
--108.5498,39.04032,emerging,1980,1983,2,1,TRUE,Transportation eq.,Transportation eq.,1,,,FALSE
+-108.5498,39.04032,emerging,1980,1985,3,1,TRUE,Transportation eq.,Transportation eq.,1,,,FALSE
 -108.55003,39.04481,"persistent, sector turnover",1965,2002,21,2,TRUE,Fabricated metals,,5,,,FALSE
 -108.55025,39.04931,emerging,1990,1999,3,3,TRUE,Food,Rubber & plastics,2,,,FALSE
 -108.5507,39.05831,intermittent,1974,2002,15,4,TRUE,Food,Fabricated metals,3,,,FALSE
@@ -2464,7 +2462,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -108.52253,39.07267,intermittent,1974,1985,8,2,TRUE,Transportation eq.,Lumber & wood,3,,,FALSE
 -108.52276,39.07717,intermittent,1966,2002,12,2,TRUE,Machinery,Machinery,4,,,FALSE
 -108.52298,39.08167,intermittent,1965,2002,3,1,TRUE,Fabricated metals,,2,,,FALSE
--108.52321,39.08616,emerging,1982,1986,3,1,TRUE,Machinery,Machinery,1,,,FALSE
+-108.52321,39.08616,emerging,1982,1986,4,1,TRUE,Machinery,Machinery,1,,,FALSE
 -108.52478,39.11764,emerging,1993,1999,2,1,TRUE,Transportation eq.,Transportation eq.,1,,,FALSE
 -108.51453,39.02788,emerging,1988,1999,4,1,TRUE,Machinery,Rubber & plastics,2,,,FALSE
 -108.51476,39.03237,emerging,1999,1999,1,1,FALSE,,,1,,,FALSE
@@ -2556,11 +2554,11 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -107.99975,38.59632,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -107.94025,37.25984,emerging,1999,1999,1,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
 -107.98954,38.48847,emerging,2002,2002,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
--107.93567,37.28698,emerging,1986,1988,2,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
+-107.93567,37.28698,emerging,1985,1988,3,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -107.98642,38.55162,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -107.99053,38.65061,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -107.98292,38.60576,intermittent,1979,1993,5,1,TRUE,Lumber & wood,Machinery,3,,,FALSE
--107.98311,38.61026,emerging,1985,2002,6,2,TRUE,Transportation eq.,,4,,,FALSE
+-107.98311,38.61026,emerging,1985,2002,7,2,TRUE,Transportation eq.,,4,,,FALSE
 -107.97737,38.61041,emerging,1999,1999,1,1,FALSE,Electronics,Electronics,1,,,FALSE
 -107.91244,37.26953,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -107.96869,38.6782,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
@@ -2624,7 +2622,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -107.88576,38.47306,emerging,1999,1999,1,1,FALSE,Electronics,Electronics,1,,,FALSE
 -107.88612,38.48206,emerging,2002,2002,1,1,TRUE,Transportation eq.,Transportation eq.,1,,,FALSE
 -107.8863,38.48656,emerging,1986,2002,6,3,TRUE,Lumber & wood,,3,,,FALSE
--107.88648,38.49106,emerging,1983,2002,8,4,TRUE,Food,,6,,,FALSE
+-107.88648,38.49106,emerging,1983,2002,9,4,TRUE,Food,,6,,,FALSE
 -107.8346,37.29846,emerging,1992,1993,2,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
 -107.87985,38.4687,emerging,1983,1983,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -107.88003,38.4732,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
@@ -2634,8 +2632,8 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -107.85313,37.93326,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -107.87413,38.46884,intermittent,1976,2002,12,3,TRUE,Rubber & plastics,,6,,,FALSE
 -107.87431,38.47334,former (gone by 1980s),1971,1980,4,1,FALSE,Misc. manufacturing,Printing,2,,,FALSE
--107.87449,38.47784,"persistent, sector turnover",1965,2002,15,2,FALSE,Food,,3,,,FALSE
--107.87467,38.48234,former (gone by 1980s),1965,1968,2,1,FALSE,,Misc. manufacturing,2,,,FALSE
+-107.87449,38.47784,"persistent, sector turnover",1965,2002,17,2,TRUE,Food,,3,,,FALSE
+-107.87467,38.48234,intermittent,1965,1985,3,1,FALSE,,Printing,3,,,FALSE
 -107.86805,38.45998,emerging,1980,2002,8,1,FALSE,Food,,2,,,FALSE
 -107.86841,38.46898,emerging,1993,1993,1,1,FALSE,Lumber & wood,Lumber & wood,1,,,FALSE
 -107.86858,38.47348,intermittent,1966,1990,5,2,FALSE,Lumber & wood,,5,,,FALSE
@@ -2667,7 +2665,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -107.75894,38.15176,emerging,1988,2002,4,1,FALSE,Apparel,,2,,,FALSE
 -107.75324,38.15189,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -107.78944,39.52946,intermittent,1974,1999,6,1,FALSE,Instruments,Textiles,3,,,FALSE
--107.78363,39.5296,"persistent, sector turnover",1967,2002,17,2,TRUE,Misc. manufacturing,,5,,,FALSE
+-107.78363,39.5296,"persistent, sector turnover",1967,2002,18,2,TRUE,Misc. manufacturing,,5,,,FALSE
 -107.78381,39.5341,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -107.78399,39.5386,former (gone by 1980s),1970,1976,5,1,FALSE,Lumber & wood,Lumber & wood,1,,,FALSE
 -107.78435,39.5476,intermittent,1977,1983,4,1,FALSE,Lumber & wood,Lumber & wood,1,,,FALSE
@@ -2713,7 +2711,6 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -107.54085,39.5712,emerging,1992,1999,2,1,FALSE,Lumber & wood,Lumber & wood,1,,,FALSE
 -107.57603,40.51177,emerging,1990,2002,2,1,TRUE,Machinery,Fabricated metals,2,,,FALSE
 -107.53503,39.57132,intermittent,1976,2002,7,1,FALSE,Leather,,3,,,FALSE
--107.57013,40.51191,emerging,1986,1986,1,1,TRUE,Transportation eq.,Transportation eq.,1,,,FALSE
 -107.56423,40.51204,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -107.55834,40.51217,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -107.55851,40.51667,former (gone by 1980s),1965,1970,5,1,FALSE,Lumber & wood,Lumber & wood,1,,,FALSE
@@ -2838,7 +2835,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -106.82562,40.47653,intermittent,1977,1993,3,2,FALSE,Furniture,Printing,2,,,FALSE
 -106.82599,40.49003,emerging,1983,2002,4,1,FALSE,Furniture,,2,,,FALSE
 -106.81924,40.45861,emerging,1988,1993,3,1,FALSE,Textiles,Apparel,2,,,FALSE
--106.81936,40.46311,emerging,1982,1993,6,1,TRUE,Machinery,Machinery,3,,,FALSE
+-106.81936,40.46311,emerging,1982,1993,7,1,TRUE,Machinery,Machinery,3,,,FALSE
 -106.80709,40.44529,emerging,1988,1990,2,1,FALSE,Apparel,Apparel,1,,,FALSE
 -106.80721,40.44979,emerging,1993,1993,1,2,FALSE,,,1,,,FALSE
 -106.80745,40.4588,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
@@ -2931,10 +2928,10 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -106.01523,39.53148,emerging,1999,1999,1,1,FALSE,Printing,Printing,1,,,FALSE
 -105.99522,38.52692,intermittent,1965,2002,2,2,FALSE,"Stone, clay & glass",,2,,,FALSE
 -105.99528,38.53143,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
--105.99535,38.53593,"persistent, sector turnover",1965,2002,20,2,TRUE,Food,,3,,,FALSE
+-105.99535,38.53593,"persistent, sector turnover",1965,2002,21,2,TRUE,Food,,3,,,FALSE
 -106.00501,39.22521,emerging,1980,1985,2,1,FALSE,Printing,,2,,,FALSE
 -105.98955,38.53148,emerging,1980,1986,2,1,FALSE,Food,Lumber & wood,2,,,FALSE
--105.98961,38.53598,intermittent,1977,1993,8,1,TRUE,Printing,Transportation eq.,3,,,FALSE
+-105.98961,38.53598,intermittent,1977,1993,9,1,TRUE,Printing,Transportation eq.,3,,,FALSE
 -106.00444,39.59014,emerging,1988,1999,3,1,FALSE,Printing,Apparel,2,,,FALSE
 -105.98375,38.52702,intermittent,1965,1983,3,1,FALSE,Misc. manufacturing,Lumber & wood,2,,,FALSE
 -105.99862,39.59019,emerging,1993,1993,1,1,FALSE,,,1,,,FALSE
@@ -2997,7 +2994,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.52713,40.37263,emerging,1983,2002,6,2,FALSE,Misc. manufacturing,,3,,,FALSE
 -105.52716,40.37713,intermittent,1971,1990,11,3,FALSE,Leather,Leather,2,,,FALSE
 -105.52723,40.38614,emerging,1988,1999,2,1,FALSE,Misc. manufacturing,Lumber & wood,2,,,FALSE
--105.51645,39.742,"persistent, sector turnover",1966,2002,18,4,TRUE,Printing,,5,,,FALSE
+-105.51645,39.742,"persistent, sector turnover",1966,2002,19,4,TRUE,Printing,,5,,,FALSE
 -105.52124,40.37266,"persistent, sector turnover",1966,2002,19,3,TRUE,Printing,,3,,,FALSE
 -105.52127,40.37716,"persistent, sector turnover",1966,1992,16,3,FALSE,Apparel,Misc. manufacturing,5,,,FALSE
 -105.51062,39.74203,former (gone by 1980s),1970,1980,2,1,FALSE,Textiles,,2,,,FALSE
@@ -3015,7 +3012,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.50357,40.37273,emerging,1983,1993,6,1,TRUE,Chemicals,Rubber & plastics,2,,,FALSE
 -105.49353,39.80067,emerging,1990,1992,2,1,FALSE,Printing,Printing,1,,,FALSE
 -105.47751,38.30487,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
--105.48523,39.4493,emerging,1986,1992,3,1,TRUE,Machinery,Machinery,2,,,FALSE
+-105.48523,39.4493,emerging,1985,1992,4,1,TRUE,Machinery,Machinery,2,,,FALSE
 -105.49186,40.38179,emerging,2002,2002,1,1,TRUE,Machinery,Machinery,1,,,FALSE
 -105.49189,40.3863,intermittent,1979,2002,8,2,TRUE,Fabricated metals,Transportation eq.,3,,,FALSE
 -105.47069,38.13366,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
@@ -3417,8 +3414,8 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.18044,38.42737,intermittent,1976,1999,11,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
 -105.18124,38.7473,emerging,2002,2002,1,2,FALSE,,,1,,,FALSE
 -105.18346,39.60335,emerging,1993,1993,1,1,FALSE,,,1,,,TRUE
--105.18361,39.66191,intermittent,1974,2002,10,1,TRUE,Transportation eq.,,2,,,TRUE
--105.18362,39.66642,intermittent,1973,1993,8,1,TRUE,Food,Instruments,3,,,TRUE
+-105.18361,39.66191,intermittent,1974,2002,11,1,TRUE,Transportation eq.,,2,,,TRUE
+-105.18362,39.66642,intermittent,1973,1993,9,1,TRUE,Food,Instruments,3,,,TRUE
 -105.18377,39.72048,intermittent,1970,2002,13,3,TRUE,Electronics,,8,,,TRUE
 -105.18378,39.72498,emerging,1982,2002,3,4,TRUE,Fabricated metals,,2,,,TRUE
 -105.1838,39.73399,emerging,1982,2002,5,2,TRUE,Printing,,4,,,TRUE
@@ -3455,13 +3452,13 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.17874,40.03133,emerging,1983,1993,4,2,TRUE,Fabricated metals,,3,,,FALSE
 -105.17875,40.03584,emerging,1986,1986,1,1,FALSE,Apparel,Apparel,1,,,FALSE
 -105.17883,40.06737,emerging,1993,1993,1,2,FALSE,,,1,,,FALSE
--105.17888,40.08539,emerging,1986,1990,3,1,TRUE,Rubber & plastics,Rubber & plastics,1,,,FALSE
+-105.17888,40.08539,emerging,1985,1990,4,1,TRUE,Rubber & plastics,Rubber & plastics,1,,,FALSE
 -105.17889,40.08989,emerging,1993,2002,3,7,TRUE,Rubber & plastics,,3,,,FALSE
 -105.17901,40.13494,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -105.17915,40.189,intermittent,1979,2002,4,1,FALSE,"Stone, clay & glass",,2,,,FALSE
 -105.17917,40.19801,emerging,2002,2002,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -105.17982,40.44126,former (gone by 1980s),1976,1977,2,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
--105.16885,38.36881,emerging,1980,1988,5,1,TRUE,Paper,Chemicals,3,,,FALSE
+-105.16885,38.36881,emerging,1980,1988,6,1,TRUE,Paper,Chemicals,3,,,FALSE
 -105.17179,39.59435,emerging,1986,1990,3,1,FALSE,,,2,,,TRUE
 -105.17211,39.725,emerging,1986,2002,5,5,TRUE,Machinery,,3,,,TRUE
 -105.17212,39.72951,former (gone by 1980s),1965,1966,2,1,FALSE,Electronics,,2,,,TRUE
@@ -3491,10 +3488,10 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.16635,39.75655,former (gone by 1980s),1971,1980,7,1,FALSE,Food,Food,1,,,TRUE
 -105.16636,39.76105,emerging,1990,1990,1,1,FALSE,,,1,,,TRUE
 -105.16639,39.77457,persistent,1965,2002,20,5,TRUE,Petroleum,Petroleum,4,,,TRUE
--105.16641,39.77907,"persistent, sector turnover",1965,2002,18,3,TRUE,Paper,,4,,,TRUE
+-105.16641,39.77907,"persistent, sector turnover",1965,2002,19,3,TRUE,Paper,,4,,,TRUE
 -105.16643,39.78808,emerging,1999,2002,2,1,TRUE,Fabricated metals,Fabricated metals,1,,,TRUE
 -105.16644,39.79259,intermittent,1966,1986,3,1,TRUE,Instruments,Fabricated metals,2,,,TRUE
--105.16648,39.81061,intermittent,1979,2002,12,6,TRUE,Electronics,,5,,,TRUE
+-105.16648,39.81061,intermittent,1979,2002,12,6,TRUE,Electronics,,6,,,TRUE
 -105.16651,39.82412,emerging,1982,2002,9,5,TRUE,Electronics,Machinery,5,,,TRUE
 -105.16674,39.91873,emerging,1993,1993,1,1,FALSE,,,1,,,TRUE
 -105.16682,39.95026,emerging,1983,1993,6,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
@@ -3505,7 +3502,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.16723,40.11694,emerging,1999,2002,2,1,TRUE,Instruments,Machinery,2,,,FALSE
 -105.16764,40.28362,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -105.16765,40.28812,former (gone by 1980s),1973,1973,1,1,FALSE,"Stone, clay & glass","Stone, clay & glass",1,,,FALSE
--105.16044,39.72502,intermittent,1976,1993,5,1,TRUE,Machinery,Machinery,1,,,TRUE
+-105.16044,39.72502,intermittent,1976,1993,6,1,TRUE,Machinery,Machinery,1,,,TRUE
 -105.16045,39.72952,former (gone by 1980s),1979,1980,2,1,TRUE,Machinery,Machinery,1,,,TRUE
 -105.16047,39.73853,emerging,1988,1999,4,7,FALSE,Printing,,2,,,TRUE
 -105.16052,39.76106,former (gone by 1980s),1965,1968,3,2,TRUE,,Petroleum,3,,,TRUE
@@ -3689,7 +3686,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.12626,40.17555,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -105.12627,40.18006,emerging,2002,2002,1,1,TRUE,Machinery,Machinery,1,,,FALSE
 -105.12629,40.18907,emerging,1992,1993,2,1,TRUE,Rubber & plastics,Instruments,2,,,FALSE
--105.1263,40.19808,emerging,1986,1986,1,1,TRUE,Instruments,Instruments,1,,,FALSE
+-105.1263,40.19808,emerging,1985,1986,2,1,TRUE,Instruments,Instruments,1,,,FALSE
 -105.12646,40.28367,intermittent,1979,1982,3,1,TRUE,Machinery,Machinery,1,,,FALSE
 -105.12669,40.40529,intermittent,1973,1993,10,3,FALSE,"Stone, clay & glass",,3,,,FALSE
 -105.12704,40.58998,emerging,1986,1986,1,1,FALSE,Misc. manufacturing,Misc. manufacturing,1,,,FALSE
@@ -3836,7 +3833,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.10869,40.20711,emerging,1999,2002,2,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -105.10897,40.37828,emerging,1990,2002,4,2,TRUE,"Stone, clay & glass",,2,,,FALSE
 -105.10898,40.38729,emerging,1982,1983,2,1,TRUE,Fabricated metals,Lumber & wood,2,,,FALSE
--105.10899,40.3918,intermittent,1971,2002,16,3,TRUE,Fabricated metals,,6,,,FALSE
+-105.10899,40.3918,intermittent,1971,2002,16,3,TRUE,Fabricated metals,,5,,,FALSE
 -105.109,40.40081,persistent,1965,2002,22,3,TRUE,Electronics,Electronics,5,,,FALSE
 -105.10901,40.40531,emerging,1999,1999,1,1,FALSE,Electronics,Electronics,1,,,FALSE
 -105.10902,40.40982,emerging,1985,2002,5,1,TRUE,Chemicals,,2,,,FALSE
@@ -3931,7 +3928,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.09646,39.86475,emerging,2002,2002,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,TRUE
 -105.09652,39.9098,emerging,1992,2002,4,2,TRUE,Electronics,Transportation eq.,4,,,TRUE
 -105.09654,39.91881,"persistent, sector turnover",1967,2002,20,4,TRUE,Electronics,Fabricated metals,7,,,TRUE
--105.09654,39.92331,"persistent, sector turnover",1968,2002,18,11,TRUE,Electronics,,6,,,TRUE
+-105.09654,39.92331,"persistent, sector turnover",1968,2002,18,12,TRUE,Electronics,,6,,,TRUE
 -105.09655,39.92782,intermittent,1979,2002,12,11,TRUE,Misc. manufacturing,,5,,,TRUE
 -105.09655,39.93232,former (gone by 1980s),1966,1966,1,1,FALSE,Food,Food,1,,,TRUE
 -105.0966,39.96386,intermittent,1979,2002,10,1,TRUE,Rubber & plastics,Rubber & plastics,1,,,FALSE
@@ -4025,7 +4022,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.08456,39.69356,emerging,1992,1993,2,1,TRUE,Machinery,Machinery,1,,,TRUE
 -105.08459,39.72059,emerging,1992,1993,2,1,FALSE,,Electronics,2,,,TRUE
 -105.0846,39.7251,intermittent,1966,1993,6,2,FALSE,"Stone, clay & glass",,2,,,TRUE
--105.08461,39.73861,"persistent, sector turnover",1966,2002,20,4,TRUE,Printing,,4,,,TRUE
+-105.08461,39.73861,"persistent, sector turnover",1966,2002,21,4,TRUE,Printing,,4,,,TRUE
 -105.08462,39.74312,"persistent, sector turnover",1968,1999,14,2,TRUE,Electronics,Misc. manufacturing,5,,,TRUE
 -105.08462,39.74762,former (gone by 1980s),1974,1974,1,1,FALSE,Electronics,Electronics,1,,,TRUE
 -105.08463,39.75663,former (gone by 1980s),1974,1974,1,1,FALSE,Printing,Printing,1,,,TRUE
@@ -4285,7 +4282,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.06776,40.40534,"persistent, sector turnover",1965,2002,16,2,TRUE,Misc. manufacturing,,4,,,FALSE
 -105.06778,40.42336,emerging,1986,2002,5,2,FALSE,Printing,,2,,,FALSE
 -105.06781,40.45039,emerging,2002,2002,1,1,TRUE,Rubber & plastics,Rubber & plastics,1,,,FALSE
--105.06784,40.47741,emerging,1982,1990,5,1,FALSE,Electronics,Electronics,1,,,FALSE
+-105.06784,40.47741,emerging,1982,1990,6,1,FALSE,Electronics,Electronics,1,,,FALSE
 -105.06785,40.49543,emerging,2002,2002,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
 -105.06789,40.52696,emerging,1993,2002,3,2,FALSE,,,2,,,FALSE
 -105.0679,40.53597,emerging,1993,1999,2,1,FALSE,,Instruments,2,,,FALSE
@@ -4294,7 +4291,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.06793,40.57201,emerging,1986,1986,1,1,FALSE,Printing,Printing,1,,,FALSE
 -105.06794,40.57651,intermittent,1965,1993,2,1,FALSE,Lumber & wood,,2,,,FALSE
 -105.06794,40.58102,intermittent,1965,2002,11,1,TRUE,Printing,Rubber & plastics,4,,,FALSE
--105.06795,40.58552,intermittent,1965,1988,6,2,TRUE,,Electronics,5,,,FALSE
+-105.06795,40.58552,intermittent,1965,1988,7,2,TRUE,,Electronics,6,,,FALSE
 -105.06795,40.59003,intermittent,1965,1988,6,2,TRUE,Chemicals,Apparel,5,,,FALSE
 -105.06796,40.59453,"persistent, sector turnover",1967,2002,18,2,TRUE,Food,,7,,,FALSE
 -105.06062,38.99073,emerging,1986,1999,4,1,TRUE,Machinery,Chemicals,2,,,FALSE
@@ -4355,7 +4352,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.05537,39.66204,emerging,1983,1988,3,1,TRUE,Machinery,Fabricated metals,2,,,TRUE
 -105.05539,39.67556,emerging,1992,1993,2,1,TRUE,,Printing,2,,,TRUE
 -105.05539,39.68006,intermittent,1979,1993,4,1,FALSE,Printing,Electronics,2,,,TRUE
--105.05539,39.68457,emerging,1985,1993,2,2,TRUE,Paper,,2,,,TRUE
+-105.05539,39.68457,emerging,1993,1993,1,1,FALSE,,,1,,,TRUE
 -105.0554,39.69358,intermittent,1965,1999,2,1,TRUE,Food,Chemicals,2,,,TRUE
 -105.0554,39.69809,"persistent, sector turnover",1966,2002,16,2,TRUE,Apparel,Fabricated metals,5,,,TRUE
 -105.05541,39.7116,emerging,1986,1986,1,1,FALSE,Printing,Printing,1,,,TRUE
@@ -4363,7 +4360,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.05542,39.72061,emerging,1988,1993,3,1,FALSE,Apparel,,2,,,TRUE
 -105.05543,39.72512,intermittent,1967,1985,7,2,TRUE,Furniture,Printing,4,,,TRUE
 -105.05543,39.72962,intermittent,1974,2002,6,2,TRUE,Printing,,2,,,TRUE
--105.05543,39.73413,emerging,1980,2002,6,1,TRUE,Furniture,,3,,,TRUE
+-105.05543,39.73413,emerging,1980,2002,5,1,FALSE,Furniture,,2,,,TRUE
 -105.05544,39.73863,intermittent,1970,2002,14,2,TRUE,Transportation eq.,Chemicals,7,,,TRUE
 -105.05544,39.74314,former (gone by 1980s),1966,1966,1,1,TRUE,Machinery,Machinery,1,,,TRUE
 -105.05545,39.75215,persistent,1965,2002,21,6,TRUE,,,6,,,TRUE
@@ -4386,12 +4383,12 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.05552,39.84675,former (gone by 1980s),1976,1976,1,1,FALSE,Lumber & wood,Lumber & wood,1,,,TRUE
 -105.05553,39.85126,emerging,1992,1993,2,1,FALSE,Printing,Printing,1,,,TRUE
 -105.05553,39.85576,emerging,2002,2002,1,1,FALSE,,,1,,,TRUE
--105.05554,39.86928,emerging,1985,1993,2,2,TRUE,Machinery,,2,,,TRUE
+-105.05554,39.86928,emerging,1993,1993,1,2,FALSE,,,1,,,TRUE
 -105.05558,39.91433,intermittent,1974,2002,3,1,TRUE,Lumber & wood,,3,,,TRUE
 -105.05559,39.92784,emerging,1980,1983,3,2,TRUE,Instruments,Electronics,3,,,TRUE
 -105.0556,39.93685,emerging,1999,1999,1,1,FALSE,Electronics,Electronics,1,,,TRUE
 -105.05567,40.03146,emerging,2002,2002,1,1,TRUE,Rubber & plastics,Rubber & plastics,1,,,FALSE
--105.05569,40.04948,emerging,1982,1993,7,2,TRUE,"Stone, clay & glass",Rubber & plastics,4,,,FALSE
+-105.05569,40.04948,emerging,1982,1993,8,2,TRUE,"Stone, clay & glass",Rubber & plastics,4,,,FALSE
 -105.05573,40.10804,emerging,1986,1988,2,1,FALSE,Instruments,Instruments,1,,,FALSE
 -105.05574,40.11705,former (gone by 1980s),1973,1976,2,1,FALSE,Misc. manufacturing,Misc. manufacturing,1,,,FALSE
 -105.05578,40.15759,emerging,1980,1983,2,1,TRUE,Fabricated metals,Fabricated metals,1,,,FALSE
@@ -4502,7 +4499,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.04428,40.53598,emerging,2002,2002,1,2,FALSE,,,1,,,FALSE
 -105.04428,40.54049,emerging,1986,1993,5,1,TRUE,Rubber & plastics,Rubber & plastics,1,,,FALSE
 -105.04429,40.54499,emerging,1993,1993,1,1,FALSE,,,1,,,FALSE
--105.0443,40.56752,"persistent, sector turnover",1968,2002,17,4,TRUE,Lumber & wood,,4,,,FALSE
+-105.0443,40.56752,"persistent, sector turnover",1968,2002,18,4,TRUE,Lumber & wood,,4,,,FALSE
 -105.0443,40.57202,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -105.04431,40.58103,"persistent, sector turnover",1966,2002,14,4,TRUE,Machinery,,6,,,FALSE
 -105.04431,40.58553,intermittent,1974,2002,15,12,TRUE,Machinery,,6,,,FALSE
@@ -4585,7 +4582,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.03216,39.87379,emerging,1993,1993,1,1,FALSE,,,1,,,TRUE
 -105.03216,39.8783,emerging,1993,1993,1,1,FALSE,,,1,,,TRUE
 -105.03216,39.8828,emerging,1993,1993,1,1,FALSE,,,1,,,TRUE
--105.03218,39.93236,emerging,1988,1999,4,2,TRUE,,Fabricated metals,3,,,TRUE
+-105.03218,39.93236,emerging,1986,1999,5,2,TRUE,Machinery,Fabricated metals,3,,,TRUE
 -105.03248,40.55851,emerging,1990,1993,2,2,TRUE,Machinery,Machinery,1,,,FALSE
 -105.03248,40.56302,emerging,1988,2002,5,4,TRUE,Furniture,,2,,,FALSE
 -105.03249,40.56752,emerging,1983,2002,8,5,TRUE,Fabricated metals,,5,,,FALSE
@@ -4607,7 +4604,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.02622,39.63052,former (gone by 1980s),1974,1974,1,1,TRUE,Machinery,Machinery,1,,,TRUE
 -105.02622,39.63502,intermittent,1971,1988,8,2,TRUE,"Stone, clay & glass",Instruments,2,,,TRUE
 -105.02622,39.63953,intermittent,1979,2002,9,3,TRUE,Electronics,,4,,,TRUE
--105.02622,39.64403,intermittent,1971,1999,11,3,TRUE,"Stone, clay & glass",,5,,,TRUE
+-105.02622,39.64403,intermittent,1971,1999,11,2,TRUE,"Stone, clay & glass",,5,,,TRUE
 -105.02623,39.64854,intermittent,1965,1988,7,1,TRUE,Fabricated metals,Machinery,3,,,TRUE
 -105.02623,39.65304,intermittent,1973,2002,16,7,TRUE,Primary metals,,5,,,TRUE
 -105.02623,39.67106,intermittent,1973,2002,2,1,FALSE,Apparel,,2,,,TRUE
@@ -4638,7 +4635,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.02628,39.79721,intermittent,1966,1990,8,2,TRUE,Apparel,Chemicals,3,,,TRUE
 -105.02628,39.80171,intermittent,1966,1986,13,4,TRUE,Leather,Petroleum,4,,,TRUE
 -105.02628,39.80622,"persistent, sector turnover",1965,2002,19,1,TRUE,Petroleum,,5,,,TRUE
--105.02629,39.81072,intermittent,1976,2002,7,1,TRUE,Transportation eq.,,4,,,TRUE
+-105.02629,39.81072,intermittent,1976,2002,8,1,TRUE,Transportation eq.,,4,,,TRUE
 -105.02629,39.81523,"persistent, sector turnover",1965,1990,18,4,TRUE,Food,Misc. manufacturing,7,,,TRUE
 -105.02629,39.81973,"persistent, sector turnover",1968,2002,16,2,TRUE,Fabricated metals,,3,,,TRUE
 -105.02629,39.82424,intermittent,1974,2002,6,2,TRUE,Rubber & plastics,,4,,,TRUE
@@ -4677,12 +4674,11 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.0204,39.66206,former (gone by 1980s),1967,1973,5,1,FALSE,Misc. manufacturing,Misc. manufacturing,1,,,TRUE
 -105.02041,39.68008,emerging,1982,1999,3,1,FALSE,Printing,Apparel,2,,,TRUE
 -105.02041,39.6981,intermittent,1976,1986,2,1,TRUE,Fabricated metals,Printing,2,,,TRUE
--105.02041,39.7026,emerging,1985,1985,1,1,TRUE,Fabricated metals,Fabricated metals,1,,,TRUE
 -105.02042,39.71161,"persistent, sector turnover",1966,1999,17,4,TRUE,Food,Fabricated metals,6,1950,1,TRUE
 -105.02042,39.71612,intermittent,1965,1988,2,1,FALSE,,Food,2,,,TRUE
 -105.02042,39.72062,"persistent, sector turnover",1965,2002,19,4,TRUE,Printing,,7,,,TRUE
 -105.02042,39.72513,"persistent, sector turnover",1965,2002,21,5,TRUE,Food,,6,,,TRUE
--105.02042,39.72963,"persistent, sector turnover",1965,2002,22,16,TRUE,"Stone, clay & glass",,5,,,TRUE
+-105.02042,39.72963,"persistent, sector turnover",1965,2002,22,16,TRUE,"Stone, clay & glass",,4,,,TRUE
 -105.02042,39.73414,persistent,1965,2002,14,2,TRUE,Fabricated metals,Fabricated metals,8,,,TRUE
 -105.02042,39.73864,"persistent, sector turnover",1965,2002,19,4,TRUE,Food,,3,1912,5,TRUE
 -105.02043,39.74765,"persistent, sector turnover",1965,1999,21,6,TRUE,Food,Electronics,9,,,TRUE
@@ -4766,12 +4762,12 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.00874,39.6125,emerging,1980,1993,7,1,FALSE,Printing,Printing,1,,,TRUE
 -105.00874,39.62151,"persistent, sector turnover",1965,2002,22,3,TRUE,Electronics,,5,,,TRUE
 -105.00874,39.62602,intermittent,1965,1999,7,3,TRUE,Lumber & wood,,4,,,TRUE
--105.00874,39.63052,intermittent,1971,2002,17,9,TRUE,Lumber & wood,Fabricated metals,6,,,TRUE
+-105.00874,39.63052,intermittent,1971,2002,16,9,TRUE,Lumber & wood,Fabricated metals,6,,,TRUE
 -105.00874,39.63503,"persistent, sector turnover",1965,2002,21,7,TRUE,Machinery,Fabricated metals,7,,,TRUE
 -105.00874,39.63953,"persistent, sector turnover",1965,2002,15,1,TRUE,Chemicals,,6,,,TRUE
 -105.00874,39.64404,"persistent, sector turnover",1967,2002,16,7,TRUE,Fabricated metals,,6,,,TRUE
 -105.00874,39.65305,persistent,1965,1993,14,1,FALSE,"Stone, clay & glass",,2,,,TRUE
--105.00874,39.65755,persistent,1965,1990,16,1,TRUE,,Machinery,2,,,TRUE
+-105.00874,39.65755,persistent,1965,1990,17,1,TRUE,,Machinery,2,,,TRUE
 -105.00874,39.66206,"persistent, sector turnover",1965,2002,22,19,TRUE,Chemicals,,9,,,TRUE
 -105.00874,39.66656,"persistent, sector turnover",1967,2002,20,28,TRUE,Machinery,,6,,,TRUE
 -105.00874,39.67107,intermittent,1970,2002,18,15,TRUE,Furniture,,7,,,TRUE
@@ -4821,7 +4817,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.00886,40.58104,intermittent,1976,1999,10,2,TRUE,Lumber & wood,Lumber & wood,2,,,FALSE
 -105.00886,40.59455,emerging,1999,2002,2,1,TRUE,,Chemicals,2,,,FALSE
 -105.00888,40.70266,intermittent,1974,2002,7,2,TRUE,Chemicals,Machinery,3,,,FALSE
--105.00888,40.70716,emerging,1980,1983,3,1,TRUE,Rubber & plastics,Rubber & plastics,1,,,FALSE
+-105.00888,40.70716,emerging,1980,1985,4,1,TRUE,Rubber & plastics,Rubber & plastics,1,,,FALSE
 -105.00888,40.71617,emerging,1985,1985,1,1,FALSE,Food,Food,1,,,FALSE
 -105.00286,38.40949,emerging,2002,2002,1,1,FALSE,,,1,,,FALSE
 -105.00291,39.56745,emerging,1993,2002,3,2,TRUE,,Machinery,3,,,TRUE
@@ -4853,7 +4849,7 @@ lon,lat,class,first,last,editions,max_n,ever_haz,first_sector,last_sector,n_sect
 -105.00292,39.72513,"persistent, sector turnover",1966,2002,21,9,TRUE,Fabricated metals,,4,1941,1,TRUE
 -105.00292,39.72963,"persistent, sector turnover",1965,2002,22,7,TRUE,Food,,7,1891,2,TRUE
 -105.00292,39.73414,"persistent, sector turnover",1965,1993,18,3,TRUE,Food,,3,1950,1,TRUE
--105.00292,39.73864,"persistent, sector turnover",1965,1999,21,5,TRUE,Textiles,Primary metals,5,1910,6,TRUE
+-105.00292,39.73864,"persistent, sector turnover",1965,1999,21,5,TRUE,Textiles,Primary metals,4,1910,6,TRUE
 -105.00292,39.74315,former (gone by 1980s),1965,1974,8,13,TRUE,Machinery,Food,3,1892,4,TRUE
 -105.00292,39.74765,persistent,1965,2002,22,28,TRUE,,,8,1891,36,TRUE
 -105.00292,39.75216,persistent,1965,2002,21,11,TRUE,,,4,1891,10,TRUE

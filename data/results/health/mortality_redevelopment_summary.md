@@ -31,44 +31,44 @@
 
 | group | sites | rebuilt_in_window | rebuilt_before | standing_throughout |
 |---|---|---|---|---|
-| hidden | 318 | 12 | 11 | 295 |
-| known | 938 | 53 | 28 | 857 |
+| hidden | 315 | 12 | 11 | 292 |
+| known | 940 | 53 | 28 | 859 |
 | pre1960 | 380 | 51 | 109 | 220 |
 
 ## Rate ratio per SD of nearby sites still standing (block and year fixed effects)
 
 | model | outcome | term | rr | lo | hi | p | n_obs |
 |---|---|---|---|---|---|---|---|
-| All three groups together | deaths_nat | hidden | 1.3307 | 0.9273 | 1.9097 | 0.121 | 156400 |
-| All three groups together | deaths_nat | known | 0.8097 | 0.5272 | 1.2436 | 0.335 | 156400 |
+| All three groups together | deaths_nat | hidden | 1.3297 | 0.9275 | 1.9063 | 0.121 | 156400 |
+| All three groups together | deaths_nat | known | 0.8093 | 0.5265 | 1.2442 | 0.335 | 156400 |
 | All three groups together | deaths_nat | pre1960 | 1.0641 | 0.8609 | 1.3153 | 0.565 | 156400 |
-| One group: hidden | deaths_nat | hidden | 1.2147 | 0.8302 | 1.7771 | 0.316 | 156400 |
-| One group: known | deaths_nat | known | 0.9331 | 0.6157 | 1.4142 | 0.744 | 156400 |
+| One group: hidden | deaths_nat | hidden | 1.2140 | 0.8307 | 1.7743 | 0.316 | 156400 |
+| One group: known | deaths_nat | known | 0.9330 | 0.6150 | 1.4153 | 0.744 | 156400 |
 | One group: pre1960 | deaths_nat | pre1960 | 0.9699 | 0.7319 | 1.2854 | 0.832 | 156400 |
-| All three groups together | deaths_all | hidden | 1.3043 | 0.9312 | 1.8270 | 0.122 | 159360 |
-| All three groups together | deaths_all | known | 0.7276 | 0.4404 | 1.2019 | 0.214 | 159360 |
+| All three groups together | deaths_all | hidden | 1.3034 | 0.9313 | 1.8240 | 0.122 | 159360 |
+| All three groups together | deaths_all | known | 0.7271 | 0.4396 | 1.2024 | 0.214 | 159360 |
 | All three groups together | deaths_all | pre1960 | 1.0971 | 0.8691 | 1.3850 | 0.436 | 159360 |
-| One group: hidden | deaths_all | hidden | 1.1338 | 0.7882 | 1.6309 | 0.498 | 159360 |
-| One group: known | deaths_all | known | 0.8524 | 0.5451 | 1.3328 | 0.484 | 159360 |
+| One group: hidden | deaths_all | hidden | 1.1334 | 0.7887 | 1.6288 | 0.498 | 159360 |
+| One group: known | deaths_all | known | 0.8521 | 0.5444 | 1.3336 | 0.484 | 159360 |
 | One group: pre1960 | deaths_all | pre1960 | 0.9359 | 0.6898 | 1.2699 | 0.671 | 159360 |
 
 ## Event study (rate ratio relative to the year before the rebuild)
 
 | outcome | years_since_rebuild | rr | lo | hi | p | n_obs | rebuilt_blocks | comparison_blocks |
 |---|---|---|---|---|---|---|---|---|
-| deaths_nat | -4 or earlier | 0.9546 | 0.7659 | 1.1899 | 0.679 | 62580 | 844 | 3509 |
-| deaths_nat | -3 | 0.9656 | 0.7842 | 1.1890 | 0.742 | 62580 | 844 | 3509 |
-| deaths_nat | -2 | 0.9235 | 0.7758 | 1.0993 | 0.371 | 62580 | 844 | 3509 |
-| deaths_nat | 0 | 0.9347 | 0.7696 | 1.1352 | 0.496 | 62580 | 844 | 3509 |
-| deaths_nat | 1 | 0.9198 | 0.7653 | 1.1055 | 0.373 | 62580 | 844 | 3509 |
-| deaths_nat | 2 | 0.8371 | 0.6717 | 1.0433 | 0.113 | 62580 | 844 | 3509 |
-| deaths_nat | 3 | 0.9686 | 0.7916 | 1.1853 | 0.757 | 62580 | 844 | 3509 |
-| deaths_nat | 4 or later | 0.9563 | 0.8144 | 1.1230 | 0.586 | 62580 | 844 | 3509 |
-| deaths_all | -4 or earlier | 0.9641 | 0.7733 | 1.2021 | 0.746 | 63780 | 844 | 3509 |
-| deaths_all | -3 | 0.9685 | 0.7739 | 1.2120 | 0.780 | 63780 | 844 | 3509 |
-| deaths_all | -2 | 0.8706 | 0.7192 | 1.0540 | 0.155 | 63780 | 844 | 3509 |
-| deaths_all | 0 | 0.9295 | 0.7669 | 1.1267 | 0.456 | 63780 | 844 | 3509 |
-| deaths_all | 1 | 0.9213 | 0.7697 | 1.1027 | 0.371 | 63780 | 844 | 3509 |
-| deaths_all | 2 | 0.8408 | 0.6793 | 1.0407 | 0.111 | 63780 | 844 | 3509 |
-| deaths_all | 3 | 0.9929 | 0.8085 | 1.2193 | 0.945 | 63780 | 844 | 3509 |
-| deaths_all | 4 or later | 0.9754 | 0.8484 | 1.1214 | 0.726 | 63780 | 844 | 3509 |
+| deaths_nat | -4 or earlier | 0.9546 | 0.7660 | 1.1897 | 0.679 | 62080 | 844 | 3482 |
+| deaths_nat | -3 | 0.9655 | 0.7841 | 1.1887 | 0.740 | 62080 | 844 | 3482 |
+| deaths_nat | -2 | 0.9227 | 0.7751 | 1.0984 | 0.366 | 62080 | 844 | 3482 |
+| deaths_nat | 0 | 0.9351 | 0.7700 | 1.1354 | 0.498 | 62080 | 844 | 3482 |
+| deaths_nat | 1 | 0.9206 | 0.7659 | 1.1064 | 0.378 | 62080 | 844 | 3482 |
+| deaths_nat | 2 | 0.8370 | 0.6717 | 1.0430 | 0.113 | 62080 | 844 | 3482 |
+| deaths_nat | 3 | 0.9682 | 0.7912 | 1.1847 | 0.753 | 62080 | 844 | 3482 |
+| deaths_nat | 4 or later | 0.9564 | 0.8145 | 1.1230 | 0.587 | 62080 | 844 | 3482 |
+| deaths_all | -4 or earlier | 0.9641 | 0.7734 | 1.2018 | 0.745 | 63280 | 844 | 3482 |
+| deaths_all | -3 | 0.9683 | 0.7740 | 1.2115 | 0.778 | 63280 | 844 | 3482 |
+| deaths_all | -2 | 0.8702 | 0.7190 | 1.0532 | 0.153 | 63280 | 844 | 3482 |
+| deaths_all | 0 | 0.9297 | 0.7673 | 1.1265 | 0.457 | 63280 | 844 | 3482 |
+| deaths_all | 1 | 0.9217 | 0.7700 | 1.1032 | 0.374 | 63280 | 844 | 3482 |
+| deaths_all | 2 | 0.8410 | 0.6797 | 1.0405 | 0.111 | 63280 | 844 | 3482 |
+| deaths_all | 3 | 0.9928 | 0.8086 | 1.2191 | 0.945 | 63280 | 844 | 3482 |
+| deaths_all | 4 or later | 0.9760 | 0.8492 | 1.1218 | 0.732 | 63280 | 844 | 3482 |

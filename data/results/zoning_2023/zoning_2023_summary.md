@@ -23,24 +23,24 @@ Source: Denver-metro zoning, 3 Oct 2023, compiled by C. Makarewicz (CU Denver) f
 | Industrial B |  3.77 | 61.0 |  2.2 |  1.8 | 11.5 | 0.0 | 23.5 |
 
 ## Hazardous sites by 2023 zoning (% of sites)
-Sites in the study area that fall in no 2023 polygon (mostly suburban street geocodes on unzoned right-of-way) take the nearest polygon within 50 m: 68 of 1798 1965-92 sites and 0 of 383 pre-1960 trades; 1 and 0 remain unmatched and are left out.
+Sites in the study area that fall in no 2023 polygon (mostly suburban street geocodes on unzoned right-of-way) take the nearest polygon within 50 m: 67 of 1798 1965-92 sites and 0 of 383 pre-1960 trades; 1 and 0 remain unmatched and are left out.
 
 | series | where | n | Industrial (housing not allowed) | Industrial mixed use (housing allowed) | Mixed use with housing | Residential | Commercial | Open space, civic, other |
 |---|---|---|---|---|---|---|---|---
 |
 | Hazardous trades before 1960 (street level) | Denver County |  378 |  4.8 |  8.7 | 73.3 |  5.6 | 0.3 | 7.4 |
 | Hazardous trades before 1960 (street level) | Study area |  383 |  5.5 |  8.6 | 72.8 |  5.5 | 0.3 | 7.3 |
-| Hazardous-sector manufacturers 1965-1992 | Denver County | 1256 | 43.0 | 15.3 | 29.9 |  8.1 | 0.3 | 3.3 |
-| Hazardous-sector manufacturers 1965-1992 | Study area | 1797 | 50.1 | 10.7 | 25.4 |  9.0 | 2.2 | 2.7 |
-| Hazardous-sector manufacturers 1965-1992 | Suburban study tracts |  541 | 66.7 |  0.0 | 14.8 | 10.9 | 6.5 | 1.1 |
+| Hazardous-sector manufacturers 1965-1992 | Denver County | 1255 | 43.1 | 15.3 | 30.0 |  8.0 | 0.3 | 3.3 |
+| Hazardous-sector manufacturers 1965-1992 | Study area | 1797 | 50.3 | 10.7 | 25.4 |  8.8 | 2.2 | 2.6 |
+| Hazardous-sector manufacturers 1965-1992 | Suburban study tracts |  542 | 66.8 |  0.0 | 14.9 | 10.7 | 6.5 | 1.1 |
 
 ## 1965-92 sites by the decade last listed
 | last_decade | n | Industrial (housing not allowed) | Industrial mixed use (housing allowed) | Mixed use with housing | Residential | Commercial | Open space, civic, other |
 |---|---|---|---|---|---|---|---
 |
 | 1965-1970 | 150 | 24.0 | 13.3 | 43.3 | 12.7 | 2.0 | 4.7 |
-| 1971-1980 | 348 | 32.2 | 10.3 | 37.4 | 12.4 | 3.2 | 4.6 |
-| 1981-1992 | 433 | 52.4 |  9.2 | 24.2 |  9.0 | 2.1 | 3.0 |
+| 1971-1980 | 349 | 32.1 | 10.3 | 37.5 | 12.3 | 3.2 | 4.6 |
+| 1981-1992 | 432 | 53.0 |  9.3 | 24.3 |  8.6 | 2.1 | 2.8 |
 | 1993-2002 | 866 | 60.7 | 11.1 | 18.0 |  6.9 | 1.8 | 1.4 |
 
 ## 2020 composition by the tract's 2023 industrial share (population-weighted means)

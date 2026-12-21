@@ -17,9 +17,9 @@ period,grade,km2,firms,firms_band,start,per_km2,source,firms_per_edition,edition
 1938-1956,D,27.2,28,10,1938,1.03,"Colorado State Business Directory (hazardous trades, street level)",7,5,0.258,3.8
 1965-1980,A,5.7,0,0,1965,0,Directory of Colorado Manufacturers (hazardous sectors),0,,0,14.1
 1965-1980,B,13.4,10,2,1965,0.75,Directory of Colorado Manufacturers (hazardous sectors),2.08333333333333,12,0.156,14.1
-1965-1980,C,41.2,47,13,1965,1.14,Directory of Colorado Manufacturers (hazardous sectors),11.9166666666667,12,0.289,14.1
-1965-1980,D,27.2,304,87,1965,11.19,Directory of Colorado Manufacturers (hazardous sectors),111.083333333333,12,4.089,14.1
-1981-1992,A,5.7,1,1,1981,0.17,Directory of Colorado Manufacturers (hazardous sectors),0,,0,18.8
-1981-1992,B,13.4,5,1,1981,0.37,Directory of Colorado Manufacturers (hazardous sectors),1.28571428571429,7,0.096,18.8
-1981-1992,C,41.2,38,17,1981,0.92,Directory of Colorado Manufacturers (hazardous sectors),8.57142857142857,7,0.208,18.8
-1981-1992,D,27.2,273,70,1981,10.05,Directory of Colorado Manufacturers (hazardous sectors),106,7,3.902,18.8
+1965-1980,C,41.2,46,13,1965,1.12,Directory of Colorado Manufacturers (hazardous sectors),11.9166666666667,12,0.289,14.1
+1965-1980,D,27.2,305,87,1965,11.23,Directory of Colorado Manufacturers (hazardous sectors),111.083333333333,12,4.089,14.1
+1981-1992,A,5.7,1,1,1981,0.17,Directory of Colorado Manufacturers (hazardous sectors),0,,0,19.4
+1981-1992,B,13.4,5,1,1981,0.37,Directory of Colorado Manufacturers (hazardous sectors),1.28571428571429,7,0.096,19.4
+1981-1992,C,41.2,36,16,1981,0.87,Directory of Colorado Manufacturers (hazardous sectors),8.42857142857143,7,0.204,19.4
+1981-1992,D,27.2,274,70,1981,10.09,Directory of Colorado Manufacturers (hazardous sectors),107.571428571429,7,3.959,19.4

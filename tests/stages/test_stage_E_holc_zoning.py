@@ -583,10 +583,10 @@ def test_no_denver_site_on_both_sheets_is_lost_at_a_tract_boundary():
     """Catches sites dropped from the zoning tables only because the clip polygon has gaps or a generalised county boundary."""
     L = layers()
     R4 = csv("data/results/zoning_over_time/zoning_sites_by_year.csv").set_index(["series", "year"]).sites
-    for nm, d, n in (("Hazardous-sector manufacturers 1965-1992", sites_addr(), 2), ("Hazardous trades before 1960 (street level)", hist_street(), 0)):
+    for nm, d, n in (("Hazardous-sector manufacturers 1965-1992", sites_addr(), 1), ("Hazardous trades before 1960 (street level)", hist_street(), 0)):
         d = d[_denver(d)]
         assert (R4[nm] == d.intersects(L["on_sheets"]).sum()).all()
-        assert (d.intersects(L["on_sheets"]) & ~d.intersects(L["common"])).sum() == n   # on the sheets but off the common land: 2 sites since the 22-edition scan review (1 before; 3 sites and 1 trade on the simplified tract outlines)
+        assert (d.intersects(L["on_sheets"]) & ~d.intersects(L["common"])).sum() == n   # on the sheets but off the common land: 1 site (2 after the 22-edition scan review, 1 again once the 1985/86 ZIPs were read; 3 sites and 1 trade on the simplified tract outlines)
 
 
 def test_every_street_level_trade_inside_a_tract_has_a_geoid():

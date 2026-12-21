@@ -1,105 +1,105 @@
 sample,outcome,model,term,rr,lo,hi,p,blocks,tracts,aic
 "Colorado, all blocks with 100+ person-years",natural causes,"M2 + regulated (TRI, cleanup)",tri,1.028,1.0068,1.0496,0.00946,59293,1241,204999.4
 "Colorado, all blocks with 100+ person-years",natural causes,"M2 + regulated (TRI, cleanup)",cleanup,1.0229,0.9922,1.0546,0.145,59293,1241,204999.4
-"Colorado, all blocks with 100+ person-years",natural causes,M3 + known historical,known_hist,1.0663,1.0299,1.1039,0.000286,59293,1241,204959.6
-"Colorado, all blocks with 100+ person-years",natural causes,M3 + known historical,tri,1.0012,0.9758,1.0272,0.927,59293,1241,204959.6
-"Colorado, all blocks with 100+ person-years",natural causes,M3 + known historical,cleanup,0.9963,0.9639,1.0298,0.825,59293,1241,204959.6
-"Colorado, all blocks with 100+ person-years",natural causes,M4 + hidden,hidden,1.0217,0.9908,1.0536,0.17,59293,1241,204955.2
-"Colorado, all blocks with 100+ person-years",natural causes,M4 + hidden,known_hist,1.0529,1.0156,1.0916,0.00515,59293,1241,204955.2
-"Colorado, all blocks with 100+ person-years",natural causes,M4 + hidden,tri,1.0033,0.9781,1.029,0.801,59293,1241,204955.2
-"Colorado, all blocks with 100+ person-years",natural causes,M4 + hidden,cleanup,0.9945,0.962,1.0281,0.744,59293,1241,204955.2
-"Colorado, all blocks with 100+ person-years",natural causes,M4 hidden high-confidence,hidden_hiconf,1.0086,0.9799,1.0382,0.561,59293,1241,204960.6
-"Colorado, all blocks with 100+ person-years",natural causes,M4 hidden high-confidence,known_hist,1.0609,1.0237,1.0993,0.00115,59293,1241,204960.6
-"Colorado, all blocks with 100+ person-years",natural causes,M4 hidden high-confidence,tri,1.0021,0.977,1.0278,0.871,59293,1241,204960.6
-"Colorado, all blocks with 100+ person-years",natural causes,M4 hidden high-confidence,cleanup,0.9953,0.9629,1.0287,0.778,59293,1241,204960.6
-"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,hidden,1.0322,1.0002,1.0652,0.0486,59293,1241,204925.8
-"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,known_hist,1.0613,1.0233,1.1008,0.00139,59293,1241,204925.8
-"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,pre1960,0.9579,0.9252,0.9918,0.0152,59293,1241,204925.8
-"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,tri,1.0062,0.9817,1.0315,0.622,59293,1241,204925.8
-"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,cleanup,1.006,0.9742,1.0388,0.716,59293,1241,204925.8
-"Colorado, all blocks with 100+ person-years",natural causes,Placebo: non-hazardous manufacturers,placebo,1.0355,1.0003,1.0719,0.0478,59293,1241,204988.6
-"Colorado, all blocks with 100+ person-years",natural causes,Placebo: non-hazardous manufacturers,tri,1.0275,1.0064,1.049,0.0102,59293,1241,204988.6
-"Colorado, all blocks with 100+ person-years",natural causes,Placebo: non-hazardous manufacturers,cleanup,1.0061,0.9737,1.0397,0.715,59293,1241,204988.6
-"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,hidden,1.0189,0.9865,1.0524,0.256,59293,1241,204956.2
-"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,known_hist,1.0511,1.0132,1.0903,0.00776,59293,1241,204956.2
-"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,placebo,1.0112,0.9736,1.0503,0.565,59293,1241,204956.2
-"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,tri,1.0042,0.9788,1.0304,0.747,59293,1241,204956.2
-"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,cleanup,0.9908,0.9574,1.0254,0.599,59293,1241,204956.2
+"Colorado, all blocks with 100+ person-years",natural causes,M3 + known historical,known_hist,1.0665,1.0301,1.1042,0.000278,59293,1241,204959.4
+"Colorado, all blocks with 100+ person-years",natural causes,M3 + known historical,tri,1.0011,0.9758,1.0271,0.932,59293,1241,204959.4
+"Colorado, all blocks with 100+ person-years",natural causes,M3 + known historical,cleanup,0.9961,0.9637,1.0296,0.818,59293,1241,204959.4
+"Colorado, all blocks with 100+ person-years",natural causes,M4 + hidden,hidden,1.0215,0.9908,1.0531,0.172,59293,1241,204955.1
+"Colorado, all blocks with 100+ person-years",natural causes,M4 + hidden,known_hist,1.0532,1.0158,1.092,0.00501,59293,1241,204955.1
+"Colorado, all blocks with 100+ person-years",natural causes,M4 + hidden,tri,1.0032,0.9781,1.029,0.803,59293,1241,204955.1
+"Colorado, all blocks with 100+ person-years",natural causes,M4 + hidden,cleanup,0.9943,0.9618,1.0279,0.738,59293,1241,204955.1
+"Colorado, all blocks with 100+ person-years",natural causes,M4 hidden high-confidence,hidden_hiconf,1.0082,0.9795,1.0378,0.578,59293,1241,204960.5
+"Colorado, all blocks with 100+ person-years",natural causes,M4 hidden high-confidence,known_hist,1.0613,1.024,1.0999,0.0011,59293,1241,204960.5
+"Colorado, all blocks with 100+ person-years",natural causes,M4 hidden high-confidence,tri,1.002,0.977,1.0277,0.876,59293,1241,204960.5
+"Colorado, all blocks with 100+ person-years",natural causes,M4 hidden high-confidence,cleanup,0.9951,0.9628,1.0286,0.772,59293,1241,204960.5
+"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,hidden,1.032,1.0002,1.0649,0.0485,59293,1241,204925.5
+"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,known_hist,1.0617,1.0236,1.1012,0.00133,59293,1241,204925.5
+"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,pre1960,0.9578,0.925,0.9916,0.015,59293,1241,204925.5
+"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,tri,1.0063,0.9817,1.0315,0.621,59293,1241,204925.5
+"Colorado, all blocks with 100+ person-years",natural causes,M5 + pre-1960 trades,cleanup,1.0058,0.9741,1.0387,0.722,59293,1241,204925.5
+"Colorado, all blocks with 100+ person-years",natural causes,Placebo: non-hazardous manufacturers,placebo,1.0352,1.0001,1.0716,0.0491,59293,1241,204988.8
+"Colorado, all blocks with 100+ person-years",natural causes,Placebo: non-hazardous manufacturers,tri,1.0275,1.0065,1.049,0.0102,59293,1241,204988.8
+"Colorado, all blocks with 100+ person-years",natural causes,Placebo: non-hazardous manufacturers,cleanup,1.0063,0.9738,1.0398,0.71,59293,1241,204988.8
+"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,hidden,1.0188,0.9866,1.052,0.256,59293,1241,204956
+"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,known_hist,1.0514,1.0134,1.0907,0.00753,59293,1241,204956
+"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,placebo,1.011,0.9734,1.05,0.571,59293,1241,204956
+"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,tri,1.0042,0.9787,1.0303,0.75,59293,1241,204956
+"Colorado, all blocks with 100+ person-years",natural causes,M4 + placebo,cleanup,0.9908,0.9573,1.0254,0.596,59293,1241,204956
 "Colorado, all blocks with 100+ person-years",all causes,"M2 + regulated (TRI, cleanup)",tri,1.03,1.0094,1.051,0.00409,59293,1241,217563.3
 "Colorado, all blocks with 100+ person-years",all causes,"M2 + regulated (TRI, cleanup)",cleanup,1.0305,1.0012,1.0606,0.0412,59293,1241,217563.3
-"Colorado, all blocks with 100+ person-years",all causes,M3 + known historical,known_hist,1.0712,1.0363,1.1072,4.61e-05,59293,1241,217513.6
-"Colorado, all blocks with 100+ person-years",all causes,M3 + known historical,tri,1.0014,0.9767,1.0268,0.912,59293,1241,217513.6
-"Colorado, all blocks with 100+ person-years",all causes,M3 + known historical,cleanup,1.0015,0.9708,1.0332,0.926,59293,1241,217513.6
-"Colorado, all blocks with 100+ person-years",all causes,M4 + hidden,hidden,1.0236,0.9938,1.0542,0.121,59293,1241,217507.6
-"Colorado, all blocks with 100+ person-years",all causes,M4 + hidden,known_hist,1.0565,1.0206,1.0937,0.00184,59293,1241,217507.6
-"Colorado, all blocks with 100+ person-years",all causes,M4 + hidden,tri,1.0037,0.9791,1.0288,0.772,59293,1241,217507.6
-"Colorado, all blocks with 100+ person-years",all causes,M4 + hidden,cleanup,0.9995,0.9688,1.0313,0.977,59293,1241,217507.6
-"Colorado, all blocks with 100+ person-years",all causes,M4 hidden high-confidence,hidden_hiconf,1.0124,0.9844,1.0412,0.39,59293,1241,217513.4
-"Colorado, all blocks with 100+ person-years",all causes,M4 hidden high-confidence,known_hist,1.0633,1.0275,1.1004,0.000439,59293,1241,217513.4
-"Colorado, all blocks with 100+ person-years",all causes,M4 hidden high-confidence,tri,1.0027,0.9782,1.0278,0.83,59293,1241,217513.4
-"Colorado, all blocks with 100+ person-years",all causes,M4 hidden high-confidence,cleanup,1,0.9694,1.0316,0.998,59293,1241,217513.4
-"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,hidden,1.0314,1.0006,1.063,0.0454,59293,1241,217491.1
-"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,known_hist,1.0628,1.0261,1.1008,0.000675,59293,1241,217491.1
-"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,pre1960,0.969,0.9385,1.0005,0.0536,59293,1241,217491.1
-"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,tri,1.0059,0.9818,1.0306,0.637,59293,1241,217491.1
-"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,cleanup,1.0081,0.9778,1.0394,0.603,59293,1241,217491.1
-"Colorado, all blocks with 100+ person-years",all causes,Placebo: non-hazardous manufacturers,placebo,1.0391,1.0052,1.0742,0.0236,59293,1241,217548.7
-"Colorado, all blocks with 100+ person-years",all causes,Placebo: non-hazardous manufacturers,tri,1.0295,1.0091,1.0503,0.00444,59293,1241,217548.7
-"Colorado, all blocks with 100+ person-years",all causes,Placebo: non-hazardous manufacturers,cleanup,1.0119,0.9808,1.0439,0.458,59293,1241,217548.7
-"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,hidden,1.0203,0.9893,1.0523,0.202,59293,1241,217508
-"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,known_hist,1.0544,1.018,1.092,0.00308,59293,1241,217508
-"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,placebo,1.0131,0.9771,1.0503,0.481,59293,1241,217508
-"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,tri,1.0048,0.98,1.0302,0.708,59293,1241,217508
-"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,cleanup,0.9953,0.9635,1.0281,0.774,59293,1241,217508
+"Colorado, all blocks with 100+ person-years",all causes,M3 + known historical,known_hist,1.0714,1.0365,1.1074,4.45e-05,59293,1241,217513.4
+"Colorado, all blocks with 100+ person-years",all causes,M3 + known historical,tri,1.0013,0.9766,1.0267,0.916,59293,1241,217513.4
+"Colorado, all blocks with 100+ person-years",all causes,M3 + known historical,cleanup,1.0013,0.9706,1.033,0.934,59293,1241,217513.4
+"Colorado, all blocks with 100+ person-years",all causes,M4 + hidden,hidden,1.0232,0.9937,1.0536,0.124,59293,1241,217507.5
+"Colorado, all blocks with 100+ person-years",all causes,M4 + hidden,known_hist,1.0569,1.0208,1.0941,0.00177,59293,1241,217507.5
+"Colorado, all blocks with 100+ person-years",all causes,M4 + hidden,tri,1.0036,0.9791,1.0287,0.774,59293,1241,217507.5
+"Colorado, all blocks with 100+ person-years",all causes,M4 + hidden,cleanup,0.9994,0.9686,1.0311,0.97,59293,1241,217507.5
+"Colorado, all blocks with 100+ person-years",all causes,M4 hidden high-confidence,hidden_hiconf,1.0117,0.9838,1.0404,0.416,59293,1241,217513.4
+"Colorado, all blocks with 100+ person-years",all causes,M4 hidden high-confidence,known_hist,1.064,1.028,1.1011,0.000404,59293,1241,217513.4
+"Colorado, all blocks with 100+ person-years",all causes,M4 hidden high-confidence,tri,1.0026,0.9782,1.0277,0.836,59293,1241,217513.4
+"Colorado, all blocks with 100+ person-years",all causes,M4 hidden high-confidence,cleanup,0.9999,0.9693,1.0315,0.996,59293,1241,217513.4
+"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,hidden,1.0311,1.0005,1.0626,0.0463,59293,1241,217490.9
+"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,known_hist,1.0632,1.0265,1.1013,0.000637,59293,1241,217490.9
+"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,pre1960,0.9689,0.9384,1.0004,0.0528,59293,1241,217490.9
+"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,tri,1.0059,0.9818,1.0305,0.637,59293,1241,217490.9
+"Colorado, all blocks with 100+ person-years",all causes,M5 + pre-1960 trades,cleanup,1.008,0.9777,1.0392,0.609,59293,1241,217490.9
+"Colorado, all blocks with 100+ person-years",all causes,Placebo: non-hazardous manufacturers,placebo,1.0389,1.005,1.074,0.0242,59293,1241,217548.8
+"Colorado, all blocks with 100+ person-years",all causes,Placebo: non-hazardous manufacturers,tri,1.0295,1.0091,1.0504,0.00443,59293,1241,217548.8
+"Colorado, all blocks with 100+ person-years",all causes,Placebo: non-hazardous manufacturers,cleanup,1.0119,0.9809,1.044,0.455,59293,1241,217548.8
+"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,hidden,1.02,0.9893,1.0517,0.204,59293,1241,217507.9
+"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,known_hist,1.0547,1.0183,1.0925,0.00297,59293,1241,217507.9
+"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,placebo,1.013,0.9771,1.0502,0.484,59293,1241,217507.9
+"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,tri,1.0048,0.9799,1.0302,0.71,59293,1241,217507.9
+"Colorado, all blocks with 100+ person-years",all causes,M4 + placebo,cleanup,0.9952,0.9633,1.028,0.77,59293,1241,217507.9
 Denver study area,natural causes,"M2 + regulated (TRI, cleanup)",tri,1.017,0.9735,1.0624,0.45,10395,184,37039.3
 Denver study area,natural causes,"M2 + regulated (TRI, cleanup)",cleanup,0.9969,0.9324,1.0659,0.929,10395,184,37039.3
-Denver study area,natural causes,M3 + known historical,known_hist,1.0648,1,1.1338,0.0499,10395,184,37035.6
-Denver study area,natural causes,M3 + known historical,tri,0.9872,0.936,1.0411,0.634,10395,184,37035.6
-Denver study area,natural causes,M3 + known historical,cleanup,0.977,0.9106,1.0483,0.517,10395,184,37035.6
-Denver study area,natural causes,M4 + hidden,hidden,1.019,0.9666,1.0742,0.485,10395,184,37036.7
-Denver study area,natural causes,M4 + hidden,known_hist,1.0506,0.9762,1.1308,0.188,10395,184,37036.7
-Denver study area,natural causes,M4 + hidden,tri,0.9899,0.9393,1.0432,0.704,10395,184,37036.7
-Denver study area,natural causes,M4 + hidden,cleanup,0.975,0.9085,1.0464,0.483,10395,184,37036.7
-Denver study area,natural causes,M4 hidden high-confidence,hidden_hiconf,1.0145,0.9665,1.0648,0.561,10395,184,37037
-Denver study area,natural causes,M4 hidden high-confidence,known_hist,1.0544,0.9816,1.1327,0.147,10395,184,37037
-Denver study area,natural causes,M4 hidden high-confidence,tri,0.9885,0.9381,1.0417,0.666,10395,184,37037
-Denver study area,natural causes,M4 hidden high-confidence,cleanup,0.9757,0.9095,1.0466,0.492,10395,184,37037
-Denver study area,natural causes,M5 + pre-1960 trades,hidden,1.0241,0.9673,1.0842,0.414,10395,184,37037.6
-Denver study area,natural causes,M5 + pre-1960 trades,known_hist,1.0561,0.9794,1.1387,0.156,10395,184,37037.6
-Denver study area,natural causes,M5 + pre-1960 trades,pre1960,0.9784,0.9076,1.0548,0.569,10395,184,37037.6
-Denver study area,natural causes,M5 + pre-1960 trades,tri,0.9929,0.9425,1.0459,0.787,10395,184,37037.6
-Denver study area,natural causes,M5 + pre-1960 trades,cleanup,0.9793,0.9161,1.0468,0.538,10395,184,37037.6
-Denver study area,natural causes,Placebo: non-hazardous manufacturers,placebo,1.0594,0.9853,1.1391,0.119,10395,184,37034.5
-Denver study area,natural causes,Placebo: non-hazardous manufacturers,tri,1.0123,0.9691,1.0575,0.583,10395,184,37034.5
-Denver study area,natural causes,Placebo: non-hazardous manufacturers,cleanup,0.9788,0.9096,1.0532,0.566,10395,184,37034.5
-Denver study area,natural causes,M4 + placebo,hidden,1.0068,0.9532,1.0633,0.809,10395,184,37035.4
-Denver study area,natural causes,M4 + placebo,known_hist,1.0447,0.9666,1.129,0.27,10395,184,37035.4
-Denver study area,natural causes,M4 + placebo,placebo,1.0452,0.9612,1.1365,0.301,10395,184,37035.4
-Denver study area,natural causes,M4 + placebo,tri,0.9914,0.9407,1.0448,0.746,10395,184,37035.4
-Denver study area,natural causes,M4 + placebo,cleanup,0.9671,0.8987,1.0406,0.37,10395,184,37035.4
+Denver study area,natural causes,M3 + known historical,known_hist,1.0655,1.0005,1.1346,0.048,10395,184,37035.5
+Denver study area,natural causes,M3 + known historical,tri,0.9868,0.9357,1.0407,0.624,10395,184,37035.5
+Denver study area,natural causes,M3 + known historical,cleanup,0.9768,0.9104,1.0481,0.515,10395,184,37035.5
+Denver study area,natural causes,M4 + hidden,hidden,1.019,0.9667,1.0741,0.485,10395,184,37036.6
+Denver study area,natural causes,M4 + hidden,known_hist,1.0509,0.9762,1.1314,0.187,10395,184,37036.6
+Denver study area,natural causes,M4 + hidden,tri,0.9897,0.9392,1.043,0.7,10395,184,37036.6
+Denver study area,natural causes,M4 + hidden,cleanup,0.975,0.9086,1.0463,0.483,10395,184,37036.6
+Denver study area,natural causes,M4 hidden high-confidence,hidden_hiconf,1.0152,0.9673,1.0656,0.541,10395,184,37036.9
+Denver study area,natural causes,M4 hidden high-confidence,known_hist,1.0543,0.981,1.133,0.15,10395,184,37036.9
+Denver study area,natural causes,M4 hidden high-confidence,tri,0.9884,0.938,1.0415,0.662,10395,184,37036.9
+Denver study area,natural causes,M4 hidden high-confidence,cleanup,0.9754,0.9093,1.0464,0.488,10395,184,37036.9
+Denver study area,natural causes,M5 + pre-1960 trades,hidden,1.0244,0.9673,1.0847,0.41,10395,184,37037.5
+Denver study area,natural causes,M5 + pre-1960 trades,known_hist,1.0563,0.9796,1.1391,0.154,10395,184,37037.5
+Denver study area,natural causes,M5 + pre-1960 trades,pre1960,0.9779,0.9068,1.0546,0.562,10395,184,37037.5
+Denver study area,natural causes,M5 + pre-1960 trades,tri,0.9928,0.9425,1.0459,0.786,10395,184,37037.5
+Denver study area,natural causes,M5 + pre-1960 trades,cleanup,0.9794,0.9163,1.0469,0.54,10395,184,37037.5
+Denver study area,natural causes,Placebo: non-hazardous manufacturers,placebo,1.0594,0.985,1.1394,0.12,10395,184,37034.5
+Denver study area,natural causes,Placebo: non-hazardous manufacturers,tri,1.0124,0.9692,1.0576,0.579,10395,184,37034.5
+Denver study area,natural causes,Placebo: non-hazardous manufacturers,cleanup,0.9788,0.9096,1.0533,0.567,10395,184,37034.5
+Denver study area,natural causes,M4 + placebo,hidden,1.0068,0.9534,1.0632,0.807,10395,184,37035.3
+Denver study area,natural causes,M4 + placebo,known_hist,1.0452,0.967,1.1297,0.265,10395,184,37035.3
+Denver study area,natural causes,M4 + placebo,placebo,1.0451,0.9611,1.1365,0.302,10395,184,37035.3
+Denver study area,natural causes,M4 + placebo,tri,0.9912,0.9405,1.0446,0.74,10395,184,37035.3
+Denver study area,natural causes,M4 + placebo,cleanup,0.967,0.8986,1.0405,0.369,10395,184,37035.3
 Denver study area,all causes,"M2 + regulated (TRI, cleanup)",tri,1.0238,0.9814,1.068,0.276,10395,184,39382.2
 Denver study area,all causes,"M2 + regulated (TRI, cleanup)",cleanup,1.0039,0.9441,1.0676,0.9,10395,184,39382.2
-Denver study area,all causes,M3 + known historical,known_hist,1.0677,1.0056,1.1336,0.0322,10395,184,39377.4
-Denver study area,all causes,M3 + known historical,tri,0.9929,0.9425,1.046,0.789,10395,184,39377.4
-Denver study area,all causes,M3 + known historical,cleanup,0.9826,0.9208,1.0486,0.597,10395,184,39377.4
-Denver study area,all causes,M4 + hidden,hidden,1.0252,0.9742,1.0789,0.339,10395,184,39377.6
-Denver study area,all causes,M4 + hidden,known_hist,1.0486,0.9768,1.1257,0.19,10395,184,39377.6
-Denver study area,all causes,M4 + hidden,tri,0.9967,0.9465,1.0496,0.9,10395,184,39377.6
-Denver study area,all causes,M4 + hidden,cleanup,0.9801,0.9182,1.0462,0.546,10395,184,39377.6
-Denver study area,all causes,M4 hidden high-confidence,hidden_hiconf,1.0207,0.9734,1.0703,0.397,10395,184,39378.1
-Denver study area,all causes,M4 hidden high-confidence,known_hist,1.0526,0.9825,1.1276,0.145,10395,184,39378.1
-Denver study area,all causes,M4 hidden high-confidence,tri,0.995,0.945,1.0476,0.848,10395,184,39378.1
-Denver study area,all causes,M4 hidden high-confidence,cleanup,0.9808,0.9192,1.0465,0.558,10395,184,39378.1
-Denver study area,all causes,M5 + pre-1960 trades,hidden,1.0254,0.9707,1.0832,0.37,10395,184,39379.6
-Denver study area,all causes,M5 + pre-1960 trades,known_hist,1.0488,0.975,1.1282,0.201,10395,184,39379.6
-Denver study area,all causes,M5 + pre-1960 trades,pre1960,0.9992,0.9334,1.0696,0.982,10395,184,39379.6
-Denver study area,all causes,M5 + pre-1960 trades,tri,0.9968,0.9472,1.049,0.902,10395,184,39379.6
-Denver study area,all causes,M5 + pre-1960 trades,cleanup,0.9802,0.9211,1.0432,0.53,10395,184,39379.6
-Denver study area,all causes,Placebo: non-hazardous manufacturers,placebo,1.0633,0.9903,1.1417,0.0908,10395,184,39375.9
-Denver study area,all causes,Placebo: non-hazardous manufacturers,tri,1.0188,0.9765,1.0631,0.389,10395,184,39375.9
-Denver study area,all causes,Placebo: non-hazardous manufacturers,cleanup,0.9845,0.92,1.0536,0.653,10395,184,39375.9
-Denver study area,all causes,M4 + placebo,hidden,1.0126,0.9615,1.0665,0.634,10395,184,39375.9
-Denver study area,all causes,M4 + placebo,known_hist,1.0426,0.9676,1.1234,0.273,10395,184,39375.9
-Denver study area,all causes,M4 + placebo,placebo,1.0463,0.9654,1.134,0.27,10395,184,39375.9
-Denver study area,all causes,M4 + placebo,tri,0.9981,0.9481,1.0507,0.942,10395,184,39375.9
-Denver study area,all causes,M4 + placebo,cleanup,0.972,0.9082,1.0402,0.411,10395,184,39375.9
+Denver study area,all causes,M3 + known historical,known_hist,1.0682,1.0059,1.1342,0.0313,10395,184,39377.3
+Denver study area,all causes,M3 + known historical,tri,0.9926,0.9422,1.0457,0.78,10395,184,39377.3
+Denver study area,all causes,M3 + known historical,cleanup,0.9825,0.9207,1.0485,0.595,10395,184,39377.3
+Denver study area,all causes,M4 + hidden,hidden,1.0255,0.9745,1.0792,0.333,10395,184,39377.5
+Denver study area,all causes,M4 + hidden,known_hist,1.0484,0.9762,1.1259,0.194,10395,184,39377.5
+Denver study area,all causes,M4 + hidden,tri,0.9967,0.9465,1.0496,0.9,10395,184,39377.5
+Denver study area,all causes,M4 + hidden,cleanup,0.9802,0.9183,1.0461,0.546,10395,184,39377.5
+Denver study area,all causes,M4 hidden high-confidence,hidden_hiconf,1.021,0.9737,1.0707,0.39,10395,184,39378
+Denver study area,all causes,M4 hidden high-confidence,known_hist,1.0525,0.9819,1.1282,0.149,10395,184,39378
+Denver study area,all causes,M4 hidden high-confidence,tri,0.9949,0.9449,1.0475,0.846,10395,184,39378
+Denver study area,all causes,M4 hidden high-confidence,cleanup,0.9806,0.9191,1.0463,0.555,10395,184,39378
+Denver study area,all causes,M5 + pre-1960 trades,hidden,1.0258,0.9709,1.0839,0.364,10395,184,39379.5
+Denver study area,all causes,M5 + pre-1960 trades,known_hist,1.0487,0.9748,1.1283,0.202,10395,184,39379.5
+Denver study area,all causes,M5 + pre-1960 trades,pre1960,0.9987,0.9327,1.0693,0.97,10395,184,39379.5
+Denver study area,all causes,M5 + pre-1960 trades,tri,0.9969,0.9473,1.0491,0.904,10395,184,39379.5
+Denver study area,all causes,M5 + pre-1960 trades,cleanup,0.9804,0.9213,1.0433,0.533,10395,184,39379.5
+Denver study area,all causes,Placebo: non-hazardous manufacturers,placebo,1.0636,0.9903,1.1422,0.0906,10395,184,39375.8
+Denver study area,all causes,Placebo: non-hazardous manufacturers,tri,1.0189,0.9766,1.0632,0.387,10395,184,39375.8
+Denver study area,all causes,Placebo: non-hazardous manufacturers,cleanup,0.9845,0.9199,1.0536,0.651,10395,184,39375.8
+Denver study area,all causes,M4 + placebo,hidden,1.013,0.962,1.0666,0.624,10395,184,39375.7
+Denver study area,all causes,M4 + placebo,known_hist,1.0426,0.9674,1.1237,0.274,10395,184,39375.7
+Denver study area,all causes,M4 + placebo,placebo,1.0464,0.9655,1.1341,0.27,10395,184,39375.7
+Denver study area,all causes,M4 + placebo,tri,0.9981,0.9481,1.0507,0.941,10395,184,39375.7
+Denver study area,all causes,M4 + placebo,cleanup,0.9719,0.9081,1.0401,0.41,10395,184,39375.7
