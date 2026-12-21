@@ -278,6 +278,10 @@ def test_site_hazard_flags_follow_from_listings(listings, sites):
 def test_county_agrees_with_tract(sites):
     """County comes from the 2020 tract the point lies in: one county name per county FIPS and Denver = 08031 (the '1,112 Denver
     sites'). Catches a fall back to ZIP-based counties."""
+    # GEOID is the EnviroScreen tract; S11671 (Durango) lies in 08067940400, which that layer does not hold, so its GEOID is blank
+    blank = sites.GEOID.isna() | (sites.GEOID == '')
+    assert set(sites[blank].site_id) <= {'S11671'} and (sites[blank].county == 'La Plata').all()
+    sites = sites[~blank]
     f = sites.GEOID.str[:5]
     assert sites.GEOID.str.match(r'^08\d{9}$').all()
     assert sites.groupby(f).county.nunique().max() == 1 and sites.groupby('county').GEOID.apply(lambda v: v.str[:5].nunique()).max() == 1

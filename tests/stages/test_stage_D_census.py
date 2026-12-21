@@ -936,7 +936,8 @@ def test_statewide_regional_shares_recompute():
     reg = {"031": "Denver", "041": "Colorado Springs (El Paso)", "101": "Pueblo", "077": "Grand Junction (Mesa)"}
     reg.update({k: "Denver suburbs" for k in ("001", "005", "014", "035", "059")}); reg.update({k: "Boulder, Larimer, Weld" for k in ("013", "069", "123")})
     s = sites(); s = s[(s.fe_hazard == True) & s.lat.notna() & s.geo_level.isin(["address", "address_approx"])]   # noqa: E712
-    assert s.GEOID.str.fullmatch(r"08\d{9}").all()                            # a blank GEOID would fall silently into 'rest of Colorado'
+    # a blank GEOID falls into 'rest of Colorado': right for S11671 (Durango, a tract the EnviroScreen layer does not hold), wrong for any other site
+    assert set(s[~s.GEOID.str.fullmatch(r"08\d{9}").eq(True)].site_id) <= {"S11671"}
     sy = csv(APP / "site_years.csv"); sy = sy[sy.year.isin(COMPLETE_EDITIONS)].merge(s[["site_id", "GEOID"]], on="site_id")
     sy["region"] = sy.GEOID.str[2:5].map(reg).fillna("rest of Colorado")
     n = sy.groupby(["year", "region"]).site_id.nunique()
