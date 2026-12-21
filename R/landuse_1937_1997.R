@@ -18,7 +18,7 @@
 #   landuse_by_holc_grade.csv        % of each HOLC grade by group and year (compare Ibsen et al. 2025, Table 1)
 #   landuse_vs_zoning.csv            1929 industrial zoning against industrial use in 1937, 1957, 1977, 1997
 #   landuse_sites.csv                share of hazardous sites on industrial land (within 30 m) in each year, by regulatory status
-#   landuse_site_transitions.csv     land use under the 1965-92 sites in 1977 and 1997
+#   landuse_site_transitions.csv     land use under the 1965-2002 sites in 1977 and 1997
 #   landuse_tracts.csv               tract industrial-use share by year; landuse_tract_paths.csv composition by industrial path 1957 -> 1997
 #   landuse_<year>_20m.tif           grouped classes for the maps (app/data)
 suppressPackageStartupMessages({ library(terra); library(sf); library(data.table) })
@@ -92,7 +92,7 @@ near_ind <- function(d) { p <- st_transform(st_as_sf(d, coords = c("lon", "lat")
 ss <- near_ind(S); hh <- near_ind(Hs)
 status <- ifelse(ss$p$radar == "Not on any list", "on no current inventory", "on a current inventory")
 R4 <- rbind(
-  rbindlist(lapply(YRS, function(y) data.table(series = "Hazardous-sector manufacturers 1965-1992", status = c("all", "on no current inventory", "on a current inventory"), year = y,
+  rbindlist(lapply(YRS, function(y) data.table(series = "Hazardous-sector manufacturers 1965-2002", status = c("all", "on no current inventory", "on a current inventory"), year = y,
     sites = c(sum(!is.na(ss$ind[[paste0("y", y)]])), sum(!is.na(ss$ind[[paste0("y", y)]]) & status == "on no current inventory"), sum(!is.na(ss$ind[[paste0("y", y)]]) & status == "on a current inventory")),
     pct_on_industrial_land = round(100 * c(mean(ss$ind[[paste0("y", y)]], na.rm = TRUE), mean(ss$ind[[paste0("y", y)]][status == "on no current inventory"], na.rm = TRUE), mean(ss$ind[[paste0("y", y)]][status == "on a current inventory"], na.rm = TRUE)), 1)))),
   rbindlist(lapply(YRS, function(y) data.table(series = "Hazardous trades before 1960 (street level)", status = "all", year = y, sites = sum(!is.na(hh$ind[[paste0("y", y)]])),

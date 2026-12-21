@@ -5,19 +5,19 @@
 # ------------------------------------------------------------------ README
 - id: h_readme_largest_establishment
   file: README.md
-  text: "largest 19 listings"
+  text: "largest 31 listings"
   check: "listings().estab_id.value_counts().max()"
-  expect: 19
+  expect: 31
 - id: h_readme_full_inventory_net_effect
   file: README.md
-  text: "after which the all-editions run has 4,327, 1,553 and 1,033"
+  text: "with the full scans of December 2026 it has 4,958, 1,806 and 1,406"
   check: "(lambda s: (lambda f: [len(f), (f.radar == 'Not on any list').sum(), ((f.radar == 'Not on any list') & (f.confidence == 'high')).sum()])(s[s.fe_hazard == 'TRUE']))(load('data/full_inventory/sites.csv', as_str=True))"
-  expect: [4327, 1553, 1033]
+  expect: [4958, 1806, 1406]
 - id: h_readme_full_inventory_largest_firm
   file: README.md
-  text: "largest firm now 27 listings"
+  text: "largest firm now 31 listings"
   check: "load('data/full_inventory/CO_directory_listings_1961-2002.csv', as_str=True).estab_id.value_counts().max()"
-  expect: 27
+  expect: 31
 - id: h_readme_pre1960_editions
   file: README.md
   text: "(34 editions: 1871 Rocky Mountain Directory"
@@ -50,13 +50,13 @@
   expect: [120, 53]
 - id: h_readme_health_placebo_prose
   file: README.md
-  text: "(life expectancy −0.46 years per SD, heart disease +3.4, diabetes +2.1, all p < 0.05)"
+  text: "(life expectancy −0.42 years per SD and heart disease +3.1, both p < 0.05; diabetes +1.8, p = 0.07)"
   check: "(lambda p: [p[p.outcome == 'Life expectancy (years)'].z_placebo_b.iloc[0], p[p.outcome == 'Heart disease (index)'].z_placebo_b.iloc[0], p[p.outcome == 'Diabetes (index)'].z_placebo_b.iloc[0], p[p.outcome.isin(['Life expectancy (years)', 'Heart disease (index)', 'Diabetes (index)'])].z_placebo_p.max()])((lambda h: h[h.model == 'M4 +placebo'])(load('data/results/health_models.csv')))"
-  expect: [-0.46, 3.4, 2.1, 0.05]
+  expect: [-0.42, 3.1, 1.8, 0.07]
   tol: [0.005, 0.05, 0.05, 0.05]
 - id: h_readme_mortality_bg_prose_ratios
   file: README.md
-  text: "(natural causes 1.035 per SD, 95% CI 1.000–1.071, p = 0.047; all causes 1.034, 1.001–1.069, p = 0.044), the\nhigh-confidence subset carries none (1.012, 0.978–1.046), and known historical sites none (1.006). The non-hazardous-manufacturer\nplacebo is larger and clearly significant (1.055, 1.014–1.099), and with it in the model the hidden-site ratio is no longer\ndistinguishable from 1 (1.025, 0.988–1.064)"
+  text: "(natural causes 1.046 per SD, 95% CI 1.009–1.084, p = 0.014; all causes 1.045, 1.010–1.081, p = 0.012), the\nhigh-confidence subset carries none (1.020, 0.983–1.058), and known historical sites none (1.013). The non-hazardous-manufacturer\nplacebo is larger (1.064, 1.022–1.108), and with it in the model the hidden-site ratio is no longer\ndistinguishable from 1 (1.034, 0.995–1.075)"
   check: >-
     (lambda m: (lambda g: [g('deaths_nat', 'M4 +hidden').z_hidden_rr, g('deaths_nat', 'M4 +hidden').z_hidden_lo, g('deaths_nat', 'M4 +hidden').z_hidden_hi,
     g('deaths_all', 'M4 +hidden').z_hidden_rr, g('deaths_all', 'M4 +hidden').z_hidden_lo, g('deaths_all', 'M4 +hidden').z_hidden_hi,
@@ -65,20 +65,20 @@
     g('deaths_nat', 'Placebo: M2 +non-hazardous mfrs').z_placebo_rr, g('deaths_nat', 'Placebo: M2 +non-hazardous mfrs').z_placebo_lo, g('deaths_nat', 'Placebo: M2 +non-hazardous mfrs').z_placebo_hi,
     g('deaths_nat', 'M4 +placebo').z_hidden_rr, g('deaths_nat', 'M4 +placebo').z_hidden_lo, g('deaths_nat', 'M4 +placebo').z_hidden_hi])(
     lambda o, k: m[(m.outcome == o) & (m.model == k)].iloc[0]))(load('data/results/mortality_bg_models.csv'))
-  expect: [1.035, 1.000, 1.071, 1.034, 1.001, 1.069, 1.012, 0.978, 1.046, 1.006, 1.055, 1.014, 1.099, 1.025, 0.988, 1.064]
+  expect: [1.046, 1.009, 1.084, 1.045, 1.01, 1.081, 1.02, 0.983, 1.058, 1.013, 1.064, 1.022, 1.108, 1.034, 0.995, 1.075]
 - id: h_readme_mortality_bg_natural_reaches_threshold
   file: README.md
-  text: "only just reaches the conventional threshold (natural causes 1.035 per SD, 95% CI 1.000–1.071, p = 0.047; all causes 1.034, 1.001–1.069, p = 0.044)"
+  text: "(natural causes 1.046 per SD, 95% CI 1.009–1.084, p = 0.014; all causes 1.045, 1.010–1.081, p = 0.012)"
   check: "(lambda m: [round(m[(m.outcome == o) & (m.model == 'M4 +hidden')].z_hidden_p.iloc[0], 3) for o in ('deaths_nat', 'deaths_all')])(load('data/results/mortality_bg_models.csv'))"
-  expect: [0.047, 0.044]
+  expect: [0.014, 0.012]
 - id: h_readme_mortality_bg_table_rows_all_cause
   file: README.md
-  text: "| all-cause | M4 +placebo | 1.024 (0.989–1.061) | 1.007 (0.966–1.049) | 1.042 (0.998–1.087) | 0.997 (0.959–1.037) | 31404.5 |"
+  text: "| all-cause | M4 +placebo | 1.034 (0.996–1.073) | 1.013 (0.970–1.059) | 1.044 (0.998–1.091) | 0.991 (0.954–1.029) | 31396.6 |"
   check: "(lambda r: [r.z_hidden_rr, r.z_hidden_lo, r.z_hidden_hi, r.z_known_hist_rr, r.z_known_hist_lo, r.z_known_hist_hi, r.z_placebo_rr, r.z_placebo_lo, r.z_placebo_hi, r.z_cleanup_rr, r.z_cleanup_lo, r.z_cleanup_hi, r.aic, int(r.z_placebo_p < 0.05)])((lambda m: m[(m.outcome == 'deaths_all') & (m.model == 'M4 +placebo')].iloc[0])(load('data/results/mortality_bg_models.csv')))"
-  expect: [1.024, 0.989, 1.061, 1.007, 0.966, 1.049, 1.042, 0.998, 1.087, 0.997, 0.96, 1.037, 31404.5, 0]
+  expect: [1.034, 0.996, 1.073, 1.013, 0.97, 1.059, 1.044, 0.998, 1.091, 0.991, 0.954, 1.029, 31396.6, 0]
 - id: h_readme_mortality_bg_md_is_the_readme_table
   file: README.md
-  text: "| natural-cause | M2 +regulated |  |  |  | 1.027 (0.993–1.062) | 30736.0 |"
+  text: "| natural-cause | M2 +regulated |  |  |  | 1.027 (0.993–1.062) | 30736.1 |"
   check: "sum(ln not in text('README.md') for ln in text('data/results/mortality_bg_models.md').splitlines() if ln.startswith('| ') or ln.startswith('Block groups'))"
   expect: 0
 - id: h_readme_ej_panel_tract_years
@@ -103,9 +103,9 @@
   expect: [0.031, 0.063, 0.14]
 - id: h_readme_r_vs_python_address_keys
   file: README.md
-  text: "to 0.0 m on all 38,417 address keys"
+  text: "to 0.0 m on all 45,845 address keys"
   check: "len(load('data/geocoder/geocode_keys_with_python_results.csv', as_str=True))"
-  expect: [38417]
+  expect: [45845]
   # the key file again has 38,417 keys (rebuild of 19 Nov); the README says the R-vs-Python comparison itself predates the complete-edition switch
 - id: h_readme_sanborn_sheets_and_ordinances
   file: README.md
@@ -327,7 +327,7 @@
 - id: h_paper_first_arrival_table_note
   file: paper/Before_and_After_the_Map_manuscript.md
   text: "The tracts first listed in 1983–92 (8) are omitted. Poverty in 1970: 10.4% in the arrival tracts, 10.4% in tracts that never had a hazardous manufacturer."
-  check: "(lambda t: [t[t.group == 'first listed 1983-92'].tracts.iloc[0], t[t.group.str.contains('arrival')].pct_poverty_1970.iloc[0], t[t.group == 'none listed 1965-92'].pct_poverty_1970.iloc[0]])(load('data/results/descriptive/tract_first_arrival_1965_1992.csv'))"
+  check: "(lambda t: [t[t.group == 'first listed 1982-2002'].tracts.iloc[0], t[t.group.str.contains('arrival')].pct_poverty_1970.iloc[0], t[t.group == 'none listed 1965-2002'].pct_poverty_1970.iloc[0]])(load('data/results/descriptive/tract_first_arrival_1965_1992.csv'))"
   expect: [8, 10.4, 10.4]
 - id: h_paper_fate_by_last_decade
   file: paper/Before_and_After_the_Map_manuscript.md
@@ -375,3 +375,19 @@
   text: "Four 1965 listings are included only for SIC 1094 and name no such product"
   check: "(lambda r: int(r[r.basis == 'code'].first_year.max()) if (r.basis == 'code').sum() == 4 and r[r.basis == 'code'].first_year.min() == 1965 else -1)(load('app/data/radium_firms.csv'))"
   expect: 1965
+- id: h_readme_note_scan_review_nine_editions
+  file: README.md
+  text: "Every hazardous-sector listing of those nine editions (13,606) was checked against its page image"
+  check: "(lambda r: int(r.year.isin(['1971', '1976', '1979', '1982', '1985', '1986', '1993', '1999', '2002']).sum()))(load('data/raw/dcm_scan_review.csv', as_str=True))"
+  expect: 13606
+- id: h_readme_note_scan_review_blind_check
+  file: README.md
+  text: "a blind re-check of 150 listings agreed on the verdict for 95% and on the hazardous-sector flag for 99%"
+  check: "(lambda c: [len(c), 100 * (c.verdict_check == c.verdict_review).mean(), 100 * (c.hazardous_check == c.hazardous_review).mean()])(load('data/results/scan_review_check_2026-12-16.csv', as_str=True))"
+  expect: [150, 95, 99]
+  tol: 0.5
+- id: h_readme_note_zip_review
+  file: README.md
+  text: "the printed ZIP of every hazardous-sector listing of 1985 and 1986 (3,069) was re-read from the page (`data/raw/dcm_scan_review_zip.csv`; a blind re-read of 100 agreed in all 100)"
+  check: "(lambda z, c: [len(z), len(c), int((c.agree_status == 'True').sum()), int((c.agree_zip == 'True').sum())])(load('data/raw/dcm_scan_review_zip.csv', as_str=True), load('data/results/scan_review_zip_check_2026-12-21.csv', as_str=True))"
+  expect: [3069, 100, 100, 100]

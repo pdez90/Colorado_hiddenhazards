@@ -245,7 +245,7 @@ B[, zone_1929 := { w <- st_within(BS, Z29); vapply(w, function(i) if (length(i))
 # 1900 and 1910 enumeration districts
 ED <- st_transform(st_make_valid(st_read(file.path(A, "denver_eds.geojson"), quiet = TRUE)), UTM)
 for (yy in c(1900, 1910)) { e <- ED[ED$year == yy, ]; w <- st_within(BS, e); B[, (paste0("ed_", yy)) := vapply(w, function(i) if (length(i)) as.character(e$ED[i[1]]) else NA_character_, "")] }
-# later sites: 1965-92 hazardous-sector manufacturers (hidden / known) within 150 m of a hazardous 1903 block
+# later sites: 1965-2002 hazardous-sector manufacturers (hidden / known) within 150 m of a hazardous 1903 block
 S <- fread(file.path(A, "sites.csv"))[fe_hazard %in% c(TRUE, "True") & geo_level %in% c("address", "address_approx") & !is.na(lat)]
 SS <- st_transform(st_as_sf(S, coords = c("lon", "lat"), crs = 4326), UTM)
 SH_ <- SS[SS$radar == "Not on any list", ]; SK_ <- SS[SS$radar != "Not on any list", ]
@@ -298,7 +298,7 @@ writeLines(c("# Housing and industry before zoning: Denver 1903-04 Sanborn maps"
              sprintf("%d sheets read, %d placed on the modern map; %s blocks with %s dwellings.", length(SH), sum(ok), format(nrow(B), big.mark = ","), format(sum(B$dwellings), big.mark = ",")), "",
              "## Coverage: dwellings on sheets placed on the map", "", kab(COVER), "", "## Dwellings by exposure (placed sheets)", "", kab(EXPO), "", "## By area", "", kab(EXPO_AREA), "", "## Trades recorded (blocks)", "", kab(TRADES), "",
              "## 1929 zoning of the 1903 blocks", "", kab(ZONE), "", kab(ZEXP), "", "## Who lived there (1910 enumeration districts, dwelling-weighted means)", "", kab(WHO), "",
-             "## Persistence: 1903 hazardous blocks and plants with a 1965-92 hazardous-sector site within 150 m", "", kab(PERSIST), "",
+             "## Persistence: 1903 hazardous blocks and plants with a 1965-2002 hazardous-sector site within 150 m", "", kab(PERSIST), "",
              "## Plants on unplatted ground (placed from their outlines)", "", kab(OUTSIDE), "", "## Block outlines", "", kab(POLYQ)), file.path(O, "summary.md"))
 print(SHT[, .(sheets = .N, placed = sum(placed)), by = volume]); print(EXPO); print(EXPO_AREA); print(ZONE); print(WHO); print(PERSIST); print(POLYQ)
 message("wrote ", O)

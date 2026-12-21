@@ -9,7 +9,7 @@
 # Design
 #   A site counts as rebuilt from the year its parcel's current structure was built, when that is after the site's last directory
 #   listing (the old works were replaced); otherwise it is still standing. For each block and year, the Gaussian kernel (500 m
-#   bandwidth, 2 km cutoff, as in R/mortality_block.R) of the sites still standing, by group: 1965-92 hazardous-sector manufacturers on
+#   bandwidth, 2 km cutoff, as in R/mortality_block.R) of the sites still standing, by group: 1965-2002 hazardous-sector manufacturers on
 #   no current inventory ("hidden"), the same on an inventory ("known"), and street-level hazardous trades of 1891-1956. Each is scaled
 #   by the SD across blocks of the group's full kernel (standing or not), so a coefficient is the change in mortality when one SD of
 #   nearby sites goes from standing to rebuilt.

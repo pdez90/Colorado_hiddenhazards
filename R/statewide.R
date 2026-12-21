@@ -5,7 +5,7 @@
 # street-located sites only; one population minimum (200); fixed sets of tracts for anything compared over time.
 #   1. Counties 1880-1940: share of the state's listed hazardous trades by region and census, and across counties the correlation of
 #      trades per 1,000 residents with the foreign-born, Hispanic and laborer shares (each census's own counties).
-#   2. Regions 1965-1992: share of located hazardous-sector manufacturers by region in each complete edition, against population shares.
+#   2. Regions 1965-2002: share of located hazardous-sector manufacturers by region in each complete edition, against population shares.
 #   3. Tracts 1980-2020, all of Colorado: the 1,159 tracts with 200+ residents in every census from 1990 (and 955 from 1980), regressing
 #      each composition measure on the tract's log density of hazardous firms of the decade, with log population density and county
 #      fixed effects (HC1), for the state and by region; 2000-2020 use the 1983-92 sites (legacy, as in Denver).
@@ -34,7 +34,7 @@ fwrite(R1, file.path(O, "county_regions_1880_1940.csv"))
 R1c <- CP[!is.na(pop) & pop >= 1000, { r <- function(v) round(cor(log1p(1000 * firms_haz / pop), get(v), use = "complete.obs"), 2)
   .(counties = .N, r_foreign_born = r("pct_fb"), r_hispanic = r("pct_hisp"), r_laborers = r("pct_laborers"), r_black = r("pct_black")) }, by = census]
 fwrite(R1c, file.path(O, "county_correlations_1880_1940.csv"))
-# ---------------------------------------------------------------- 2. regions 1965-1992
+# ---------------------------------------------------------------- 2. regions 1965-2002
 S <- fread(file.path(A, "sites.csv"), colClasses = c(GEOID = "character"))[fe_hazard %in% c(TRUE, "True") & !is.na(lat) & geo_level %in% c("address", "address_approx")]
 SY <- fread(file.path(A, "site_years.csv"))[year %in% ED_OK]; SY <- merge(SY, S[, .(site_id, GEOID, lat, lon)], by = "site_id")
 SY[, region := REG(substr(GEOID, 3, 5))]

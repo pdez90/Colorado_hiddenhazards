@@ -784,7 +784,7 @@ def test_tract_location_quotients_recompute():
 
 
 def test_tract_first_arrival_groups_recompute():
-    """Catches first-arrival groups (listed 1965-70 / first 1973-80 / first 1983-92 / never) that no longer follow from site_years.csv."""
+    """Catches first-arrival groups (listed 1965-70 / first 1971-80 / first 1982-2002 / never) that no longer follow from site_years.csv."""
     g = gpd(); B2 = csv(RES / "descriptive" / "tract_first_arrival_1965_1992.csv").set_index("group")
     p = panel(); p = p[p.core]
     fix = p[(p.census >= 1960) & (p["pop"] >= 200)].groupby("GEOID").size(); fix = set(fix[fix == 7].index)
@@ -793,8 +793,8 @@ def test_tract_first_arrival_groups_recompute():
     j = g.sjoin_nearest(points(s[["site_id", "lon", "lat"]]), tracts()[["GEOID", "geometry"]], max_distance=100, how="inner").drop_duplicates("site_id")
     sy = csv(APP / "site_years.csv"); sy = sy[sy.year.isin(COMPLETE_EDITIONS)].merge(j[["site_id", "GEOID"]], on="site_id")
     first = sy.groupby("GEOID").year.min().reindex(sorted(fix))
-    grp = np.where(first <= 1970, "hazardous manufacturer listed 1965-70", np.where(first <= 1980, "first listed 1973-80 (arrival)",
-                   np.where(first.notna(), "first listed 1983-92", "none listed 1965-92")))
+    grp = np.where(first <= 1970, "hazardous manufacturer listed 1965-70", np.where(first <= 1980, "first listed 1971-80 (arrival)",
+                   np.where(first.notna(), "first listed 1982-2002", "none listed 1965-2002")))
     mine = pd.Series(grp).value_counts()
     assert (mine.reindex(B2.index).fillna(0) - B2.tracts).abs().max() <= 1, mine.to_dict()
     w = p[p.GEOID.isin(fix) & (p.census == 1970)].set_index("GEOID").reindex(first.index)

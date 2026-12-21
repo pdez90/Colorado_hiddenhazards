@@ -4,15 +4,15 @@
 # point one REST query returns the parcel it falls in with the assessor's property class (D_CLASS_CN, e.g. "SINGLE FAMILY-RANCH",
 # "INDUSTRIAL-WAREHOUSE", "EXEMPT-SCHOOL"), the current zone district (ZONE_ID; ZONE_10 is the same code with hyphens, not the former code), dwelling units and the year the present building was
 # built. Responses are cached in work/site_fate/parcels_by_point.csv so a rerun only fetches new points.
-# Every site (1965-1992 manufacturers' directory, hazardous sectors) and every street-level pre-1960 hazardous trade in Denver County is
+# Every site (1965-2002 complete editions of the manufacturers' directory, hazardous sectors) and every street-level pre-1960 hazardous trade in Denver County is
 # scored: broad use today; whether the current building post-dates the last directory listing (redeveloped); whether the zone is still
 # industrial. Outputs (data/results/site_fate/, copies in app/data/):
-#   site_fate_denver.csv          one row per 1965-92 site: last directory year, regulatory status, parcel class, zone, year built, use today
+#   site_fate_denver.csv          one row per 1965-2002 site: last directory year, regulatory status, parcel class, zone, year built, use today
 #   site_fate_denver_pre1960.csv  the same for pre-1960 business-directory trades
 #   site_fate_summary.csv         use today by decade the site was last listed (counts and %), both series
 #   site_fate_parcel_match.csv    how the parcel was chosen (same address / same street and side / same street / nearest) and the
 #                                 agreement rate between the chosen parcel's situs address and the site's address
-#   site_fate_sensitive.csv       1965-92 sites now under residential, school, park or health use, with no cleanup record ("hidden conversions")
+#   site_fate_sensitive.csv       1965-2002 sites now under residential, school, park or health use, with no cleanup record ("hidden conversions")
 # This is the Frickel & Elliott (2008) land-use-conversion question for the whole inventory rather than a sample; Sanborn sheets and the
 # Denver Public Library's reverse street directories are the archival check for a sample of these.
 suppressPackageStartupMessages({ library(sf); library(data.table); library(jsonlite) })
@@ -130,7 +130,7 @@ S <- score(sites[, .(site_id, address, first_year, last_year, radar, fe_sectors,
 H <- score(hist[, .(hfirm, name, street, first_year, last_year, sectors, persists_to_1961plus, lat, lon)], "street")
 fwrite(S, file.path(O, "site_fate_denver.csv")); fwrite(H, file.path(O, "site_fate_denver_pre1960.csv"))
 # ---- 4. summaries
-lab <- c(S = "Manufacturers' directory sites 1965-1992", H = "Business-directory hazardous trades 1891-1956")
+lab <- c(S = "Manufacturers' directory sites 1965-2002", H = "Business-directory hazardous trades 1891-1956")
 SM <- rbind(S[, .(series = lab["S"], n = .N), by = .(last_decade, use_now)], H[, .(series = lab["H"], n = .N), by = .(last_decade, use_now)])
 SM[, pct := round(100 * n / sum(n), 1), by = .(series, last_decade)]; setorder(SM, series, last_decade, -n); fwrite(SM, file.path(O, "site_fate_summary.csv"))
 # how the parcel was chosen, and the agreement rate: the share of numbered addresses with a parcel whose situs address is the site's
@@ -140,7 +140,7 @@ agree <- function(d) { a <- d[parcel_match != PM[5] & grepl("^[0-9]", trimws(d[[
 AG <- rbind(data.table(series = lab["S"], t(agree(S))), data.table(series = lab["H"], t(agree(H))))
 PMT <- rbind(PMT, AG[, .(series, parcel_match = "agreement rate: situs address = site address (numbered addresses with a parcel)", n = n, pct = agree_pct)])
 fwrite(PMT, file.path(O, "site_fate_parcel_match.csv")); print(dcast(PMT, parcel_match ~ series, value.var = "pct", fill = 0))
-message("parcel agreement rate (situs address equals the site's address): ", AG$agree_pct[1], "% of ", AG$n[1], " numbered 1965-92 sites with a parcel; ", AG$agree_pct[2], "% of ", AG$n[2], " pre-1960 trades")
+message("parcel agreement rate (situs address equals the site's address): ", AG$agree_pct[1], "% of ", AG$n[1], " numbered 1965-2002 sites with a parcel; ", AG$agree_pct[2], "% of ", AG$n[2], " pre-1960 trades")
 ST <- rbind(S[, .(series = lab["S"], n = .N), by = use_now], H[, .(series = lab["H"], n = .N), by = use_now]); ST[, pct := round(100 * n / sum(n), 1), by = series]
 print(dcast(ST, use_now ~ series, value.var = "pct", fill = 0))
 Z <- rbind(S[use_now != "No parcel match", .(series = lab["S"], n = .N, pct_zone_industrial = round(100 * mean(zone_industrial), 1), pct_redeveloped = round(100 * mean(redeveloped), 1), median_year_built = median(year_built, na.rm = TRUE))],

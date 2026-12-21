@@ -92,7 +92,7 @@
 | Within 150 m of a hazardous trade | 17.6 | 6.9 | 6.8 | 25.3 |
 | No hazardous trade within 150 m | 18.9 | 3.0 | 7.1 | 33.0 |
 
-## Persistence: 1903 hazardous blocks and plants with a 1965-92 hazardous-sector site within 150 m
+## Persistence: 1903 hazardous blocks and plants with a 1965-2002 hazardous-sector site within 150 m
 
 | what | n | pct_with_1965_92_site_150m | pct_with_hidden_site_150m | pct_with_known_site_150m |
 |---|---|---|---|---|

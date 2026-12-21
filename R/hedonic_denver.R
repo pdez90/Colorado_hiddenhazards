@@ -12,8 +12,8 @@
 # single-family, rowhouse, duplex/triplex and condominium units, 2015 onwards; prices trimmed at the 1st/99th percentile by year and type.
 # Location: the parcel's situs point. Exposure: distance from the sale to the nearest site of each kind, in bands
 # 0-200 m, 200-400 m and 400-800 m (reference: farther than 800 m), for
-#   hidden  = 1965-92 hazardous-sector manufacturers on no current inventory
-#   known   = 1965-92 hazardous-sector manufacturers on a current inventory
+#   hidden  = 1965-2002 hazardous-sector manufacturers on no current inventory
+#   known   = 1965-2002 hazardous-sector manufacturers on a current inventory
 #   pre1960 = hazardous trades before 1960 (street level)
 # Model: log(price) on the bands, house characteristics (above-grade area, basement and finished basement, bedrooms, baths, stories,
 # land area, age and age squared, property type) and fixed effects for market neighbourhood x sale year and sale month;

@@ -10,135 +10,135 @@
 # ------------------------------------------------------------------ README: key results
 - id: readme_listings_complete_editions
   file: README.md
-  text: "45,718 listings in the 13 complete editions (1965–1992)"
+  text: "84,972 listings in the 22 complete editions (1965–2002)"
   check: "[len(listings()), listings().year.nunique()]"
-  expect: [45718, 13]
+  expect: [84972, 22]
 
 - id: readme_establishments
   file: README.md
-  text: "→ 22,067 establishments"
+  text: "→ 35,990 establishments"
   check: "listings().estab_id.nunique()"
-  expect: 22067
+  expect: 35990
 
 - id: readme_sites_total
   file: README.md
-  text: "**3,129 hazardous-sector sites** located at street level"
+  text: "**4,790 hazardous-sector sites** located at street level"
   check: "len(fe_sites())"
-  expect: [3129]
+  expect: [4790]
 
 - id: readme_hidden_sites
   file: README.md
-  text: "**997 (32%) are on no current federal or state inventory**"
+  text: "**1,712 (36%) are on no current federal or state inventory**"
   check: "[len(hidden_sites()), 100 * len(hidden_sites()) / len(fe_sites())]"
-  expect: [997, 32]
+  expect: [1712, 36]
 - id: readme_hidden_high_confidence
   file: README.md
-  text: "(779 of them high confidence)"
+  text: "(1,388 of them high confidence)"
   check: "(hidden_sites().confidence == 'high').sum()"
-  expect: [779]
+  expect: [1388]
 - id: readme_cleanup_sites
   file: README.md
-  text: "608 (19%) are on a cleanup or contamination"
+  text: "814 (17%) are on a cleanup or contamination"
   check: "[(fe_sites().radar == 'Cleanup / contamination list').sum(), 100 * (fe_sites().radar == 'Cleanup / contamination list').mean()]"
-  expect: [608, 19]
+  expect: [814, 17]
 - id: readme_tri_sites
   file: README.md
-  text: "279 report to TRI"
+  text: "373 report to TRI"
   check: "(fe_sites().radar == 'TRI reporter').sum()"
-  expect: [279]
+  expect: [373]
 - id: readme_rcra_sites
   file: README.md
-  text: "891 are known only as RCRA hazardous-waste handlers"
+  text: "1,318 are known only as RCRA hazardous-waste handlers"
   check: "(fe_sites().radar == 'RCRA hazardous-waste handler').sum()"
-  expect: [891]
+  expect: [1318]
 - id: readme_other_permit_sites
   file: README.md
-  text: "354 have only other EPA permits or solid-waste records"
+  text: "573 have only other EPA permits or solid-waste records"
   check: "fe_sites().radar.isin(['Other EPA permit only', 'Solid waste facility']).sum()"
-  expect: [354]
+  expect: [573]
 - id: readme_multi_firm_sites
   file: README.md
-  text: "1,121 sites hosted two or more hazardous-sector firms over time"
+  text: "1,839 sites hosted two or more hazardous-sector firms over time"
   check: "(fe_sites().n_hazard_establishments.astype(int) >= 2).sum()"
-  expect: [1121]
+  expect: [1839]
 
 - id: readme_workbook_hidden_sheet
   file: README.md
   text: "Site workbook (`CO_hazardous_sites_1961-2002.xlsx`)"
   check: "[len(load('data/results/CO_hazardous_sites_1961-2002.xlsx', sheet='Hidden sites')), len(load('data/results/CO_hazardous_sites_1961-2002.xlsx', sheet='All F&E hazardous sites'))]"
-  expect: [997, 3129]
+  expect: [1712, 4790]
 - id: readme_full_inventory_listings
   file: README.md
-  text: "72,899 listings → 33,034 establishments"
+  text: "91,131 listings → 38,923 establishments"
   check: "[len(load('data/full_inventory/CO_directory_listings_1961-2002.csv', as_str=True)), load('data/full_inventory/CO_directory_listings_1961-2002.csv', as_str=True).estab_id.nunique()]"
-  expect: [72899, 33034]
+  expect: [91131, 38923]
 
 - id: readme_full_inventory_sites
   file: README.md
-  text: "**4,327 hazardous-sector sites** located at street level"
+  text: "**4,958 hazardous-sector sites** located at street level"
   check: "(load('data/full_inventory/sites.csv', as_str=True).fe_hazard == 'TRUE').sum()"
-  expect: [4327]
+  expect: [4958]
 
 - id: readme_full_inventory_tri
   file: README.md
-  text: "351 report to TRI"
+  text: "377 report to TRI"
   check: "((s := load('data/full_inventory/sites.csv', as_str=True))[s.fe_hazard == 'TRUE'].radar == 'TRI reporter').sum()"
-  expect: [351]
+  expect: [377]
 - id: readme_full_inventory_other_permits
   file: README.md
-  text: "479 have only other EPA permits or"
+  text: "596 have only other EPA permits or"
   check: "((s := load('data/full_inventory/sites.csv', as_str=True))[s.fe_hazard == 'TRUE'].radar.isin(['Other EPA permit only', 'Solid waste facility'])).sum()"
-  expect: [479]
+  expect: [596]
 - id: readme_health_mental_health_row
   file: README.md
-  text: "| Poor mental health (%) | -0.087 (0.082) | 0.055 (0.102) | -0.043 (0.098) | 0.9 | 0.294 |"
+  text: "| Poor mental health (%) | -0.121 (0.080) | 0.056 (0.101) | 0.016 (0.099) | -0.2 | 0.131 |"
   check: >-
     (lambda h, o: (lambda m4, pl, m3, lr: [m4.z_hidden_b, m4.z_hidden_se, m4.z_known_hist_b, m4.z_known_hist_se,
     pl.z_placebo_b, pl.z_placebo_se, m4.aic_sem - m3.aic_sem, lr.lr_p])(
     h[(h.outcome == o) & (h.model == 'M4 +hidden')].iloc[0], h[(h.outcome == o) & (h.model == 'M4 +placebo')].iloc[0],
     h[(h.outcome == o) & (h.model == 'M3 +known historical')].iloc[0],
     h[(h.outcome == o) & (h.model == 'LR M4 +hidden vs M3 +known historical')].iloc[0]))(load('data/results/health_models.csv'), 'Poor mental health (%)')
-  expect: [-0.087, 0.082, 0.055, 0.102, -0.043, 0.098, 0.9, 0.294]
+  expect: [-0.121, 0.08, 0.056, 0.101, 0.016, 0.099, -0.2, 0.131]
   tol: [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.06, 0.0005]
 
 - id: readme_health_asthma_row
   file: README.md
-  text: "| Asthma hospitalization rate (log) | 0.009 (0.038) | 0.078 (0.048) | 0.003 (0.045) | 2.0 | 0.818 |"
+  text: "| Asthma hospitalization rate (log) | 0.029 (0.038) | 0.067 (0.047) | 0.007 (0.045) | 1.4 | 0.442 |"
   check: >-
     (lambda h, o: (lambda m4, pl, m3, lr: [m4.z_hidden_b, m4.z_hidden_se, m4.z_known_hist_b, m4.z_known_hist_se,
     pl.z_placebo_b, pl.z_placebo_se, m4.aic_sem - m3.aic_sem, lr.lr_p])(
     h[(h.outcome == o) & (h.model == 'M4 +hidden')].iloc[0], h[(h.outcome == o) & (h.model == 'M4 +placebo')].iloc[0],
     h[(h.outcome == o) & (h.model == 'M3 +known historical')].iloc[0],
     h[(h.outcome == o) & (h.model == 'LR M4 +hidden vs M3 +known historical')].iloc[0]))(load('data/results/health_models.csv'), 'Asthma hospitalization rate (log)')
-  expect: [0.009, 0.038, 0.078, 0.048, 0.003, 0.045, 2.0, 0.818]
+  expect: [0.029, 0.038, 0.067, 0.047, 0.007, 0.045, 1.4, 0.442]
   tol: [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.06, 0.0005]
 
 - id: readme_health_life_expectancy_row
   file: README.md
-  text: "| Life expectancy (years) | -0.044 (0.141) | -0.323 (0.176) | -0.463 (0.168)** | 1.9 | 0.758 |"
+  text: "| Life expectancy (years) | -0.096 (0.138) | -0.280 (0.176) | -0.420 (0.169)* | 1.5 | 0.488 |"
   check: >-
     (lambda h, o: (lambda m4, pl, m3, lr: [m4.z_hidden_b, m4.z_hidden_se, m4.z_known_hist_b, m4.z_known_hist_se,
     pl.z_placebo_b, pl.z_placebo_se, m4.aic_sem - m3.aic_sem, lr.lr_p])(
     h[(h.outcome == o) & (h.model == 'M4 +hidden')].iloc[0], h[(h.outcome == o) & (h.model == 'M4 +placebo')].iloc[0],
     h[(h.outcome == o) & (h.model == 'M3 +known historical')].iloc[0],
     h[(h.outcome == o) & (h.model == 'LR M4 +hidden vs M3 +known historical')].iloc[0]))(load('data/results/health_models.csv'), 'Life expectancy (years)')
-  expect: [-0.044, 0.141, -0.323, 0.176, -0.463, 0.168, 1.9, 0.758]
+  expect: [-0.096, 0.138, -0.28, 0.176, -0.42, 0.169, 1.5, 0.488]
   tol: [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.06, 0.0005]
 
 - id: readme_health_mental_health_text
   file: README.md
-  text: "is 0.294, with a protective sign, −0.09 points per SD"
+  text: "is 0.131, with a protective sign, −0.12 points per SD"
   check: >-
     (lambda h: [h[(h.outcome == 'Poor mental health (%)') & (h.model == 'M4 +hidden')].z_hidden_b.iloc[0],
     h[(h.outcome == 'Poor mental health (%)') & (h.model == 'LR M4 +hidden vs M3 +known historical')].lr_p.iloc[0]])(load('data/results/health_models.csv'))
-  expect: [-0.09, 0.294]
+  expect: [-0.12, 0.131]
 
 - id: readme_health_other_lr_p_at_least_0_37
   file: README.md
-  text: "for the other six it is 0.30 or more"
+  text: "for the other six it is 0.18 or more"
   check: >-
     (lambda h: h[(h.model == 'LR M4 +hidden vs M3 +known historical') & (h.outcome != 'Poor mental health (%)')].lr_p.min())(load('data/results/health_models.csv'))
-  expect: [0.30]
+  expect: [0.18]
   tol: 0.005
 
 - id: readme_mortality_bg_sample
@@ -149,54 +149,54 @@
 
 - id: readme_mortality_natural_m4_row
   file: README.md
-  text: "| natural-cause | M4 +hidden | 1.035 (1.000–1.071)* | 1.006 (0.963–1.051) |  | 1.009 (0.970–1.048) | 30732.1 |"
+  text: "| natural-cause | M4 +hidden | 1.046 (1.009–1.084)* | 1.013 (0.968–1.060) |  | 1.003 (0.965–1.041) | 30725.6 |"
   check: >-
     (lambda r: [r.z_hidden_rr, r.z_hidden_lo, r.z_hidden_hi, r.z_known_hist_rr, r.z_known_hist_lo, r.z_known_hist_hi,
     r.z_cleanup_rr, r.z_cleanup_lo, r.z_cleanup_hi, r.aic])((lambda m: m[(m.outcome == 'deaths_nat') & (m.model == 'M4 +hidden')].iloc[0])(load('data/results/mortality_bg_models.csv')))
-  expect: [1.035, 1.000, 1.071, 1.006, 0.963, 1.051, 1.009, 0.970, 1.048, 30732.1]
+  expect: [1.046, 1.009, 1.084, 1.013, 0.968, 1.06, 1.003, 0.965, 1.041, 30725.6]
 
 - id: readme_mortality_allcause_placebo_row
   file: README.md
-  text: "| all-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.056 (1.016–1.096)* | 1.003 (0.966–1.042) | 31404.3 |"
+  text: "| all-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.064 (1.025–1.105)* | 1.000 (0.964–1.038) | 31400.6 |"
   check: >-
     (lambda r: [r.z_placebo_rr, r.z_placebo_lo, r.z_placebo_hi, r.z_cleanup_rr, r.z_cleanup_lo, r.z_cleanup_hi, r.aic])(
     (lambda m: m[(m.outcome == 'deaths_all') & (m.model == 'Placebo: M2 +non-hazardous mfrs')].iloc[0])(load('data/results/mortality_bg_models.csv')))
-  expect: [1.056, 1.016, 1.096, 1.003, 0.966, 1.042, 31404.3]
+  expect: [1.064, 1.025, 1.105, 1.0, 0.964, 1.038, 31400.6]
 
 # ------------------------------------------------------------------ README: corridors
 - id: readme_corridor_cells
   file: README.md
-  text: "1,494 cells, of which 333 persistent (234 with sector"
+  text: "2,016 cells, of which 359 persistent (265 with sector"
   check: >-
     (lambda m: [len(m), m['class'].str.startswith('persistent').sum(), (m['class'] == 'persistent, sector turnover').sum(),
     (m['class'] == 'emerging').sum(), m['class'].str.startswith('former').sum()])((lambda c: c[c.metro])(load('app/data/corridor_cells.csv')))
-  expect: [1494, 333, 234, 570, 286]
+  expect: [2016, 359, 265, 974, 193]
 
 - id: readme_corridor_emerging_former
   file: README.md
-  text: "570 emerging, 286 former"
+  text: "974 emerging, 193 former"
   check: "(lambda m: [(m['class'] == 'emerging').sum(), m['class'].str.startswith('former').sum()])((lambda c: c[c.metro])(load('app/data/corridor_cells.csv')))"
-  expect: [570, 286]
+  expect: [974, 193]
 
 - id: readme_entry_model_elasticities
   file: README.md
-  text: "pooled Poisson elasticity 0.94 for own stock, 0.27 for\n  neighbours; within-cell (demeaned) 0.14 per log-unit"
+  text: "pooled Poisson elasticity 1.01 for own stock, 0.29 for\n  neighbours; within-cell (demeaned) 0.18 per log-unit"
   check: >-
     (lambda e: [e[e.term == 'log1p(stock_lag)'].estimate.iloc[0], e[e.term == 'log1p(nb_lag)'].estimate.iloc[0], e[e.term == 's_dm'].estimate.iloc[0]])(load('data/results/corridors/entry_models.csv'))
-  expect: [0.94, 0.27, 0.14]
+  expect: [1.01, 0.29, 0.18]
 
 # ------------------------------------------------------------------ README: EJ panel
 - id: readme_ej_panel_hispanic_between
   file: README.md
-  text: "**+16.8 (2.9, p < 0.001)**"
+  text: "**+16.9 (2.9, p < 0.001)**"
   check: "(lambda e: (lambda r: [r.b, r.se, r.n])(e[(e.outcome == 'p_hisp') & (e.term == 'act_b') & e.model.str.startswith('hybrid')].iloc[0]))(load('app/data/ej_panel_models.csv'))"
-  expect: [16.8, 2.9, 437]
+  expect: [16.9, 2.9, 437]
 
 - id: readme_ej_panel_white_between
   file: README.md
-  text: "| −6.9 (3.9, p = 0.078) |"
+  text: "| −6.9 (3.9, p = 0.081) |"
   check: "(lambda e: (lambda r: [r.b, r.se, r.p])(e[(e.outcome == 'p_white') & (e.term == 'act_b') & e.model.str.startswith('hybrid')].iloc[0]))(load('app/data/ej_panel_models.csv'))"
-  expect: [-6.9, 3.9, 0.078]
+  expect: [-6.9, 3.9, 0.081]
 
 - id: readme_ej_panel_poverty_between
   file: README.md
@@ -218,15 +218,15 @@
 
 - id: readme_ej_reverse_foreign_born
   file: README.md
-  text: "| −0.101 (0.054, p = 0.063) |"
+  text: "| −0.098 (0.054, p = 0.069) |"
   check: "(lambda r: [r.b, r.se, r.p])((lambda d: d[d.predictor == 'p_fb'].iloc[0])(load('app/data/ej_panel_reverse.csv')))"
-  expect: [-0.101, 0.054, 0.063]
+  expect: [-0.098, 0.054, 0.069]
 
 - id: readme_ej_reverse_poverty
   file: README.md
-  text: "| +0.051 (0.041, p = 0.212) |"
+  text: "| +0.051 (0.041, p = 0.211) |"
   check: "(lambda r: [r.b, r.se, r.p])((lambda d: d[d.predictor == 'ppov'].iloc[0])(load('app/data/ej_panel_reverse.csv')))"
-  expect: [0.051, 0.041, 0.212]
+  expect: [0.051, 0.041, 0.211]
 
 - id: readme_ej_reverse_home_value
   file: README.md
@@ -378,25 +378,25 @@
 
 - id: readme_ed_holc_classes_d_districts
   file: README.md
-  text: "the D districts, 7.3% Black in 1930, held 3.1 hazardous\nfirms per 10,000 residents before the map and 44 hazardous-sector sites per 10,000 in 1965–92, against 4.4 per 10,000 in A–C"
+  text: "the D districts, 7.3% Black in 1930, held 3.1 hazardous\nfirms per 10,000 residents before the map and 53 hazardous-sector sites per 10,000 in 1965–2002, against 6.1 per 10,000 in A–C"
   check: >-
     (lambda d: (lambda D, ac: [(D.pct_black * D.population).sum() / D.population.sum(), 1e4 * D.firms_pre1938.sum() / D.population.sum(),
     1e4 * D.firms_1961_2002.sum() / D.population.sum(), 1e4 * ac.firms_1961_2002.sum() / ac.population.sum()])(
     d[(d.census == 1930) & (d.grade == 'D')], d[(d.census == 1930) & d.grade.isin(['A', 'B', 'C'])]))(load('app/data/ed_holc_classes.csv'))
-  expect: [7.3, 3.1, 44, 4.4]
+  expect: [7.3, 3.1, 53, 6.1]
 
 - id: readme_holc_industry_period_ratios
   file: README.md
-  text: "11.0× in 1906–20 (but on 15 firms in D against 2 in C), 5.8× in 1921–37 (14 against 5 firms) and 3.8×\nin 1938–56 (28 against 12), then 14.1× in 1965–80 (276 against 37) and 20.1× in 1981–92 (218 against 24)"
+  text: "11.0× in 1906–20 (but on 15 firms in D against 2 in C), 5.8× in 1921–37 (14 against 5 firms) and 3.8×\nin 1938–56 (28 against 12), then 14.1× in 1965–80 (305 against 46) and 19.4× in 1981–92 (274 against 36)"
   check: >-
     (lambda d: [v for per in ('1906-1920', '1921-1937', '1938-1956', '1965-1980', '1981-1992')
     for v in (d[(d.period == per) & (d.grade == 'D')].dc_ratio_within_period.iloc[0],
     d[(d.period == per) & (d.grade == 'D')].firms.iloc[0], d[(d.period == per) & (d.grade == 'C')].firms.iloc[0])])(load('app/data/holc_industry_periods.csv'))
-  expect: [11.0, 15, 2, 5.8, 14, 5, 3.8, 28, 12, 14.1, 276, 37, 20.1, 218, 24]
+  expect: [11.0, 15, 2, 5.8, 14, 5, 3.8, 28, 12, 14.1, 305, 46, 19.4, 274, 36]
 
 - id: readme_holc_industry_ratio_recomputed
   file: README.md
-  text: "then 14.1× in 1965–80 (276 against 37)"
+  text: "then 14.1× in 1965–80 (305 against 46)"
   check: "(lambda d: (lambda D, Cc: D.per_km2_per_edition.iloc[0] / Cc.per_km2_per_edition.iloc[0])(d[(d.period == '1965-1980') & (d.grade == 'D')], d[(d.period == '1965-1980') & (d.grade == 'C')]))(load('app/data/holc_industry_periods.csv'))"
   expect: [14.1]
   tol: 0.1
@@ -451,11 +451,11 @@
 # ------------------------------------------------------------------ README: pre-1960 layer and radium
 - id: readme_pre1960_counts
   file: README.md
-  text: "5,977 hazardous-trade listings → 3,689 firm-locations; 584 at a street address; 298 link to the 1961–2002 directory,\ngiving 168 later sites"
+  text: "5,977 hazardous-trade listings → 3,689 firm-locations; 584 at a street address; 307 link to the 1961–2002 directory,\ngiving 180 later sites"
   check: >-
     (lambda L, H: [len(L), len(H), H.precision.str.startswith('street').sum(), H.persists_to_1961plus.astype(str).str.upper().eq('TRUE').sum(), H.dcm_site.nunique()])(
     load('data/historical/CO_pre1960_hazardous_listings.csv'), load('data/historical/CO_pre1960_hazardous_sites.csv'))
-  expect: [5977, 3689, 584, 298, 168]
+  expect: [5977, 3689, 584, 307, 180]
 
 - id: readme_radium_business_directory_firms
   file: README.md
@@ -465,9 +465,9 @@
 
 - id: readme_radium_manufacturers_directory_firms
   file: README.md
-  text: "7 from the\n13 complete editions of the manufacturers' directory"
+  text: "8 from the\n22 complete editions of the manufacturers' directory"
   check: "(load('app/data/radium_firms.csv').source == 'Directory of Colorado Manufacturers').sum()"
-  expect: [7]
+  expect: [8]
 
 # ------------------------------------------------------------------ app/app.R static text
 - id: app_complete_editions_list
@@ -478,9 +478,9 @@
 
 - id: app_site_fate_parcel_matches
   file: app/app.R
-  text: "969 of 969 manufacturers'-directory sites and all 380 pre-1960 trades"
+  text: "1,255 of 1,255 manufacturers'-directory sites and all 380 pre-1960 trades"
   check: "(lambda s, h: [(s.use_now != 'No parcel match').sum(), len(s), (h.use_now != 'No parcel match').sum(), len(h)])(load('app/data/site_fate_denver.csv'), load('app/data/site_fate_denver_pre1960.csv'))"
-  expect: [969, 969, 380, 380]
+  expect: [1255, 1255, 380, 380]
 
 - id: app_zoning_tract_paths_still_industrial
   file: app/app.R
@@ -498,17 +498,17 @@
 
 - id: app_1965_edition_denver_share
   file: app/app.R
-  text: "Denver's share falls from 42–49% in 1965–1970 to 30% in 1992"
-  check: "(lambda d: [d[d.region == 'Denver'][['1965', '1966', '1967', '1968', '1970']].iloc[0].min(), d[d.region == 'Denver'][['1965', '1966', '1967', '1968', '1970']].iloc[0].max(), d[d.region == 'Denver']['1992'].iloc[0]])(load('app/data/regional_shares_1965_1992.csv'))"
-  expect: [42, 49, 30]
-  tol: [0.5, 0.5, 0.5]
+  text: "Denver's share falls from 43–49% in 1965–1970 to 29% in 1992 and 19% in 2002"
+  check: "(lambda d: [d[d.region == 'Denver'][['1965', '1966', '1967', '1968', '1970']].iloc[0].min(), d[d.region == 'Denver'][['1965', '1966', '1967', '1968', '1970']].iloc[0].max(), d[d.region == 'Denver']['1992'].iloc[0], d[d.region == 'Denver']['2002'].iloc[0]])(load('app/data/regional_shares_1965_1992.csv'))"
+  expect: [43, 49, 29, 19]
+  tol: [0.5, 0.5, 0.5, 0.5]
 
 - id: app_no_code_share_1977_1992
   file: app/app.R
-  text: "the share of listings printed without an industry code (1965: 13%, 1966: 13%, 1992: 13%; under 6% in every other complete edition)"
-  check: "(lambda e: [e[e.year == 1965].no_code_pct.iloc[0], e[e.year == 1966].no_code_pct.iloc[0], e[e.year == 1992].no_code_pct.iloc[0], (e[e.complete.astype(str).str.upper().eq('TRUE') & ~e.year.isin([1965, 1966, 1992])].no_code_pct < 6).mean()])((lambda d: d[d.series.str.contains('Manufacturers')])(load('app/data/edition_coverage.csv')))"
-  expect: [13, 13, 13, 1]
-  tol: [0.5, 0.5, 0.5, 0.001]
+  text: "(1965: 13%, 1966: 13%, 1992: 13%, 1993: 35%, mostly the non-manufacturing establishments that edition also lists, 1999: 7%; under 6% in every other complete edition)"
+  check: "(lambda e: [e[e.year == y].no_code_pct.iloc[0] for y in (1965, 1966, 1992, 1993, 1999)] + [(e[e.complete.astype(str).str.upper().eq('TRUE') & ~e.year.isin([1965, 1966, 1992, 1993, 1999])].no_code_pct < 6).mean()])((lambda d: d[d.series.str.contains('Manufacturers')])(load('app/data/edition_coverage.csv')))"
+  expect: [13, 13, 13, 35, 7, 1]
+  tol: [0.5, 0.5, 0.5, 0.5, 0.5, 0.001]
 
 - id: app_sanborn_sheets_read
   file: app/app.R
@@ -647,9 +647,9 @@
 
 - id: sanborn_persistence_blocks
   file: data/results/sanborn_1903/summary.md
-  text: "| Blocks with a hazardous trade | 177 | 80.8 | 47.5 | 76.3 |"
+  text: "| Blocks with a hazardous trade | 177 | 86.4 | 49.2 | 82.5 |"
   check: "(lambda p: (lambda r: [r.n, r.pct_with_1965_92_site_150m, r.pct_with_hidden_site_150m, r.pct_with_known_site_150m])(p[p.what == 'Blocks with a hazardous trade'].iloc[0]))(load('app/data/sanborn1903_persist.csv'))"
-  expect: [177, 80.8, 47.5, 76.3]
+  expect: [177, 86.4, 49.2, 82.5]
 
 - id: sanborn_hazardous_blocks_count
   file: data/results/sanborn_1903/summary.md
@@ -742,9 +742,9 @@
 
 - id: evictions_model_large_owner_share
   file: data/results/housing_conditions/summary.md
-  text: "| pct_rental_owner_100plus | 0.085 | 0.012 | 9.24e-11 | 142 |"
+  text: "| pct_rental_owner_100plus | 0.083 | 0.012 | 1.85e-10 | 142 |"
   check: "(lambda r: [r.estimate, r.se, r.tracts])((lambda m: m[m.term == 'pct_rental_owner_100plus'].iloc[0])(load('app/data/conditions_evictions_models.csv')))"
-  expect: [0.085, 0.012, 142]
+  expect: [0.083, 0.012, 142]
 
 - id: evictions_denver_county_2016
   file: data/results/housing_conditions/summary.md
@@ -755,18 +755,18 @@
 # ------------------------------------------------------------------ data/results/zoning_2023/zoning_2023_summary.md
 - id: zoning2023_denver_county_sites_row
   file: data/results/zoning_2023/zoning_2023_summary.md
-  text: "| Hazardous-sector manufacturers 1965-1992 | Denver County |  969 | 43.3 | 16.0 | 29.9 | 7.4 | 0.3 | 3.0 |"
+  text: "| Hazardous-sector manufacturers 1965-2002 | Denver County | 1255 | 43.1 | 15.3 | 30.0 |  8.0 | 0.3 | 3.3 |"
   check: >-
     (lambda r: [r.n, r['Industrial (housing not allowed)'], r['Industrial mixed use (housing allowed)'], r['Mixed use with housing'], r['Residential'], r['Commercial'], r['Open space, civic, other']])(
     (lambda z: z[z.series.str.startswith('Hazardous-sector') & (z['where'] == 'Denver County')].iloc[0])(load('app/data/sites_by_zoning_2023.csv')))
-  expect: [969, 43.3, 16.0, 29.9, 7.4, 0.3, 3.0]
+  expect: [1255, 43.1, 15.3, 30.0, 8.0, 0.3, 3.3]
 
 - id: zoning2023_suburban_sites_row
   file: data/results/zoning_2023/zoning_2023_summary.md
-  text: "| Hazardous-sector manufacturers 1965-1992 | Suburban study tracts |  416 | 71.4 |"
+  text: "| Hazardous-sector manufacturers 1965-2002 | Suburban study tracts |  542 | 66.8 |"
   check: >-
     (lambda r: [r.n, r['Industrial (housing not allowed)']])((lambda z: z[z.series.str.startswith('Hazardous-sector') & (z['where'] == 'Suburban study tracts')].iloc[0])(load('app/data/sites_by_zoning_2023.csv')))
-  expect: [416, 71.4]
+  expect: [542, 66.8]
 
 - id: zoning2023_sites_rows_sum_to_100
   file: data/results/zoning_2023/zoning_2023_summary.md
@@ -802,75 +802,75 @@
 # README: all-25-edition run (stale alongside readme_full_inventory_sites)
 - id: readme_full_inventory_hidden_cleanup
   file: README.md
-  text: "**1,553 (36%) are on no current federal or state inventory** (1,033 of them high confidence); 767 (18%) are on a cleanup or"
+  text: "**1,806 (36%) are on no current federal or state inventory** (1,406 of them high confidence); 838 (17%) are on a cleanup or"
   check: >-
     (lambda f: [(f.radar == 'Not on any list').sum(), 100 * (f.radar == 'Not on any list').mean(), ((f.radar == 'Not on any list') & (f.confidence == 'high')).sum(),
     (f.radar == 'Cleanup / contamination list').sum(), 100 * (f.radar == 'Cleanup / contamination list').mean()])((lambda s: s[s.fe_hazard == 'TRUE'])(load('data/full_inventory/sites.csv', as_str=True)))
-  expect: [1553, 36, 1033, 767, 18]
+  expect: [1806, 36, 1406, 838, 17]
 - id: readme_full_inventory_rcra
   file: README.md
-  text: "1,177 are known only as RCRA hazardous-waste handlers"
+  text: "1,341 are known only as RCRA hazardous-waste handlers"
   check: "((s := load('data/full_inventory/sites.csv', as_str=True))[s.fe_hazard == 'TRUE'].radar == 'RCRA hazardous-waste handler').sum()"
-  expect: [1177]
+  expect: [1341]
 - id: readme_full_inventory_multi_firm
   file: README.md
-  text: "1,573 sites hosted two or more hazardous-sector firms over time"
+  text: "1,890 sites hosted two or more hazardous-sector firms over time"
   check: "((s := load('data/full_inventory/sites.csv', as_str=True))[s.fe_hazard == 'TRUE'].n_hazard_establishments.astype(int) >= 2).sum()"
-  expect: [1573]
+  expect: [1890]
 
 - id: readme_full_inventory_tract_medians
   file: README.md
-  text: "(median percentile 60.2 vs 43.8 for other tracts),\n  more low-income residents (23.6% vs 19.3%) and lower educational attainment (5.7% vs 4.6% without a high-school diploma)"
+  text: "(median percentile 57.5 vs 43.9 for other tracts),\n  more low-income residents (23.3% vs 19.1%) and lower educational attainment (5.7% vs 4.4% without a high-school diploma)"
   check: >-
     (lambda t, unk: [v for col in ('enviroscreen_pctl', 'low_income', 'less_than_hs') for v in (t[t.GEOID.isin(unk)][col].median(), t[~t.GEOID.isin(unk)][col].median())])(
     load('app/data/enviroscreen_tracts.geojson').assign(GEOID=lambda d: d.GEOID.astype(str)),
     set((lambda s: s[(s.fe_hazard == 'TRUE') & (s.radar == 'Not on any list')])(load('data/full_inventory/sites.csv', as_str=True)).GEOID) - {''})
-  expect: [60.2, 43.8, 23.6, 19.3, 5.7, 4.6]
+  expect: [57.5, 43.9, 23.3, 19.1, 5.7, 4.4]
 - id: readme_full_inventory_tract_people_of_color_and_known_only
   file: README.md
-  text: "(27.5% vs 26.8%). Tracts with unknown sites have the same\n  EnviroScreen scores as tracts with only known sites (60.2 vs 59.7)"
+  text: "(26.6% vs 27.1%). Tracts with unknown sites have EnviroScreen scores similar to those of tracts with only known sites (57.5 vs 53.0"
   check: >-
     (lambda t, unk, anyg: [t[t.GEOID.isin(unk)].people_of_color.median(), t[~t.GEOID.isin(unk)].people_of_color.median(),
     t[t.GEOID.isin(unk)].enviroscreen_pctl.median(), t[t.GEOID.isin(anyg) & ~t.GEOID.isin(unk)].enviroscreen_pctl.median()])(
     load('app/data/enviroscreen_tracts.geojson').assign(GEOID=lambda d: d.GEOID.astype(str)),
     set((lambda s: s[(s.fe_hazard == 'TRUE') & (s.radar == 'Not on any list')])(load('data/full_inventory/sites.csv', as_str=True)).GEOID) - {''},
     set((lambda s: s[s.fe_hazard == 'TRUE'])(load('data/full_inventory/sites.csv', as_str=True)).GEOID) - {''})
-  expect: [27.5, 26.8, 60.2, 59.7]
+  expect: [26.6, 27.1, 57.5, 53.0]
 - id: readme_addresspoints_address_row
   file: README.md
-  text: "| address | 700 | 416 | 41 m | 136 m | 85% | 96% | 1.4% |"
+  text: "| address | 700 | 469 | 44 m | 181 m | 78% | 94% | 1.7% |"
   check: >-
     (lambda d, x: [(d.level == 'address').sum(), len(x), x.median(), x.quantile(0.9), 100 * (x <= 100).mean(), 100 * (x <= 250).mean(), 100 * (x > 1000).mean()])(
     (d := load('data/results/geocoding_validation_addresspoints.csv')), d[(d.level == 'address') & (d.status == 'found')].dmin)
-  expect: [700, 416, 41, 136, 85, 96, 1.4]
+  expect: [700, 469, 44, 181, 78, 94, 1.7]
   tol: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.05]
 
 - id: readme_addresspoints_approx_row
   file: README.md
-  text: "| address_approx | 300 | 109 | 80 m | 675 m | 56% | 79% | 9.2% |"
+  text: "| address_approx | 300 | 112 | 85 m | 3,191 m | 56% | 72% | 12.5% |"
   check: >-
     (lambda d, x: [(d.level == 'address_approx').sum(), len(x), x.median(), x.quantile(0.9), 100 * (x <= 100).mean(), 100 * (x <= 250).mean(), 100 * (x > 1000).mean()])(
     (d := load('data/results/geocoding_validation_addresspoints.csv')), d[(d.level == 'address_approx') & (d.status == 'found')].dmin)
-  expect: [300, 109, 80, 675, 56, 79, 9.2]
+  expect: [300, 112, 85, 3191, 56, 72, 12.5]
   tol: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.05]
 
 - id: readme_addresspoints_zip_fallback
   file: README.md
-  text: "our point was within 250 m of the nearest of them in 18 of the 24.)"
+  text: "our point was within 250 m of the nearest of them in 19 of the 21.)"
   check: "(lambda u: [(u.dmin <= 250).sum(), len(u)])((lambda d: d[d.status == 'undecidable'])(load('data/results/geocoding_validation_addresspoints.csv')))"
-  expect: [18, 24]
+  expect: [19, 21]
 
 - id: readme_frs_validation
   file: README.md
-  text: "address level n = 1,237, median 48 m, 88% within 250 m, 3.1% over 1 km"
+  text: "address level n = 2,455, median 52 m, 87% within 250 m, 3.2% over 1 km"
   check: "(lambda r: [r.n, r.median_m, 100 * r.within_250m, 100 * r.over_1km])((lambda d: d[d.geocode_level == 'address'].iloc[0])(load('app/data/geocoding_validation_frs.csv')))"
-  expect: [1237, 48, 88, 3.1]
+  expect: [2455, 52, 87, 3.2]
 
 - id: readme_geocode_coverage_range
   file: README.md
-  text: "30–65% of listings geocode at address level (40–78% including approximate placements)"
+  text: "30–74% of listings geocode at address level (40–81% including approximate placements)"
   check: "(lambda d: [100 * d.address.min(), 100 * d.address.max(), 100 * (d.address + d.address_approx).min(), 100 * (d.address + d.address_approx).max()])(load('data/results/geocoding_coverage_by_year.csv'))"
-  expect: [30, 65, 40, 78]
+  expect: [30, 74, 40, 81]
   tol: 0.5
 
 - id: readme_pre1960_town_share
@@ -889,59 +889,57 @@
 
 - id: readme_health_other_rows
   file: README.md
-  text: "| Low birth weight (%) | -0.047 (0.153) | 0.189 (0.191) | -0.032 (0.181) | 1.9 | 0.758 |"
+  text: "| Low birth weight (%) | -0.090 (0.150) | 0.248 (0.190) | -0.004 (0.182) | 1.6 | 0.549 |"
   check: >-
     (lambda h, o: (lambda m4, pl, m3, lr: [m4.z_hidden_b, m4.z_hidden_se, m4.z_known_hist_b, m4.z_known_hist_se,
     pl.z_placebo_b, pl.z_placebo_se, m4.aic_sem - m3.aic_sem, lr.lr_p])(
     h[(h.outcome == o) & (h.model == 'M4 +hidden')].iloc[0], h[(h.outcome == o) & (h.model == 'M4 +placebo')].iloc[0],
     h[(h.outcome == o) & (h.model == 'M3 +known historical')].iloc[0],
     h[(h.outcome == o) & (h.model == 'LR M4 +hidden vs M3 +known historical')].iloc[0]))(load('data/results/health_models.csv'), 'Low birth weight (%)')
-  expect: [-0.047, 0.153, 0.189, 0.191, -0.032, 0.181, 1.9, 0.758]
+  expect: [-0.09, 0.15, 0.248, 0.19, -0.004, 0.182, 1.6, 0.549]
   tol: [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.06, 0.0005]
 
 - id: readme_health_heart_cancer_diabetes_rows
   file: README.md
-  text: "| Heart disease (index) | 0.159 (0.893) | -1.252 (1.088) | 3.409 (1.084)** | 2.0 | 0.859 |\n| Cancer (index) | -0.882 (0.852) | 0.144 (1.044) | -0.052 (1.030) | 0.9 | 0.301 |\n| Diabetes (index) | 0.015 (0.815) | 0.570 (0.987) | 2.061 (1.000)* | 2.0 | 0.985 |"
+  text: "| Heart disease (index) | 1.146 (0.861) | -0.918 (1.060) | 3.067 (1.107)** | 0.3 | 0.183 |\n| Cancer (index) | -0.257 (0.824) | 0.170 (1.021) | 0.080 (1.050) | 1.9 | 0.755 |\n| Diabetes (index) | 0.856 (0.784) | 0.113 (0.959) | 1.843 (1.022) | 0.9 | 0.275 |"
   check: >-
     (lambda h: [v for o in ('Heart disease (index)', 'Cancer (index)', 'Diabetes (index)') for v in (
     h[(h.outcome == o) & (h.model == 'M4 +hidden')].z_hidden_b.iloc[0], h[(h.outcome == o) & (h.model == 'M4 +hidden')].z_known_hist_b.iloc[0],
     h[(h.outcome == o) & (h.model == 'M4 +placebo')].z_placebo_b.iloc[0], h[(h.outcome == o) & (h.model == 'LR M4 +hidden vs M3 +known historical')].lr_p.iloc[0])])(load('data/results/health_models.csv'))
-  expect: [0.159, -1.252, 3.409, 0.859, -0.882, 0.144, -0.052, 0.301, 0.015, 0.570, 2.061, 0.985]
+  expect: [1.146, -0.918, 3.067, 0.183, -0.257, 0.17, 0.08, 0.755, 0.856, 0.113, 1.843, 0.275]
 
 # README: benchmarks and corridors
   tol: [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005]
 - id: readme_cbp_coverage
   file: README.md
-  text: "covers 35–110% of CBP manufacturing\nestablishments depending on the edition (median ratio in Denver 0.96), with county counts correlating at r = 0.85 (log) and the\nhazardous sectors at r = 0.88"
+  text: "covers 50–110% of CBP manufacturing\nestablishments depending on the edition (median ratio in Denver 1.03), with county counts correlating at r = 0.93 (log) and the\nhazardous sectors at r = 0.95"
   check: >-
     (lambda s, c, d: [100 * s.ratio_mfg.min(), 100 * s.ratio_mfg.max(), (d.dir_mfg / d.cbp_mfg).median(),
     np.corrcoef(np.log1p(c.dir_mfg), np.log1p(c.cbp_mfg))[0, 1], np.corrcoef(np.log1p(c.dir_haz), np.log1p(c.cbp_haz))[0, 1]])(
     load('app/data/cbp_vs_directory_state.csv'), (c := (lambda b: b[b.dir_all > 0])(load('app/data/cbp_vs_directory_county.csv'))), c[c.county_name.str.contains('Denver')])
-  expect: [35, 110, 0.96, 0.85, 0.88]
+  expect: [50, 110, 1.03, 0.93, 0.95]
   tol: [5, 6, 0.005, 0.005, 0.005]
 
 - id: readme_eg_significance_shares
   file: README.md
-  text: "Printing (significant in every edition), machinery (12 of 13 editions) and petroleum products (6 of the 9 editions tested) cluster beyond general manufacturing"
+  text: "Printing (significant in every edition tested), machinery (19 of 22 editions) and petroleum products (14 of the 18 editions tested) cluster beyond general manufacturing"
   check: >-
     (lambda e: [(e[(e.scope == 'statewide') & (e.sector == 'Printing')].p < 0.05).mean(), (e[(e.scope == 'Denver metro') & (e.sector == 'Printing')].p < 0.05).mean(),
     (e[(e.scope == 'statewide') & (e.sector == 'Petroleum')].p < 0.05).mean(), (e[(e.scope == 'statewide') & (e.sector == 'Machinery')].p < 0.05).mean()])(load('app/data/corridor_eg.csv'))
-  expect: [1, 1, 0.67, 0.92]
+  expect: [1, 1, 0.78, 0.86]
   tol: [0.001, 0.001, 0.05, 0.05]
 
 - id: corridors_summary_persistence_table
   file: data/results/corridors/corridors_summary.md
-  text: "| emerging | 570 | 184 | 3 |\n| intermittent | 305 | 198 | 12 |\n| former (gone by 1980s) | 286 | 99 | 6 |\n| persistent, sector turnover | 234 | 215 | 56 |\n| persistent | 99 | 73 | 22 |"
-  check: >-
-    (lambda m: [v for k in ('emerging', 'intermittent', 'former (gone by 1980s)', 'persistent, sector turnover', 'persistent')
-    for v in ((m['class'] == k).sum(), m[m['class'] == k].ever_haz.sum(), m[m['class'] == k].pre1960_first.notna().sum())])((lambda c: c[c.metro])(load('app/data/corridor_cells.csv')))
-  expect: [570, 184, 3, 305, 198, 12, 286, 99, 6, 234, 215, 56, 99, 73, 22]
+  text: "| emerging | 974 | 347 | 4 |\n| intermittent | 490 | 327 | 15 |\n| persistent, sector turnover | 265 | 250 | 51 |\n| former (gone by 1980s) | 193 | 62 | 4 |\n| persistent | 94 | 78 | 28 |"
+  check: "(lambda m: [v for k in ('emerging', 'intermittent', 'persistent, sector turnover', 'former (gone by 1980s)', 'persistent') for v in ((m['class'] == k).sum(), m[m['class'] == k].ever_haz.sum(), m[m['class'] == k].pre1960_first.notna().sum())])((lambda c: c[c.metro])(load('app/data/corridor_cells.csv')))"
+  expect: [974, 347, 4, 490, 327, 15, 265, 250, 51, 193, 62, 4, 94, 78, 28]
 
 - id: corridors_summary_located_establishments
   file: data/results/corridors/corridors_summary.md
-  text: "500 m cells with any manufacturer: 3322 (1494 metro)"
+  text: "500 m cells with any manufacturer: 4885 (2016 metro)"
   check: "(lambda c: [len(c), c.metro.sum()])(load('app/data/corridor_cells.csv'))"
-  expect: [3322, 1494]
+  expect: [4885, 2016]
 
 # README: Denver 1880, enumeration districts, HOLC
 - id: readme_1880_firms_placed_detail
@@ -1070,9 +1068,9 @@
 
 - id: app_corridor_cells_statewide
   file: app/app.R
-  text: "every cell with at least one manufacturer in any edition is kept (3,322 cells)"
+  text: "every cell with at least one manufacturer in any edition is kept (4,885 cells)"
   check: "len(load('app/data/corridor_cells.csv'))"
-  expect: [3322]
+  expect: [4885]
 
 - id: app_censoc_industrial_district_years
   file: app/app.R
@@ -1125,27 +1123,27 @@
 
 - id: app_geocoding_validation_text
   file: app/app.R
-  text: "address-level points median 41 m away, 96% within 250 m, 1.4% over 1 km; approximate points median 80 m, "
+  text: "address-level points median 44 m away, 94% within 250 m, 1.7% over 1 km; approximate points median 85 m, "
   check: >-
     (lambda d: [v for lv in ('address', 'address_approx') for x in [d[(d.level == lv) & (d.status == 'found')].dmin]
     for v in ((x.median(), 100 * (x <= 250).mean(), 100 * (x > 1000).mean()) if lv == 'address' else (x.median(),))])(load('data/results/geocoding_validation_addresspoints.csv'))
-  expect: [41, 96, 1.4, 80]
+  expect: [44, 94, 1.7, 85]
 
 - id: app_geocoding_validation_recheck_text
   file: app/app.R
-  text: "79% within 250 m, 9% over 1 km. Six address-level sites lie more than 1 km off"
+  text: "72% within 250 m, 13% over 1 km. Eight address-level sites lie more than 1 km off"
   check: >-
     (lambda d: [100 * (x := d[(d.level == 'address_approx') & (d.status == 'found')].dmin).le(250).mean(), 100 * (x > 1000).mean(),
     int((d[(d.level == 'address') & (d.status == 'found')].dmin > 1000).sum())])(load('data/results/geocoding_validation_addresspoints.csv'))
-  expect: [79, 9, 6]
+  expect: [72, 13, 8]
 
 - id: app_benchmark_scan_density
   file: app/app.R
-  text: "(22\\u201361 listings per page; 1988 and 1992 were scanned at the lowest density)"
+  text: "(22\\u201368 listings per page; 1988 and 1999 were scanned at the lowest density)"
   check: >-
     (lambda m: (lambda pp: [pp.min(), pp.max()] + sorted(m.year[pp.nsmallest(2).index].tolist()))(m.listings / m.pages))(
     (lambda e: e[e.series.str.contains('Manufacturers') & e.complete.astype(str).str.upper().eq('TRUE')])(load('app/data/edition_coverage.csv')))
-  expect: [22, 61, 1988, 1992]
+  expect: [22, 68, 1988, 1999]
 
 - id: app_covenants_located
   file: app/app.R
@@ -1163,59 +1161,59 @@
 # ------------------------------------------------------------------ README: known vs hidden sensitivity (R/known_hidden_sensitivity.R)
 - id: readme_sensitivity_proximity_only
   file: README.md
-  text: "884 of the 2,132 known sites (41%) are known only because a differently named record lies within the tier's radius"
+  text: "1,219 of the 3,078 known sites (40%) are known only because a differently named record lies within the tier's radius"
   check: "(lambda s: [(s.match_basis == 'nearby record only').sum(), (s.radar != 'Not on any list').sum(), 100 * (s.match_basis == 'nearby record only').sum() / (s.radar != 'Not on any list').sum()])((lambda s: s[s.fe_hazard.astype(str).str.upper() == 'TRUE'])(load('app/data/sites.csv')))"
-  expect: [884, 2132, 41]
+  expect: [1219, 3078, 40]
 - id: readme_sensitivity_proximity_tiers_distance
   file: README.md
-  text: "for 46% of them the nearest such record is an RCRA hazardous-waste handler and for 34% another EPA permit, and\n  80% lie 10–40 m away"
+  text: "for 44% of them the nearest such record is an RCRA hazardous-waste handler and for 36% another EPA permit, and\n  78% lie 10–40 m away"
   check: "(lambda p: [p[p.tier == 'rcra_handler'].pct_of_proximity_only.sum(), p[p.tier == 'other_epa'].pct_of_proximity_only.sum(), p[p.band.isin(['10-25 m', '25-40 m'])].pct_of_proximity_only.sum()])(load('data/results/known_hidden/proximity_only_by_tier_distance.csv'))"
-  expect: [46, 34, 80]
+  expect: [44, 36, 78]
 
 - id: readme_sensitivity_counts
   file: README.md
-  text: "1,881 sites (60%) are on\n  no inventory; counting proximity only within 25 m, 1,400 (45%); counting proximity only to cleanup and TRI records, 1,584 (51%); with\n  every radius doubled, 574 (18%)"
+  text: "2,931 sites (61%) are on\n  no inventory; counting proximity only within 25 m, 2,276 (48%); counting proximity only to cleanup and TRI records, 2,543 (53%); with\n  every radius doubled, 1,069 (22%)"
   check: "(lambda c: sum([[r.n_hidden, r.pct_hidden] for r in [c[(c.rule == k) & (c.sites.str.startswith('F&E hazardous'))].iloc[0] for k in ['strict', 'prox25', 'cleanup_tri_prox', 'wider']]], []))(load('data/results/known_hidden/sensitivity_counts.csv'))"
-  expect: [1881, 60, 1400, 45, 1584, 51, 574, 18]
+  expect: [2931, 61, 2276, 48, 2543, 53, 1069, 22]
 - id: readme_sensitivity_tracts
   file: README.md
-  text: "(medians 61 vs 43 in tracts with no hazardous-sector site), more low-income residents (24.9–26.4% vs 18.1%) and more\n  adults without a high-school diploma (5.8–6.1% vs 4.4%), all p < 1e-4"
+  text: "(medians 55–58 vs 43 in tracts with no hazardous-sector site), more low-income residents (23.4–23.5% vs 18.3%) and more\n  adults without a high-school diploma (5.6–5.7% vs 4.4%), all p < 1e-4"
   check: "(lambda t: [t[t.measure == m].median_hidden.min() for m in ['EnviroScreen percentile', 'Low income (%)', 'Less than high school (%)']] + [t[t.measure == m].median_hidden.max() for m in ['EnviroScreen percentile', 'Low income (%)', 'Less than high school (%)']] + [t[t.measure == m].median_no_site.iloc[0] for m in ['EnviroScreen percentile', 'Low income (%)', 'Less than high school (%)']] + [int(t[t.measure != 'People of color (%)'].p_hidden_vs_no_site.max() < 1e-4)])(load('data/results/known_hidden/tract_comparison_enviroscreen.csv'))"
-  expect: [61, 24.9, 5.8, 62, 26.4, 6.1, 43, 18.1, 4.4, 1]
+  expect: [55, 23.4, 5.6, 58, 23.5, 5.7, 43, 18.3, 4.4, 1]
   tol: [0.5, 0.05, 0.05, 0.5, 0.05, 0.05, 0.5, 0.05, 0.05, 0]
 
 - id: readme_sensitivity_tracts_poc_and_known_only
   file: README.md
-  text: "similar shares of people of color (28% vs 26%,\n  p = 0.02–0.09); and they do not differ from tracts with only known sites on any of the four measures (all p > 0.02"
+  text: "similar shares of people of color (26–27% vs 27%,\n  p = 0.83–0.88); and they do not differ from tracts with only known sites in EnviroScreen score, low income or people of color (all p > 0.07),\n  while the share without a high-school diploma is higher than in known-only tracts under two of the six rules (p = 0.009 and 0.022) and not under the\n  other four"
   check: "(lambda t: [t[t.measure == 'People of color (%)'].median_hidden.min(), t[t.measure == 'People of color (%)'].median_hidden.max(), t[t.measure == 'People of color (%)'].median_no_site.iloc[0], t[t.measure == 'People of color (%)'].p_hidden_vs_no_site.min(), t[t.measure == 'People of color (%)'].p_hidden_vs_no_site.max(), t.p_hidden_vs_known_only.min()])(load('data/results/known_hidden/tract_comparison_enviroscreen.csv'))"
-  expect: [28, 28, 26, 0.02, 0.09, 0.02]
+  expect: [26.4, 27.0, 27.0, 0.83, 0.88, 0.009]
   tol: [0.9, 0.5, 0.5, 0.005, 0.005, 0.01]   # the last is a lower bound ('all p >= 0.22'; smallest is 0.227)
 
 # ------------------------------------------------------------------ second-pass review additions (1 Nov 2026)
 - id: readme_linking_counts
   file: README.md
-  text: "45,718 listings → 22,067 establishments in the 13 complete editions, largest 19 listings"
+  text: "84,972 listings → 35,990 establishments in the 22 complete editions, largest 31 listings"
   check: "[len(listings()), listings().estab_id.nunique(), listings().groupby('estab_id').size().max()]"
-  expect: [45718, 22067, 19]
+  expect: [84972, 35990, 31]
 
 # ------------------------------------------------------------------ README: EJ panel, within-tract and legacy columns
 - id: readme_ej_panel_hispanic_within_and_legacy
   file: README.md
-  text: "| % Hispanic | −1.2 (SE 1.3, p = 0.37) | **+16.8 (2.9, p < 0.001)** | −2.3 (n.s.) |"
+  text: "| % Hispanic | −1.2 (SE 1.3, p = 0.36) | **+16.9 (2.9, p < 0.001)** | −2.4 (n.s.) |"
   check: "(lambda e: (lambda w, l: [w.b, w.se, w.p, l.b])(e[(e.outcome == 'p_hisp') & (e.term == 'act_w')].iloc[0], e[(e.outcome == 'p_hisp') & (e.term == 'leg_b')].iloc[0]))((lambda d: d[d.model.str.startswith('hybrid')])(load('app/data/ej_panel_models.csv')))"
-  expect: [-1.2, 1.3, 0.37, -2.3]
+  expect: [-1.2, 1.3, 0.36, -2.4]
 
 - id: readme_ej_panel_black_row
   file: README.md
-  text: "| % Black | −0.4 (n.s.) | −2.2 (n.s.) | +2.0 (n.s.) | +0.004 (n.s.) |"
+  text: "| % Black | −0.4 (n.s.) | −2.3 (n.s.) | +2.1 (n.s.) | +0.004 (n.s.) |"
   check: "(lambda e, r: [e[e.term == 'act_w'].b.iloc[0], e[e.term == 'act_b'].b.iloc[0], e[e.term == 'leg_b'].b.iloc[0], r[r.predictor == 'p_black'].b.iloc[0]])((lambda d: d[(d.outcome == 'p_black') & d.model.str.startswith('hybrid')])(load('app/data/ej_panel_models.csv')), load('app/data/ej_panel_reverse.csv'))"
-  expect: [-0.4, -2.2, 2.0, 0.004]
+  expect: [-0.4, -2.3, 2.1, 0.004]
 
 - id: readme_ej_panel_within_tract_other_rows
   file: README.md
   text: "| % White | −0.1 (n.s.) |"
   check: "(lambda e: [e[(e.outcome == o) & (e.term == 'act_w')].b.iloc[0] for o in ('p_white', 'p_fb', 'ppov', 'lmval')] + [e[(e.outcome == o) & (e.term == 'leg_b')].b.iloc[0] for o in ('p_white', 'p_fb', 'ppov', 'lmval')])((lambda d: d[d.model.str.startswith('hybrid')])(load('app/data/ej_panel_models.csv')))"
-  expect: [-0.1, 0.5, 0.5, -0.03, -1.9, -0.2, 4.2, 0.02]
+  expect: [-0.1, 0.5, 0.4, -0.03, -2.0, -0.1, 4.2, 0.02]
 
 # ------------------------------------------------------------------ README: 1880 middle bands
 - id: readme_1880_middle_bands
@@ -1265,9 +1263,9 @@
 
 - id: readme_sensitivity_known_only_tract_range
   file: README.md
-  text: "a low-powered\n  comparison on 62–264 known-only tracts"
+  text: "comparison on 74–263 known-only tracts"
   check: "(lambda t: [t.n_known_only_tracts.min(), t.n_known_only_tracts.max()])(load('data/results/known_hidden/tract_comparison_enviroscreen.csv'))"
-  expect: [62, 264]
+  expect: [74, 263]
 - id: readme_zoning_1944_review_counts
   file: README.md
   text: "where the two years disagree (226) are candidates, every one of a block or more (118) was inspected"
@@ -1308,8 +1306,8 @@
 
 - id: readme_edition_lists
   file: README.md
-  text: "The other twelve (1961, 1962, 1971, 1976, 1979, 1982, 1984, 1985, 1986, 1993, 1999,\n2002)"
-  check: "sorted((lambda e: e[e.series.str.contains('Manufacturers') & ~e.complete.astype(str).str.upper().eq('TRUE')])(load('app/data/edition_coverage.csv')).year.tolist()) == [1961, 1962, 1971, 1976, 1979, 1982, 1984, 1985, 1986, 1993, 1999, 2002]"
+  text: "The other three (1961, 1962, 1984)"
+  check: "sorted((lambda e: e[e.series.str.contains('Manufacturers') & ~e.complete.astype(str).str.upper().eq('TRUE')])(load('app/data/edition_coverage.csv')).year.tolist()) == [1961, 1962, 1984]"
   expect: 1
 
 - id: readme_covenants_440_exclude_black
@@ -1382,20 +1380,20 @@
 
 - id: app_cbp_63_counties
   file: app/app.R
-  text: "Correlation across the 63 counties with directory listings"
+  text: "Correlation across the 64 counties with directory listings"
   check: "(lambda c: c[c.dir_all > 0].county_name.nunique())(load('app/data/cbp_vs_directory_county.csv'))"
-  expect: 63
+  expect: 64
 
 - id: app_known_hidden_denver_row
   file: data/results/known_hidden/summary.md
-  text: "| Published rule (name, address, boundary, or any record within the tier radius) | 997 (31.9%) | 779 (29.2%) | 231 (23.8%) |"
+  text: "| Published rule (name, address, boundary, or any record within the tier radius) | 1,712 (35.7%) | 1,388 (33.3%) | 315 (25.1%) |"
   check: "(lambda f: (lambda d, hc: [(f.radar == 'Not on any list').sum(), 100 * (f.radar == 'Not on any list').mean(), (hc.radar == 'Not on any list').sum(), 100 * (hc.radar == 'Not on any list').mean(), (d.radar == 'Not on any list').sum(), 100 * (d.radar == 'Not on any list').mean()])(f[f.county == 'Denver'], f[f.confidence == 'high']))(fe_sites())"
-  expect: [997, 31.9, 779, 29.2, 231, 23.8]
+  expect: [1712, 35.7, 1388, 33.3, 315, 25.1]
 - id: corridors_located_establishments
   file: data/results/corridors/corridors_summary.md
-  text: "Located establishments in the 13 complete editions 1965-1992: 13,087 statewide"
+  text: "Located establishments in the 22 complete editions 1965-2002: 22,748 statewide"
   check: "(lambda l: l[l.geo_level.isin(['address', 'address_approx'])].estab_id.nunique())(listings())"
-  expect: 13087
+  expect: 22748
   tol: 25
   # 13,254 establishments have at least one street-located listing; the script's own count is 13,235 (definition not re-derived)
 
@@ -1407,16 +1405,16 @@
 
 - id: readme_mortality_table_all_rows
   file: README.md
-  text: "| natural-cause | M4 hidden high-confidence only | 1.012 (0.978–1.046) | 1.019 (0.977–1.063) |  | 1.013 (0.975–1.053) | 30737.1 |"
+  text: "| natural-cause | M4 hidden high-confidence only | 1.020 (0.983–1.058) | 1.027 (0.981–1.076) |  | 1.006 (0.969–1.045) | 30733.2 |"
   check: "(lambda r: [r.z_hidden_hiconf_rr, r.z_hidden_hiconf_lo, r.z_hidden_hiconf_hi, r.z_known_hist_rr, r.z_cleanup_rr, r.aic])((lambda m: m[(m.outcome == 'deaths_nat') & (m.model == 'M4 hidden high-confidence only')].iloc[0])(load('data/results/mortality_bg_models.csv')))"
-  expect: [1.012, 0.978, 1.046, 1.019, 1.013, 30737.1]
+  expect: [1.02, 0.983, 1.058, 1.027, 1.006, 30733.2]
 
 
 - id: readme_address_only_name_check
   file: README.md
-  text: "about 549 sites are known by address only, to a record whose\n  name shares no informative word with the hazardous firms listed there, but most of them also have a differently named record within the radius; counting\n  the roughly 100 that do not as hidden would raise the published share to about 35%, and counting all 509 hidden would raise the strict rule to about 76%"
+  text: "about 730 sites are known by address only, to a record whose\n  name shares no informative word with the hazardous firms listed there, but most of them also have a differently named record within the radius; counting\n  the roughly 160 that do not as hidden would raise the published share to about 39%, and counting all 683 hidden would raise the strict rule to about 75%"
   check: "(lambda r: [r.no_shared_token, r.newly_hidden_published_rule, r.hidden_published_pct, r.hidden_strict_pct])(load('data/results/known_hidden/address_only_name_check.csv').iloc[0])"
-  expect: [549, 100, 35, 76]
+  expect: [730, 160, 39, 75]
   tol: [5, 10, 0.5, 0.5]
 
 - id: paper_address_only_name_check
@@ -1449,7 +1447,7 @@
 - id: paper_archival_followup_counts
   file: paper/Before_and_After_the_Map_manuscript.md
   text: "The 75 later sites now in residential (66), civic (5) or park (4) use that match no inventory record, and the 77 pre-1960 trade sites now residential"
-  check: "(lambda w: [(w.series == 'manufacturers 1965-92').sum(), ((w.series == 'manufacturers 1965-92') & (w.use_now == 'Residential')).sum(), ((w.series == 'manufacturers 1965-92') & (w.use_now == 'Civic / school / health')).sum(), ((w.series == 'manufacturers 1965-92') & (w.use_now == 'Park / open space')).sum(), (w.series == 'business directory 1891-1956').sum()])(load('data/results/site_fate/archival_followup_hidden_conversions.csv'))"
+  check: "(lambda w: [(w.series == 'manufacturers 1965-2002').sum(), ((w.series == 'manufacturers 1965-2002') & (w.use_now == 'Residential')).sum(), ((w.series == 'manufacturers 1965-2002') & (w.use_now == 'Civic / school / health')).sum(), ((w.series == 'manufacturers 1965-2002') & (w.use_now == 'Park / open space')).sum(), (w.series == 'business directory 1891-1956').sum()])(load('data/results/site_fate/archival_followup_hidden_conversions.csv'))"
   expect: [75, 66, 5, 4, 77]
 
 - id: readme_town_review_counts
@@ -1497,15 +1495,15 @@
 
 - id: readme_reparse_counts
   file: README.md
-  text: "The 13 complete editions went from 44,808 to 45,718 listings and from 24,079 to 22,067\n   establishments, all 25 editions from 72,317 to 72,899 listings and from 35,657 to 33,034 establishments"
+  text: "the complete editions hold 84,972 listings and 35,990 establishments, all 25 editions 91,131 listings and 38,923 establishments"
   check: "(lambda f: [len(listings()), listings().estab_id.nunique(), len(f), f.estab_id.nunique()])(load('data/full_inventory/CO_directory_listings_1961-2002.csv', as_str=True))"
-  expect: [45718, 22067, 72899, 33034]
+  expect: [84972, 35990, 91131, 38923]
 
 - id: readme_rerun_note_counts
   file: README.md
-  text: "hazardous-sector sites 3,129 (3,565 before the scan review), 969 of them in Denver; 997 on no inventory (1,284 before), 779 of them high confidence"
+  text: "hazardous-sector sites 4,790, 1,255 of them in Denver; 1,712 on no inventory, 1,388 of them high confidence"
   check: "[len(fe_sites()), len(load('data/results/site_fate/site_fate_denver.csv')), len(hidden_sites()), (hidden_sites().confidence == 'high').sum()]"
-  expect: [3129, 969, 997, 779]
+  expect: [4790, 1255, 1712, 1388]
 
 - id: readme_rerun_note_pre1960
   file: README.md
@@ -1515,9 +1513,9 @@
 
 - id: readme_health_known_life_expectancy
   file: README.md
-  text: "Known\nhistorical sites go with slightly lower life expectancy (−0.32 years per SD), but not significantly (p = 0.067)"
+  text: "Known\nhistorical sites go with slightly lower life expectancy (−0.28 years per SD), but not significantly (p = 0.11)"
   check: "(lambda h: (lambda r: [r.z_known_hist_b, r.z_known_hist_p, int(h[(h.model == 'M4 +hidden') & (h.outcome != 'Life expectancy (years)')].z_known_hist_p.min() >= 0.05)])(h[(h.model == 'M4 +hidden') & (h.outcome == 'Life expectancy (years)')].iloc[0]))(load('data/results/health_models.csv'))"
-  expect: [-0.32, 0.067, True]
+  expect: [-0.28, 0.11, true]
 
 - id: readme_ej_white_between_text
   file: README.md
@@ -1527,9 +1525,9 @@
 
 - id: readme_ej_reverse_not_predicting
   file: README.md
-  text: "the\npoverty rate (p = 0.21) and the foreign-born share (negative, p = 0.06) do not predict the change"
+  text: "the\npoverty rate (p = 0.21) and the foreign-born share (negative, p = 0.07) do not predict the change"
   check: "(lambda d: [d[d.predictor == 'ppov'].p.iloc[0], d[d.predictor == 'p_fb'].p.iloc[0], d[d.predictor == 'p_fb'].b.iloc[0] < 0])(load('app/data/ej_panel_reverse.csv'))"
-  expect: [0.21, 0.06, True]
+  expect: [0.21, 0.07, true]
 
 - id: readme_ed_rent_gradient
   file: README.md
@@ -1546,9 +1544,9 @@
 
 - id: readme_corridor_legacy_poc_hidden
   file: README.md
-  text: "(all p < 0.01; hidden sites\n  for people of color p < 0.001)"
+  text: "(all p < 0.01; hidden sites\n  for people of color p = 0.005)"
   check: "(lambda m: [m.p.max(), m[(m.outcome == 'people_of_color') & (m.predictor == 'log1p(hidden_sites)')].p.iloc[0]])((lambda d: d[d.outcome.isin(['people_of_color', 'low_income', 'enviroscreen_pctl'])])(load('data/results/corridors/legacy_tract_models.csv')))"
-  expect: [0.0025, 0.00098]
+  expect: [0.00815, 0.0046]
   tol: [0.00005, 0.00005]
 
 - id: app_enlistment_weight_hazardous_trade
@@ -1559,22 +1557,22 @@
 
 - id: readme_mortality_bg_table_verbatim
   file: README.md
-  text: "| Outcome | Model | Hidden sites RR per SD | Known historical | Placebo (non-hazardous) | Cleanup sites | AIC |\n|---|---|---|---|---|---|---|\n| natural-cause | M1 SES+age+PM2.5 |  |  |  |  | 30738.9 |\n| natural-cause | M2 +regulated |  |  |  | 1.027 (0.993–1.062) | 30736.0 |\n| natural-cause | M3 +known historical |  | 1.026 (0.986–1.067) |  | 1.015 (0.978–1.054) | 30735.7 |\n| natural-cause | M4 +hidden | 1.035 (1.000–1.071)* | 1.006 (0.963–1.051) |  | 1.009 (0.970–1.048) | 30732.1 |\n| natural-cause | M4 hidden high-confidence only | 1.012 (0.978–1.046) | 1.019 (0.977–1.063) |  | 1.013 (0.975–1.053) | 30737.1 |\n| natural-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.055 (1.014–1.099)* | 0.997 (0.958–1.038) | 30727.2 |\n| natural-cause | M4 +placebo | 1.025 (0.988–1.064) | 0.998 (0.956–1.042) | 1.044 (0.998–1.092) | 0.993 (0.952–1.035) | 30728.3 |\n| all-cause | M1 SES+age+PM2.5 |  |  |  |  | 31421.8 |\n| all-cause | M2 +regulated |  |  |  | 1.034 (1.002–1.067)* | 31414.2 |\n| all-cause | M3 +known historical |  | 1.034 (0.996–1.073) |  | 1.019 (0.983–1.055) | 31412.0 |\n| all-cause | M4 +hidden | 1.034 (1.001–1.069)* | 1.014 (0.973–1.057) |  | 1.012 (0.976–1.049) | 31408.3 |\n| all-cause | M4 hidden high-confidence only | 1.012 (0.980–1.045) | 1.027 (0.987–1.069) |  | 1.016 (0.980–1.053) | 31413.3 |\n| all-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.056 (1.016–1.096)* | 1.003 (0.966–1.042) | 31404.3 |\n| all-cause | M4 +placebo | 1.024 (0.989–1.061) | 1.007 (0.966–1.049) | 1.042 (0.998–1.087) | 0.997 (0.959–1.037) | 31404.5 |"
+  text: "| Outcome | Model | Hidden sites RR per SD | Known historical | Placebo (non-hazardous) | Cleanup sites | AIC |\n|---|---|---|---|---|---|---|\n| natural-cause | M1 SES+age+PM2.5 |  |  |  |  | 30739.0 |\n| natural-cause | M2 +regulated |  |  |  | 1.027 (0.993–1.062) | 30736.1 |\n| natural-cause | M3 +known historical |  | 1.039 (0.996–1.083) |  | 1.010 (0.974–1.048) | 30733.1 |\n| natural-cause | M4 +hidden | 1.046 (1.009–1.084)* | 1.013 (0.968–1.060) |  | 1.003 (0.965–1.041) | 30725.6 |\n| natural-cause | M4 hidden high-confidence only | 1.020 (0.983–1.058) | 1.027 (0.981–1.076) |  | 1.006 (0.969–1.045) | 30733.2 |\n| natural-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.064 (1.022–1.108)* | 0.993 (0.955–1.033) | 30723.5 |\n| natural-cause | M4 +placebo | 1.034 (0.995–1.075) | 1.005 (0.960–1.053) | 1.046 (0.998–1.096) | 0.986 (0.948–1.027) | 30721.2 |\n| all-cause | M1 SES+age+PM2.5 |  |  |  |  | 31421.9 |\n| all-cause | M2 +regulated |  |  |  | 1.034 (1.002–1.067)* | 31414.3 |\n| all-cause | M3 +known historical |  | 1.046 (1.005–1.089)* |  | 1.014 (0.979–1.049) | 31408.6 |\n| all-cause | M4 +hidden | 1.045 (1.010–1.081)* | 1.021 (0.978–1.066) |  | 1.006 (0.971–1.043) | 31400.8 |\n| all-cause | M4 hidden high-confidence only | 1.021 (0.986–1.057) | 1.034 (0.990–1.080) |  | 1.010 (0.974–1.046) | 31408.4 |\n| all-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.064 (1.025–1.105)* | 1.000 (0.964–1.038) | 31400.6 |\n| all-cause | M4 +placebo | 1.034 (0.996–1.073) | 1.013 (0.970–1.059) | 1.044 (0.998–1.091) | 0.991 (0.954–1.029) | 31396.6 |"
   check: "(lambda m: [round(float(v), 3) for _, r in m.iterrows() for v in [r[c] for g in ('z_hidden', 'z_known_hist', 'z_placebo', 'z_cleanup') for c in ((g + '_rr', g + '_lo', g + '_hi') if not (r.model.startswith('M4 hidden high') and g == 'z_hidden') else ('z_hidden_hiconf_rr', 'z_hidden_hiconf_lo', 'z_hidden_hiconf_hi'))] + [r.aic] if v == v])(load('data/results/mortality_bg_models.csv'))"
-  expect: [30738.9, 1.027, 0.993, 1.062, 30736.0, 1.026, 0.986, 1.067, 1.015, 0.978, 1.054, 30735.7, 1.035, 1.000, 1.071, 1.006, 0.963, 1.051, 1.009, 0.970, 1.048, 30732.1, 1.012, 0.978, 1.046, 1.019, 0.977, 1.063, 1.013, 0.975, 1.053, 30737.1, 1.055, 1.014, 1.099, 0.997, 0.958, 1.038, 30727.2, 1.025, 0.988, 1.064, 0.998, 0.956, 1.042, 1.044, 0.998, 1.092, 0.993, 0.952, 1.035, 30728.3, 31421.8, 1.034, 1.002, 1.067, 31414.2, 1.034, 0.996, 1.073, 1.019, 0.983, 1.055, 31412.0, 1.034, 1.001, 1.069, 1.014, 0.973, 1.057, 1.012, 0.976, 1.049, 31408.3, 1.012, 0.980, 1.045, 1.027, 0.987, 1.069, 1.016, 0.980, 1.053, 31413.3, 1.056, 1.016, 1.096, 1.003, 0.966, 1.042, 31404.3, 1.024, 0.989, 1.061, 1.007, 0.966, 1.049, 1.042, 0.998, 1.087, 0.997, 0.959, 1.037, 31404.5]
+  expect: [30739.0, 1.027, 0.993, 1.062, 30736.1, 1.039, 0.996, 1.083, 1.01, 0.974, 1.048, 30733.1, 1.046, 1.009, 1.084, 1.013, 0.968, 1.06, 1.003, 0.965, 1.041, 30725.6, 1.02, 0.983, 1.058, 1.027, 0.981, 1.076, 1.006, 0.969, 1.045, 30733.2, 1.064, 1.022, 1.108, 0.993, 0.955, 1.033, 30723.5, 1.034, 0.995, 1.075, 1.005, 0.96, 1.053, 1.046, 0.998, 1.096, 0.986, 0.948, 1.027, 30721.2, 31421.9, 1.034, 1.002, 1.067, 31414.3, 1.046, 1.005, 1.089, 1.014, 0.979, 1.049, 31408.6, 1.045, 1.01, 1.081, 1.021, 0.978, 1.066, 1.006, 0.971, 1.043, 31400.8, 1.021, 0.986, 1.057, 1.034, 0.99, 1.08, 1.01, 0.974, 1.046, 31408.4, 1.064, 1.025, 1.105, 1.0, 0.964, 1.038, 31400.6, 1.034, 0.996, 1.073, 1.013, 0.97, 1.059, 1.044, 0.998, 1.091, 0.991, 0.954, 1.029, 31396.6]
   tol: [0.05, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05, 0.05, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.05]
 
 - id: readme_ej_panel_white_fb_rows
   file: README.md
-  text: "| % White | −0.1 (n.s.) | −6.9 (3.9, p = 0.078) | −1.9 (n.s.) | −0.004 (n.s.) |\n| % foreign born | +0.5 (n.s.) | +1.0 (n.s.) | −0.2 (n.s.) | −0.101 (0.054, p = 0.063) |\n| % in poverty | +0.5 (n.s.) | **+4.0 (1.5, p = 0.007)** | **+4.2 (1.6, p = 0.007)** | +0.051 (0.041, p = 0.212) |\n| log home value | −0.03 (n.s.) | **−0.22 (0.04, p < 0.001)** | +0.02 (n.s.) | **−2.3 (0.80, p = 0.005)** |"
+  text: "| % White | −0.1 (n.s.) | −6.9 (3.9, p = 0.081) | −2.0 (n.s.) | −0.004 (n.s.) |\n| % foreign born | +0.5 (n.s.) | +1.0 (n.s.) | −0.1 (n.s.) | −0.098 (0.054, p = 0.069) |\n| % in poverty | +0.4 (n.s.) | **+4.0 (1.5, p = 0.007)** | **+4.2 (1.5, p = 0.007)** | +0.051 (0.041, p = 0.211) |\n| log home value | −0.03 (n.s.) | **−0.22 (0.04, p < 0.001)** | +0.02 (n.s.) | **−2.3 (0.80, p = 0.005)** |"
   check: "(lambda e, r: [e[(e.outcome == 'p_white') & (e.term == 'leg_b')].b.iloc[0], r[r.predictor == 'p_white'].b.iloc[0], e[(e.outcome == 'p_fb') & (e.term == 'act_w')].b.iloc[0], e[(e.outcome == 'p_fb') & (e.term == 'act_b')].b.iloc[0], e[(e.outcome == 'p_fb') & (e.term == 'leg_b')].b.iloc[0], e[(e.outcome == 'ppov') & (e.term == 'act_w')].b.iloc[0], e[(e.outcome == 'ppov') & (e.term == 'leg_b')].b.iloc[0], e[(e.outcome == 'lmval') & (e.term == 'act_w')].b.iloc[0], e[(e.outcome == 'lmval') & (e.term == 'leg_b')].b.iloc[0], int(e[e.outcome.isin(['p_white', 'p_fb', 'ppov', 'lmval']) & e.term.isin(['act_w', 'leg_b']) & ~((e.outcome == 'ppov') & (e.term == 'leg_b'))].p.min() >= 0.05)])((lambda d: d[d.model.str.startswith('hybrid')])(load('app/data/ej_panel_models.csv')), load('app/data/ej_panel_reverse.csv'))"
-  expect: [-1.9, -0.004, 0.5, 1.0, -0.2, 0.5, 4.2, -0.03, 0.02, 1]
+  expect: [-2.0, -0.004, 0.5, 1.0, -0.1, 0.4, 4.2, -0.03, 0.02, 1]
 
 - id: readme_addresspoints_not_found_share
   file: README.md
-  text: "For 267 of the 700 address-level sites (38%) there is no matching address point today"
+  text: "For 219 of the 700 address-level sites (31%) there is no matching address point today"
   check: "(lambda a: [(a.status == 'not_found').sum(), len(a), 100 * (a.status == 'not_found').mean()])((lambda d: d[d.level == 'address'])(load('data/results/geocoding_validation_addresspoints.csv')))"
-  expect: [267, 700, 38]
+  expect: [219, 700, 31]
 
 
 - id: paper_scan_review_counts
@@ -1597,6 +1595,6 @@
 
 - id: readme_addresspoints_far_sites
   file: README.md
-  text: "Six address-level sites lie more than 1 km from the State's point: 3110 Gilpin, 1365 Osage, 266 Knox Ct, 5131 Race Ct and\n2102 31st St in Denver, and 1841 Elm in Grand Junction"
-  check: "(lambda x: [len(x), round(x[x.street == '3110 GILPIN'].dmin.iloc[0] / 1000), round(x[x.street == '5131 Race Ct'].dmin.iloc[0] / 1000)])((lambda d: d[(d.level == 'address') & (d.status == 'found') & (d.dmin > 1000)])(load('data/results/geocoding_validation_addresspoints.csv')))"
-  expect: [6, 11, 18]
+  text: "Eight address-level sites lie more than 1 km from the State's point: 4780 Holly, 335 Santa Fe Dr, 760 Vallejo St and 445 Lincoln St\nin Denver"
+  check: "(lambda x: [len(x), round(x[x.street == '4780 HOLLY'].dmin.iloc[0] / 1000)])((lambda d: d[(d.level == 'address') & (d.status == 'found') & (d.dmin > 1000)])(load('data/results/geocoding_validation_addresspoints.csv')))"
+  expect: [8, 17]

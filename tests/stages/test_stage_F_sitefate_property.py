@@ -20,7 +20,7 @@ OW = ROOT / "data" / "results" / "ownership"
 HC = ROOT / "data" / "results" / "housing_conditions"
 APP = ROOT / "app" / "data"
 
-LAB_S = "Manufacturers' directory sites 1965-1992"
+LAB_S = "Manufacturers' directory sites 1965-2002"
 LAB_H = "Business-directory hazardous trades 1891-1956"
 PM = ["same address", "same street and side, nearest number", "same street, nearest parcel", "nearest parcel", "no parcel within 40 m"]
 USES = {"Industrial / utility", "Commercial / office", "Residential", "Vacant", "Civic / school / health", "Park / open space", "Other", "No parcel match"}
@@ -175,10 +175,10 @@ def test_same_street_match_is_not_blocks_away(S, H):
 
 
 def test_share_of_same_street_matches_a_block_or_more_away_stays_small(S):
-    """A geocoder regression that moves many sites along their streets (38 of the 366 same-street matches are 100+ numbers away, 20 Nov 2026)."""
+    """A geocoder regression that moves many sites along their streets (43 of the 448 same-street matches are 100+ numbers away, 21 Dec 2026)."""
     d = S[S.parcel_match.isin(PM[1:3])].reset_index(drop=True)
     _, gap = _rule(d, "address")
-    assert gap.notna().all() and ((gap >= 100).sum(), len(d)) == (38, 366) and (gap >= 100).mean() <= 0.12
+    assert gap.notna().all() and ((gap >= 100).sum(), len(d)) == (43, 448) and (gap >= 100).mean() <= 0.12
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -269,7 +269,7 @@ def test_sensitive_and_archival_lists_are_the_stated_selection(S, H):
     sen = csv(SF / "site_fate_sensitive.csv")
     assert sen.site_id.is_unique and set(sen.site_id) == set(sel.site_id)
     W = csv(SF / "archival_followup_hidden_conversions.csv", keep_default_na=False)
-    a, b = W[W.series == "manufacturers 1965-92"], W[W.series == "business directory 1891-1956"]
+    a, b = W[W.series == "manufacturers 1965-2002"], W[W.series == "business directory 1891-1956"]
     assert len(a) + len(b) == len(W) and W.id.is_unique
     assert set(a.id) == set(sel.site_id)
     assert set(b.id) == set(H[H.use_now == "Residential"].hfirm)
@@ -593,7 +593,7 @@ VOCAB = set(SIZE_BOUNDS) | set(SMALL) | set(KINDS) | set(BANDS) | {
     "Private owners, by name", "Private owners, by family", "Private owners, by family: houses, condos, rowhouses, duplexes only",
     "S1 raw name and mailing address, exact", "S2 cleaned names and addresses", "S3 + near-identical names (fuzzy)",
     "S4 + shared mailing address (owner families)", "S5 + Colorado business registry (principal address, individual agent)",
-    "Within 400 m of a hidden site (1965-92, no inventory)", "Within 400 m of a known site (1965-92, on an inventory)",
+    "Within 400 m of a hidden site (1965-2002, no inventory)", "Within 400 m of a known site (1965-2002, on an inventory)",
     "Within 400 m of a pre-1960 hazardous trade", "More than 400 m from any historical site",
     "Houses, condos, rowhouses, duplexes within 400 m of any historical site", "Houses, condos, rowhouses, duplexes farther away",
     "1938 HOLC grade", "Historical sites", "Owner family size (rental units in Denver)", "Owner type", "Owner location", "Building type",
@@ -601,7 +601,7 @@ VOCAB = set(SIZE_BOUNDS) | set(SMALL) | set(KINDS) | set(BANDS) | {
     "Mailing address in Colorado", "Mailing address out of state",
     "pct_rental_owner_20plus", "pct_rental_owner_100plus", "pct_rental_company", "pct_rental_out_of_state",
     "Black residents (per point of %)", "Hispanic residents (per point of %)", "Poverty rate (per point of %)",
-    "Tract has a hidden 1965-92 site", "Tract has a known 1965-92 site", "p_black", "p_hisp", "p_pov", "any_hidden", "any_known",
+    "Tract has a hidden 1965-2002 site", "Tract has a known 1965-2002 site", "p_black", "p_hisp", "p_pov", "any_hidden", "any_known",
     "Conditions inside the home", "Outside of the property",
     "Requests about conditions inside the home", "Requests about the outside of the property",
     "S3 by owner name", "S4 by owner family", "S5 by registry group", "S4 by owner family (size bands vs 1 unit)",

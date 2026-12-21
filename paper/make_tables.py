@@ -342,8 +342,8 @@ def t10_first_arrival():
             rows.append([label, f"{frm}{EN}{to}", int(r.cells), num(r.pct_black_before, 2), num(r.pct_fb_before, 1),
                          num(r.pct_owner_before, 1, half_up=True), num(r.chg_black, 2, sign=True),
                          num(r.chg_hisp, 2, sign=True), num(r.chg_owner, 2, sign=True)])
-    for label, grp in (("tracts, first hazardous manufacturer listed 1973–80", "first listed 1973-80 (arrival)"),
-                       ("tracts, none listed 1965–92", "none listed 1965-92"),
+    for label, grp in (("tracts, first hazardous manufacturer listed 1971–80", "first listed 1971-80 (arrival)"),
+                       ("tracts, none listed 1965–2002", "none listed 1965-2002"),
                        ("tracts, listed 1965–70", "hazardous manufacturer listed 1965-70")):
         r = t[t.group == grp].iloc[0]
         rows.append([label, f"1970{EN}1990", int(r.tracts), num(r.pct_black_1970, 2), DASH, num(r.pct_owner_1970, 1),
@@ -482,7 +482,7 @@ def t16_parcel_use():
     later = read("site_fate/site_fate_denver.csv", low_memory=False)
     pre = read("site_fate/site_fate_denver_pre1960.csv", low_memory=False)
     pre = pre[pre.use_now != "No parcel match"]  # 407 of 408 have a parcel within 40 m
-    header = ["current parcel use", f"manufacturers' directory sites 1965–1992 (n = {len(later):,} matched)",
+    header = ["current parcel use", f"manufacturers' directory sites 1965–2002 (n = {len(later):,} matched)",
               f"business-directory hazardous trades 1891–1956 (n = {len(pre):,} matched)"]
 
     def share(df, mask):
@@ -502,12 +502,13 @@ def t16_parcel_use():
 def t17_fate_by_decade():
     src = "data/results/site_fate/site_fate_summary.csv"
     d = read("site_fate/site_fate_summary.csv")
-    d = d[d.series == "Manufacturers' directory sites 1965-1992"]
+    d = d[d.series == "Manufacturers' directory sites 1965-2002"]
     header = ["decade of last listing", "sites", "industrial / utility", "commercial / office", "residential", "vacant",
               "civic, school, park"]
-    labels = {"1960s": "1960s", "1970s": "1970s", "1980s": "1980s", "1990s": "1990s (listed in 1990 or 1992)"}
+    labels = {"1960s": "1960s", "1970s": "1970s", "1980s": "1980s", "1990s": "1990s (last listed 1990, 1992, 1993 or 1999)",
+              "2000s": "still listed in 2002"}
     rows = []
-    for dec in ("1960s", "1970s", "1980s", "1990s"):
+    for dec in ("1960s", "1970s", "1980s", "1990s", "2000s"):
         s = d[d.last_decade == dec].set_index("use_now")
         n = int(s.n.sum())  # all parcels of the cohort, including the few 'Other'
 
@@ -536,7 +537,7 @@ def t18_zoning_2023():
     pre_den = pre[pre["where"] == "Denver County"].iloc[0]
     header = ["2023 zoning", f"1929 Industrial A land ({num(land.loc['Industrial A', 'km2_1929'], 1)} km²)",
               f"1929 Industrial B land ({num(land.loc['Industrial B', 'km2_1929'], 1)} km²)",
-              f"1965–92 sites, Denver County (n = {int(den.n):,})", f"1965–92 sites, suburban study tracts (n = {int(sub.n):,})",
+              f"1965–2002 sites, Denver County (n = {int(den.n):,})", f"1965–2002 sites, suburban study tracts (n = {int(sub.n):,})",
               f"pre-1960 trades, Denver County (n = {int(pre_den.n):,})"]
     rows = [[label, num(land.loc["Industrial A", col], 1, pct=True), num(land.loc["Industrial B", col], 1, pct=True),
              num(den[col], 1, pct=True), num(sub[col], 1, pct=True), num(pre_den[col], 1, pct=True)] for label, col in Z23_ROWS]
@@ -576,7 +577,7 @@ def t19_zoning_over_time():
         [f"land mapped in 1929 and 1944 ({total_km2:.0f} km²)"] + [num(ind.loc[y, "pct"], 1, pct=True) for y in years],
         [f"HOLC D land ({num(d.loc['1929', 'grade_km2'], 1)} km²)"] + [num(d.loc[y, "pct_industrial"], 1, pct=True) for y in years],
         [f"HOLC A, B and C land ({abc_km2:.1f} km²)"] + [abc_range(y) for y in years],
-        [f"hazardous-sector sites 1965–92 (n = {int(mfg.sites.iloc[0]):,})"] + [num(mfg.loc[y, "pct_industrial"], 1, pct=True) for y in years],
+        [f"hazardous-sector sites 1965–2002 (n = {int(mfg.sites.iloc[0]):,})"] + [num(mfg.loc[y, "pct_industrial"], 1, pct=True) for y in years],
         [f"hazardous trades before 1960 (n = {int(pre.sites.iloc[0]):,})"] + [num(pre.loc[y, "pct_industrial"], 1, pct=True) for y in years],
     ]
     return make("s6_zoning_over_time", src, header, rows)
@@ -638,8 +639,8 @@ CENSOC_ROWS = [("1929 industrial district (vs residence or commercial)", "zone_i
                ("hazardous trades listed by 1940, kernel (per SD)", "haz_kz"),
                ("placebo: commercial land within 250 m, 1937 (per 10 points)", "com10"),
                ("HOLC grade D (vs A or B)", "holc_D"),
-               ("1965–92 sites on no inventory, kernel (per SD)", "hidden_kz"),
-               ("1965–92 sites on an inventory, kernel (per SD)", "known_kz")]
+               ("1965–2002 sites on no inventory, kernel (per SD)", "hidden_kz"),
+               ("1965–2002 sites on an inventory, kernel (per SD)", "known_kz")]
 CENSOC_COLS = [("men, deaths 1975–2020: birth year only", "DMF (men, deaths 1975 on)", "M1: birth year (and sex) only"),
                ("men, deaths 1975–2020: with 1940 controls", "DMF (men, deaths 1975 on)", "M2: + 1940 person and household controls"),
                ("men and women, deaths 1988–2005: birth year and sex only", "Numident (men and women, deaths 1988-2005)",

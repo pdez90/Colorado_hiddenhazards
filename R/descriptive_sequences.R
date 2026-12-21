@@ -10,7 +10,7 @@
 #        A3 the 1925 ordinance: change 1920 -> 1930 -> 1940 in cells zoned industrial vs not, within the same future HOLC class
 #   B. 2010 tracts, 1940-2020, the fixed set of the 147 study tracts with data from 1960 (142):
 #        B1 location quotients by dominant 1938 class (A, B, C, D, Industrial, Commercial)
-#        B2 first arrival of a hazardous manufacturer WITHIN the manufacturers' directory (none in 1965-70, first listed 1973-80)
+#        B2 first arrival of a hazardous manufacturer WITHIN the manufacturers' directory (none in 1965-70, first listed 1971-80)
 #           vs tracts with none through 1992: composition in 1970 and change 1970 -> 1990
 #   C. timeline: for each future D area, the census at which its Black / Hispanic share first exceeded twice the city share,
 #      and the year its first hazardous trade was listed.
@@ -105,7 +105,7 @@ B1 <- cnt[, .(tracts = .N, pop = round(sum(pop)), pct_black = 100 * sum(black, n
 B1 <- merge(B1, cityT, by = "census")[, `:=`(lq_black = round(pct_black / 100 / cB, 2), lq_hisp = round(pct_hisp / 100 / cH, 2), lq_fb = round(pct_fb / 100 / cF, 2), lq_poverty = round(pct_poverty / 100 / cP, 2))][, c("cB", "cH", "cF", "cP") := NULL]
 for (v in grep("^pct_", names(B1), value = TRUE)) set(B1, j = v, value = round(B1[[v]], 2)); B1[is.nan(lq_hisp), lq_hisp := NA]
 setorder(B1, cls, census); fwrite(B1, file.path(O, "tract_location_quotients_1940_2020.csv"))
-# B2 first arrival within the manufacturers' directory: complete editions 1965-68, 1970 = "before"; first listing 1973-1980 = "arrival"
+# B2 first arrival within the manufacturers' directory: complete editions 1965-68, 1970 = "before"; first listing 1971-1980 = "arrival" (1982-2002 = later)
 # sites.csv's GEOID is the EnviroScreen (2020) tract, not a 2010 tract: sites are placed in the 2010 tracts by their coordinates
 st <- fread("app/data/sites.csv", colClasses = c(GEOID = "character"))[fe_hazard %in% c(TRUE, "True") & !is.na(lat)]
 TR10 <- st_make_valid(st_transform(st_read("data/geo/co_tracts_2010.gpkg", quiet = TRUE), UTM))
@@ -118,7 +118,7 @@ sy <- merge(sy, st[, .(site_id, GEOID)], by = "site_id")
 tf <- sy[, .(first = min(year)), by = GEOID]; tb <- sy[year <= 1970, .N, by = GEOID]
 W2 <- dcast(P[census %in% c(1960, 1970, 1980, 1990)], GEOID + cls ~ census, value.var = c("pop", "p_black", "p_hisp", "p_fb", "p_pov", "p_owner"))
 W2[, before := GEOID %in% tb$GEOID]; W2 <- merge(W2, tf, by = "GEOID", all.x = TRUE)
-W2[, group := fifelse(before, "hazardous manufacturer listed 1965-70", fifelse(!is.na(first) & first <= 1980, "first listed 1973-80 (arrival)", fifelse(!is.na(first), "first listed 1983-92", "none listed 1965-92")))]
+W2[, group := fifelse(before, "hazardous manufacturer listed 1965-70", fifelse(!is.na(first) & first <= 1980, "first listed 1971-80 (arrival)", fifelse(!is.na(first), "first listed 1982-2002", "none listed 1965-2002")))]
 wmn <- function(v, w) { ok <- !is.na(v) & !is.na(w); if (!any(ok)) NA_real_ else round(weighted.mean(v[ok], w[ok]), 2) }
 B2 <- W2[, .(tracts = .N, pop_1970 = round(sum(pop_1970, na.rm = TRUE)), km_note = NA,
              pct_hisp_1960 = wmn(p_hisp_1960, pop_1960), pct_hisp_1970 = wmn(p_hisp_1970, pop_1970), pct_hisp_1990 = wmn(p_hisp_1990, pop_1990),

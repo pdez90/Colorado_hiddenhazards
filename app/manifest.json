@@ -2699,10 +2699,10 @@
   },
   "files": {
     "app.R": {
-      "checksum": "6b9562ac6beaa1ea1b975ff5eaeaf213"
+      "checksum": "472291017b1d124f41712d5e5af9d556"
     },
     "appendix.html": {
-      "checksum": "23987afc7d43af1fa534e3974c20bc32"
+      "checksum": "770bb72bc61f85c30fd453fafb61a5da"
     },
     "data/aqs_denver_by_year.csv": {
       "checksum": "3cf11657a17f261f9902ec39853a4cde"
@@ -2822,7 +2822,7 @@
       "checksum": "a19b23736d5cad88f23b2e0ec8e817e9"
     },
     "data/censoc_models.csv": {
-      "checksum": "2910fc3b7548d898868fc17236e7af6a"
+      "checksum": "f95737f732537f778aa253b86ea8c75e"
     },
     "data/cleanup_sites.csv": {
       "checksum": "29506880df197c2781374effaacff67d"
@@ -3056,7 +3056,7 @@
       "checksum": "8cc6258ec8479ee67613f6dfd2c5041c"
     },
     "data/holc_facility_shares.csv": {
-      "checksum": "864dbce8b2b300b3b892b650ce662f8d"
+      "checksum": "c909b72bacabe2ba4e20c2bdf6da3ed7"
     },
     "data/holc_gaps.csv": {
       "checksum": "029ebba8f1bbd2ec943de5aa0a6a88b2"
@@ -3101,7 +3101,7 @@
       "checksum": "5b605f92425887dd46bd3201e2c4ef72"
     },
     "data/landuse_sites.csv": {
-      "checksum": "4e7d9b52e038c54fc770eb65aa21c1f1"
+      "checksum": "226501e55615b2f2b730fdb81ca4e789"
     },
     "data/landuse_tract_paths.csv": {
       "checksum": "c35850e5fb5be6dac8cb5edde8f3d1fc"
@@ -3134,7 +3134,7 @@
       "checksum": "4dc1ec43e4f997accaad48c3bd0e3145"
     },
     "data/ownership_by_site_proximity.csv": {
-      "checksum": "89a9727984b93b1f46ac3ae3869bbfac"
+      "checksum": "cc3a7a2d78112f7bebbf970df05e9142"
     },
     "data/ownership_by_tract.csv": {
       "checksum": "b501e5e6a272606b27347e2ca1bcaacc"
@@ -3158,13 +3158,13 @@
       "checksum": "4c8f266ccaaa88a8e0c354155501c951"
     },
     "data/ownership_tract_associations.csv": {
-      "checksum": "60a7e90e1d283c33838b9469feae4107"
+      "checksum": "44eb1ce34172bd0b4130e28ed462fb42"
     },
     "data/petroleum_by_status.csv": {
-      "checksum": "fad1deb318c0672a7ff7f5dca8a0a9f6"
+      "checksum": "d11089444b9c83e896aeeacb6a254063"
     },
     "data/petroleum_by_use_now.csv": {
-      "checksum": "f267bd9bf337c2623976ba2a114a03e8"
+      "checksum": "c5104fd6abd6fb29caee5bdc3620a4c7"
     },
     "data/petroleum_releases_study.csv": {
       "checksum": "9441f5fa2fe70b10226992355442628a"
@@ -3245,10 +3245,10 @@
       "checksum": "e9f9eaff7154b02367ddb554ef507322"
     },
     "data/site_context_summary.csv": {
-      "checksum": "a06cf968cdf22b440609942283315413"
+      "checksum": "edfad86dc34a08970365cd5d698f1b53"
     },
     "data/site_context.csv": {
-      "checksum": "0c10c595ec17c9e927af01083b5b41ae"
+      "checksum": "b25ad8211b2a0a6340ba5cafeebf6a6c"
     },
     "data/site_fate_denver_pre1960.csv": {
       "checksum": "17761ea9807e60d5b3a4b8c04f8fda22"
@@ -3257,10 +3257,10 @@
       "checksum": "a008c8eab599ad52235100379b024fc1"
     },
     "data/site_fate_summary.csv": {
-      "checksum": "d470ca53338caf1850140bc57c95c4b5"
+      "checksum": "ddf9e06d0892e8a6e3d420fcfa4abbec"
     },
     "data/site_fate_zoning.csv": {
-      "checksum": "2c092178a8d927e2e4e5ca21d47e096f"
+      "checksum": "8de5c596d07925592a38f2c3bd1d439d"
     },
     "data/site_firms.csv": {
       "checksum": "6aca58a6c813e7ab77204089103d9f4f"
@@ -3275,7 +3275,7 @@
       "checksum": "baf9755fc9916f5f0ff634802f89f381"
     },
     "data/sites_by_zoning_2023.csv": {
-      "checksum": "8078154306c20f61f6b5734fd73b8332"
+      "checksum": "241b36a435482ef0aa3c02dd6c593fb1"
     },
     "data/sites.csv": {
       "checksum": "e5db374c362d85b550f4662d0644bedf"
@@ -3290,7 +3290,7 @@
       "checksum": "18c665f260580615f54e0a44cb2ca098"
     },
     "data/tract_first_arrival_1965_1992.csv": {
-      "checksum": "9b1068bb9e700fc2d2607863079ff6d9"
+      "checksum": "3271b510b494799c9981cf2ef85d2423"
     },
     "data/tract_location_quotients_1940_2020.csv": {
       "checksum": "82cf8b8ff86e61c894b2edaaed204787"
@@ -3389,7 +3389,7 @@
       "checksum": "d0b9ec1145f93f03a3e6ee8243a116f7"
     },
     "data/zoning_sites_by_year.csv": {
-      "checksum": "635ac39f1e5c8ce51a1dcc08caee074f"
+      "checksum": "24b4099efb61e346ce9707ff3b8b92ac"
     },
     "data/zoning_today_categories.geojson": {
       "checksum": "85ba4a874dfebe875ec3fa568ec218d5"

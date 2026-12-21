@@ -83,7 +83,7 @@ kern <- function(px) { if (!nrow(px)) return(rep(0, nrow(U))); q <- RANN::nn2(px
   dd <- q$nn.dists; dd[q$nn.idx == 0] <- NA; rowSums(exp(-0.5 * (dd / 500)^2), na.rm = TRUE) }
 sx <- function(d) st_coordinates(st_transform(st_as_sf(d[, .(lon, lat)], coords = c("lon", "lat"), crs = 4326), UTM))
 UXY <- as.matrix(U[, .(x, y)]); hk <- kern(sx(S[radar == "Not on any list"])); kk <- kern(sx(S[radar != "Not on any list"]))
-U[, `:=`(hidden_k = hk, known_k = kk)]   # sites listed 1965-92: later exposure at the same address
+U[, `:=`(hidden_k = hk, known_k = kk)]   # sites listed 1965-2002: later exposure at the same address
 Us <- st_as_sf(U, coords = c("x", "y"), crs = UTM)
 Hh <- st_make_valid(st_transform(st_read(file.path(A, "holc_denver.geojson"), quiet = TRUE), UTM)); Hh <- Hh[Hh$grade %in% c("A", "B", "C", "D"), "grade"]
 j <- st_join(Us, Hh, join = st_within, left = TRUE); j <- j[!duplicated(j$u), ]; U[, holc := fifelse(is.na(j$grade), "ungraded", j$grade)]
@@ -134,7 +134,7 @@ CTRL <- "black + hisp + fb + fb_mex + born_co + mover + mover_m + owner + hc_q +
 EXP <- list(`Hazardous trades to 1940, kernel (per SD)` = "haz_kz", `Hazardous trade within 500 m` = "haz_500",
             `Industrial land within 250 m, 1937 (per 10 points)` = "ind10", `Placebo: commercial land within 250 m, 1937 (per 10 points)` = "com10",
             `1929 industrial district` = "zone_ind",
-            `Later (1965-92) hazardous manufacturers on no inventory, kernel (per SD)` = "hidden_kz", `Later (1965-92) manufacturers on an inventory, kernel (per SD)` = "known_kz", `HOLC grade D (vs A/B)` = c("holc_D", "holc_C", "holc_ungraded"))
+            `Later (1965-2002) hazardous manufacturers on no inventory, kernel (per SD)` = "hidden_kz", `Later (1965-2002) manufacturers on an inventory, kernel (per SD)` = "known_kz", `HOLC grade D (vs A/B)` = c("holc_D", "holc_C", "holc_ungraded"))
 fit <- function(d, rhs, term, label, model, fe) {
   if (length(unique(d[[term]])) < 2) return(NULL)
   f <- as.formula(paste("death_age ~", rhs, "+ factor(byear)", if (uniqueN(d$female) > 1) "+ female", if (fe) "+ factor(ED)"))

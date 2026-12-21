@@ -197,8 +197,8 @@ def test_holc_facility_shares_recomputed():
 
     exp = {"Hazardous trades before the map (1871-1937)": p[p.first_year <= 1937].cls,
            "Hazardous trades after the map (1938-1956)": p[(p.first_year <= 1956) & (p.last_year >= 1938)].cls,
-           "Hazardous-sector manufacturers 1965-1992 (complete editions)": s.cls,
-           "Hazardous-sector sites with no match in searched inventories (1965-1992)": s[s.radar == "Not on any list"].cls,
+           "Hazardous-sector manufacturers 1965-2002 (complete editions)": s.cls,
+           "Hazardous-sector sites with no match in searched inventories (1965-2002)": s[s.radar == "Not on any list"].cls,
            "EPA TRI facilities (today)": other("app/data/tri_facilities.csv"),
            "Cleanup / contamination sites (today)": other("app/data/cleanup_sites.csv")}
     for layer, cls in exp.items():
@@ -544,12 +544,12 @@ def common_points():
 
 
 def test_zoning_sites_by_year_recomputed():
-    """Catches wrong site counts on the two sheets in Denver (892 and 378) and wrong shares standing in an industrial district in each year."""
+    """Catches wrong site counts on the two sheets in Denver (1,131 and 378) and wrong shares standing in an industrial district in each year."""
     L = layers()
     s, p = common_points()
-    assert (len(s), len(p)) == (892, 378)
+    assert (len(s), len(p)) == (1131, 378)
     R4 = csv("data/results/zoning_over_time/zoning_sites_by_year.csv").set_index(["series", "year"])
-    for nm, q in (("Hazardous-sector manufacturers 1965-1992", s), ("Hazardous trades before 1960 (street level)", p)):
+    for nm, q in (("Hazardous-sector manufacturers 1965-2002", s), ("Hazardous trades before 1960 (street level)", p)):
         assert (R4.sites[nm] == len(q)).all()
         for y, geom, tol in (("1929", L["i29"], 0.051), ("1944", L["i44"], 0.051), ("1955", L["i55"], 0.11),
                              ("2023", cat_geom(L["2023"], ["Industrial"]), 0.6), ("today", cat_geom(L["today"], ["Industrial"]), 0.6)):
@@ -562,16 +562,16 @@ def test_zoning_sites_by_year_recomputed():
 
 
 def test_sites_off_the_common_land_are_accounted_for():
-    """Catches unexplained loss of sites between Denver (969 sites by GEOID / 380 street-level trades of the town) and the zoning tables (892 / 378)."""
+    """Catches unexplained loss of sites between Denver (1,255 sites by GEOID / 380 street-level trades of the town) and the zoning tables (1,131 / 378)."""
     L = layers()
     s, p = sites_addr(), hist_street()
     sd, pd_ = s[_denver(s)], p[p.town == "DENVER"]
-    assert (len(sd), len(pd_)) == (969, 380)
+    assert (len(sd), len(pd_)) == (1255, 380)
     cs, cp = common_points()
-    # 1965-92: every Denver site is either on both sheets (counted) or off them; none is lost at a tract boundary any more
+    # 1965-2002: every Denver site is either on both sheets (counted) or off them; none is lost at a tract boundary any more
     off_s = ~sd.intersects(L["on_sheets"])
-    assert off_s.sum() == 77 and len(cs) == len(sd) - off_s.sum() == 892
-    assert (off_s & sd.intersects(den())).sum() == 76                                    # 76 of the 77 lie inside the simplified county outline
+    assert off_s.sum() == 124 and len(cs) == len(sd) - off_s.sum() == 1131
+    assert (off_s & sd.intersects(den())).sum() == 123                                   # 123 of the 124 lie inside the simplified county outline
     assert (sd[~sd.intersects(den())].distance(den()) < 20).all()                        # sites of Denver tracts outside the simplified outline: slivers only
     # pre-1960: all 380 lie on both sheets; the 2 not counted have an Adams County GEOID (the 3 that had none get one from the full-resolution tracts since 13 Nov)
     assert (~pd_.intersects(L["on_sheets"])).sum() == 0 and set(cp.hfirm) <= set(pd_.hfirm)
@@ -583,7 +583,7 @@ def test_no_denver_site_on_both_sheets_is_lost_at_a_tract_boundary():
     """Catches sites dropped from the zoning tables only because the clip polygon has gaps or a generalised county boundary."""
     L = layers()
     R4 = csv("data/results/zoning_over_time/zoning_sites_by_year.csv").set_index(["series", "year"]).sites
-    for nm, d, n in (("Hazardous-sector manufacturers 1965-1992", sites_addr(), 1), ("Hazardous trades before 1960 (street level)", hist_street(), 0)):
+    for nm, d, n in (("Hazardous-sector manufacturers 1965-2002", sites_addr(), 1), ("Hazardous trades before 1960 (street level)", hist_street(), 0)):
         d = d[_denver(d)]
         assert (R4[nm] == d.intersects(L["on_sheets"]).sum()).all()
         assert (d.intersects(L["on_sheets"]) & ~d.intersects(L["common"])).sum() == n   # on the sheets but off the common land: 1 site (2 after the 22-edition scan review, 1 again once the 1985/86 ZIPs were read; 3 sites and 1 trade on the simplified tract outlines)
@@ -617,13 +617,15 @@ def test_sites_zoning_2023_rows_are_the_selected_sites_once_each():
     """Catches duplicated or foreign rows in sites_zoning_2023.csv and a 'where' label that disagrees with the site's county."""
     z = csv("data/results/zoning_2023/sites_zoning_2023.csv")
     s = sites_addr().set_index("site_id")
-    assert z.site_id.is_unique and z.site_id.isin(s.index).all() and len(z) == 1385
+    assert z.site_id.is_unique and z.site_id.isin(s.index).all() and len(z) == 1797
     t = tracts()
     core = t[(t.core.astype(str).str.lower() == "true") | (t.GEOID.str[:5] == "08031")]
     sa = sites_addr()
     member = sa.GEOID.isin(set(core.GEOID)).values | sa.intersects(shapely.union_all(core.geometry.values)).values   # own tract, or inside the outline
-    assert set(z.site_id) == set(sa.site_id[member])                                                               # none left unmatched
-    assert (z["where"] == "Denver County").sum() == 969
+    left = set(sa.site_id[member]) - set(z.site_id)                                                                # no polygon within 50 m
+    assert set(z.site_id) <= set(sa.site_id[member]) and left == {"S09114"}                                        # one suburban site (Commerce City, 1993)
+    assert "1 and 0 remain unmatched and are left out" in (ROOT / "data/results/zoning_2023/zoning_2023_summary.md").read_text(encoding="utf-8")
+    assert (z["where"] == "Denver County").sum() == 1255
     den_geoid = s.GEOID.reindex(z.site_id).str[:5].values == "08031"
     assert ((z["where"] == "Denver County").values == den_geoid).all()
     last = site_years()[site_years().year.isin(ED_OK)].groupby("site_id").year.max()
@@ -638,7 +640,7 @@ def test_sites_by_zoning_2023_tables_recomputed_from_site_rows():
     z = csv("data/results/zoning_2023/sites_zoning_2023.csv")
     T = csv("data/results/zoning_2023/sites_by_zoning_2023.csv")
     cats = [c for c in T.columns if c not in ("series", "where", "n")]
-    t = T[T.series == "Hazardous-sector manufacturers 1965-1992"].set_index("where")
+    t = T[T.series == "Hazardous-sector manufacturers 1965-2002"].set_index("where")
     for w, d in (("Denver County", z[z["where"] == "Denver County"]), ("Suburban study tracts", z[z["where"] != "Denver County"]), ("Study area", z)):
         assert t.n[w] == len(d)
         for c in cats:
@@ -870,7 +872,7 @@ def test_landuse_tables_add_up():
     t_ = tracts()
     study = shapely.union_all(t_[(t_.core.astype(str).str.lower() == "true") | (t_.GEOID.str[:5] == "08031")].geometry.values)
     n_study = int(sites_addr().intersects(study).sum())                                   # landuse_1937_1997.R selects by the study-area outline
-    assert n_study == 1384
+    assert n_study == 1797
     assert (m["all"] == m["on a current inventory"] + m["on no current inventory"]).all() and (m["all"] <= n_study).all() and (m["all"] >= n_study - 1).all()
     w = S[S.series.str.startswith("Hazardous-sector")].pivot(index="year", columns="status", values="pct_on_industrial_land")
     mix = (w["on a current inventory"] * m["on a current inventory"] + w["on no current inventory"] * m["on no current inventory"]) / m["all"]

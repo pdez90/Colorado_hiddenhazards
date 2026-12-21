@@ -240,8 +240,8 @@ summ <- function(d) d[, .(parcels = .N, units = sum(units), rental_units = sum(r
                           pct_rental_out_of_state = round(100 * sum(rental_units[out_of_state]) / max(1, sum(rental_units)), 1),
                           pct_rental_public = round(100 * sum(rental_units[owner_type == "Public"]) / max(1, sum(rental_units)), 1))]
 BY_HOLC <- Q[, summ(.SD), by = .(holc)][order(holc)]
-BY_SITE <- rbindlist(list(Q[near_hidden == TRUE, summ(.SD)][, area := "Within 400 m of a hidden site (1965-92, no inventory)"],
-                          Q[near_known == TRUE, summ(.SD)][, area := "Within 400 m of a known site (1965-92, on an inventory)"],
+BY_SITE <- rbindlist(list(Q[near_hidden == TRUE, summ(.SD)][, area := "Within 400 m of a hidden site (1965-2002, no inventory)"],
+                          Q[near_known == TRUE, summ(.SD)][, area := "Within 400 m of a known site (1965-2002, on an inventory)"],
                           Q[near_pre1960 == TRUE, summ(.SD)][, area := "Within 400 m of a pre-1960 hazardous trade"],
                           Q[!near_hidden & !near_known & !near_pre1960, summ(.SD)][, area := "More than 400 m from any historical site"],
                           Q[, summ(.SD)][, area := "All of Denver"])); setcolorder(BY_SITE, "area")
@@ -264,7 +264,7 @@ ass <- function(yv) { f <- as.formula(paste(yv, "~ p_black + p_hisp + p_pov + an
   data.table(outcome = yv, term = rownames(ct), estimate = round(ct[, 1], 3), se = round(ct[, 2], 3), p = signif(ct[, 4], 3), tracts = nobs(m)) }
 ASSOC <- rbindlist(lapply(c("pct_rental_owner_20plus", "pct_rental_owner_100plus", "pct_rental_company", "pct_rental_out_of_state"), ass))
 ASSOC[, term := c(p_black = "Black residents (per point of %)", p_hisp = "Hispanic residents (per point of %)", p_pov = "Poverty rate (per point of %)",
-                  any_hidden = "Tract has a hidden 1965-92 site", any_known = "Tract has a known 1965-92 site")[term]]
+                  any_hidden = "Tract has a hidden 1965-2002 site", any_known = "Tract has a known 1965-2002 site")[term]]
 # ---------------------------------------------------------------- where landlords live (Preis 2024; Hochstenbach 2022)
 # From the owner's mailing ZIP: on the property, elsewhere in Denver, the metro (ZIP centre within 40 km of downtown), elsewhere in
 # Colorado, another state. Distance from the property's ZIP centre to the mailing ZIP centre, and the two ZIPs' median household income

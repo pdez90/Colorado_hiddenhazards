@@ -111,7 +111,7 @@ S <- fread(file.path(A, "sites.csv"), colClasses = c(GEOID = "character"))[fe_ha
 S <- S[site_id %in% fread(file.path(A, "site_years.csv"))[year %in% ED_OK, site_id]]
 Hs <- fread(file.path(A, "historical_sites.csv"), colClasses = c(GEOID = "character"))[fe_hazard %in% c(TRUE, "True") & precision != "town" & !is.na(lat)]
 pts <- function(d, lab) { p <- st_transform(st_as_sf(d, coords = c("lon", "lat"), crs = 4326), UTM); p <- p[substr(p$GEOID, 1, 5) == "08031" & lengths(st_intersects(p, SHEET)) > 0, ]; p$series <- lab; p[, "series"] }   # Denver by the site's own tract (GEOID), on both sheets: the simplified county outline has slivers along streets
-SP <- rbind(pts(S, "Hazardous-sector manufacturers 1965-1992"), pts(Hs, "Hazardous trades before 1960 (street level)"))
+SP <- rbind(pts(S, "Hazardous-sector manufacturers 1965-2002"), pts(Hs, "Hazardous trades before 1960 (street level)"))
 zon_at <- function(z) { j <- st_join(SP[, "series"], z[, "cat"], left = TRUE); j <- j[!duplicated(attr(j, "row.names") %/% 1), ]; j$cat }
 R4 <- rbindlist(lapply(list(list(Z29, "1929"), list(Z44, "1944"), list(Z55, "1955"), list(Z23, "2023"), list(ZT, "today")), function(x) {
   k <- st_intersects(SP, x[[1]]); cat <- vapply(k, function(i) if (length(i)) x[[1]]$cat[i[1]] else NA_character_, "")

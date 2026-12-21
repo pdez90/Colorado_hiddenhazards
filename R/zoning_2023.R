@@ -14,7 +14,7 @@
 # Study area as everywhere: the City and County of Denver plus the 147 2010 tracts whose centroid lies within 10 km of downtown.
 #   1. the study area's land by category;
 #   2. the 1929 Commercial, Industrial A and Industrial B districts (R/zoning_1925.R) by 2023 category;
-#   3. hazardous-sector sites (1965-1992 complete editions, street-located) and street-level pre-1960 hazardous trades by 2023 category,
+#   3. hazardous-sector sites (1965-2002 complete editions, street-located) and street-level pre-1960 hazardous trades by 2023 category,
 #      for Denver County and for the suburban study tracts, and by the decade the site was last listed (a site on unzoned street
 #      right-of-way takes the nearest polygon within 50 m; the number left unmatched is printed and stated in the summary);
 #   4. the 147 tracts: 2023 share of land in each category, and 2020 composition (population-weighted) by industrial share.
@@ -74,9 +74,9 @@ locate <- function(d, id, label) { p <- st_transform(st_as_sf(d, coords = c("lon
               sum(r$match == "inside polygon"), sum(grepl("^nearest", r$match)), NEAR_M, sum(r$match == "unmatched")))
   print(r[, .N, by = .(where, match)][order(where, match)])
   MATCH[[id]] <<- c(n_area = nrow(r), near = sum(grepl("^nearest", r$match)), unmatched = sum(r$match == "unmatched")); r[match != "unmatched"] }
-SS <- locate(S, "site_id", "Hazardous-sector manufacturers 1965-1992"); HH <- locate(H, "hfirm", "Hazardous trades before 1960 (street level)")
+SS <- locate(S, "site_id", "Hazardous-sector manufacturers 1965-2002"); HH <- locate(H, "hfirm", "Hazardous trades before 1960 (street level)")
 fwrite(SS[, .(site_id, address, city, first_year, last_listed, fe_sectors, radar, where, jurisd, Local_zon, GenZone2, zone2023, match)], file.path(O, "sites_zoning_2023.csv"))
-SS[, series := "Hazardous-sector manufacturers 1965-1992"]; HH[, series := "Hazardous trades before 1960 (street level)"]
+SS[, series := "Hazardous-sector manufacturers 1965-2002"]; HH[, series := "Hazardous trades before 1960 (street level)"]
 B <- rbind(SS[, .(series, where, zone2023)], HH[, .(series, where, zone2023)])
 R3 <- rbind(pct_tab(B, c("series", "where")), pct_tab(B[, where := "Study area"], c("series", "where")))[n >= 20][order(series, where)]
 fwrite(R3, file.path(O, "sites_by_zoning_2023.csv"))
@@ -106,7 +106,7 @@ writeLines(c("# Zoning today (2023) in the Denver study area", "",
   "Source: Denver-metro zoning, 3 Oct 2023, compiled by C. Makarewicz (CU Denver) for the National Zoning Atlas.", "",
   "## Land by 2023 category", md(R1), "", "## The 1929 districts in 2023 (% of each 1929 district's area)", md(R2), "",
   "## Hazardous sites by 2023 zoning (% of sites)",
-  sprintf("Sites in the study area that fall in no 2023 polygon (mostly suburban street geocodes on unzoned right-of-way) take the nearest polygon within %d m: %d of %d 1965-92 sites and %d of %d pre-1960 trades; %d and %d remain unmatched and are left out.",
-          NEAR_M, MATCH$site_id[["near"]], MATCH$site_id[["n_area"]], MATCH$hfirm[["near"]], MATCH$hfirm[["n_area"]], MATCH$site_id[["unmatched"]], MATCH$hfirm[["unmatched"]]), "", md(R3), "", "## 1965-92 sites by the decade last listed", md(R3b), "",
+  sprintf("Sites in the study area that fall in no 2023 polygon (mostly suburban street geocodes on unzoned right-of-way) take the nearest polygon within %d m: %d of %d 1965-2002 sites and %d of %d pre-1960 trades; %d and %d remain unmatched and are left out.",
+          NEAR_M, MATCH$site_id[["near"]], MATCH$site_id[["n_area"]], MATCH$hfirm[["near"]], MATCH$hfirm[["n_area"]], MATCH$site_id[["unmatched"]], MATCH$hfirm[["unmatched"]]), "", md(R3), "", "## 1965-2002 sites by the decade last listed", md(R3b), "",
   "## 2020 composition by the tract's 2023 industrial share (population-weighted means)", md(R4)), file.path(O, "zoning_2023_summary.md"))
 print(R1); print(R2); print(R3); print(R3b); print(R4)

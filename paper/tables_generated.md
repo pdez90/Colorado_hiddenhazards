@@ -108,8 +108,8 @@
 | grid cells, no trade | 1910–1920 | 273 | 2.20 | 17.4 | 38.9 | +0.36 | +0.28 | +1.63 |
 | grid cells, first trade arrives | 1930–1940 | 13 | 1.69 | 13.0 | 27.0 | −0.72 | +5.27 | −6.43 |
 | grid cells, no trade | 1930–1940 | 253 | 3.43 | 11.0 | 47.2 | +0.17 | +2.74 | −8.09 |
-| tracts, first hazardous manufacturer listed 1973–80 | 1970–1990 | 32 | 4.66 | — | 58.0 | +1.92 | +9.54 | −4.97 |
-| tracts, none listed 1965–92 | 1970–1990 | 20 | 13.58 | — | 53.8 | +2.56 | +4.25 | −4.36 |
+| tracts, first hazardous manufacturer listed 1971–80 | 1970–1990 | 32 | 4.66 | — | 58.0 | +1.92 | +9.54 | −4.97 |
+| tracts, none listed 1965–2002 | 1970–1990 | 20 | 13.58 | — | 53.8 | +2.56 | +4.25 | −4.36 |
 | tracts, listed 1965–70 | 1970–1990 | 75 | 7.63 | — | 53.2 | +0.55 | +8.33 | −4.15 |
 
 <!-- table: s4_tract_lq ; source: data/results/descriptive/tract_location_quotients_1940_2020.csv -->
@@ -169,7 +169,7 @@
 | land within 250 m of such a freeway (%) | 0.0 | 1.8 | 4.7 | 17.2 |
 
 <!-- table: s6_parcel_use ; source: data/results/site_fate/site_fate_denver.csv; data/results/site_fate/site_fate_denver_pre1960.csv -->
-| current parcel use | manufacturers' directory sites 1965–1992 (n = 1,255 matched) | business-directory hazardous trades 1891–1956 (n = 380 matched) |
+| current parcel use | manufacturers' directory sites 1965–2002 (n = 1,255 matched) | business-directory hazardous trades 1891–1956 (n = 380 matched) |
 | --- | --- | --- |
 | Industrial / utility | 54.3% | 9.5% |
 | Commercial / office | 25.9% | 61.1% |
@@ -187,10 +187,11 @@
 | 1960s | 57 | 19.3% | 36.8% | 28.1% | 12.3% | 3.5% |
 | 1970s | 181 | 29.8% | 32.6% | 26.5% | 6.6% | 4.4% |
 | 1980s | 226 | 48.2% | 28.8% | 16.4% | 2.7% | 4.0% |
-| 1990s (listed in 1990 or 1992) | 360 | 58.1% | 26.1% | 11.1% | 3.1% | 1.7% |
+| 1990s (last listed 1990, 1992, 1993 or 1999) | 360 | 58.1% | 26.1% | 11.1% | 3.1% | 1.7% |
+| still listed in 2002 | 431 | 69.1% | 20.0% | 6.5% | 2.3% | 2.1% |
 
 <!-- table: s6_zoning_2023 ; source: data/results/zoning_2023/zoning_1929_to_2023.csv; data/results/zoning_2023/sites_by_zoning_2023.csv -->
-| 2023 zoning | 1929 Industrial A land (24.8 km²) | 1929 Industrial B land (3.8 km²) | 1965–92 sites, Denver County (n = 1,255) | 1965–92 sites, suburban study tracts (n = 542) | pre-1960 trades, Denver County (n = 378) |
+| 2023 zoning | 1929 Industrial A land (24.8 km²) | 1929 Industrial B land (3.8 km²) | 1965–2002 sites, Denver County (n = 1,255) | 1965–2002 sites, suburban study tracts (n = 542) | pre-1960 trades, Denver County (n = 378) |
 | --- | --- | --- | --- | --- | --- |
 | Industrial, housing not allowed | 51.2% | 61.0% | 43.1% | 66.8% | 4.8% |
 | Industrial mixed use, housing allowed (Denver I-MX) | 12.1% | 2.2% | 15.3% | 0.0% | 8.7% |
@@ -205,7 +206,7 @@
 | land mapped in 1929 and 1944 (203 km²) | 14.0% | 13.8% | 16.1% | 10.5% | 10.3% |
 | HOLC D land (25.4 km²) | 16.2% | 16.0% | 21.3% | 12.4% | 12.3% |
 | HOLC A, B and C land (54.1 km²) | 0.3–1.8% | 0.3–1.8% | 0–0.1% | 0% | 0% |
-| hazardous-sector sites 1965–92 (n = 1,131) | 45.7% | 44.5% | 59.3% | 39.1% | 38.6% |
+| hazardous-sector sites 1965–2002 (n = 1,131) | 45.7% | 44.5% | 59.3% | 39.1% | 38.6% |
 | hazardous trades before 1960 (n = 378) | 19.3% | 18.8% | 46.8% | 4.8% | 4.8% |
 
 <!-- table: s6_rezoned_tracts ; source: data/results/zoning_over_time/zoning_tract_paths.csv -->
@@ -240,8 +241,8 @@
 | hazardous trades listed by 1940, kernel (per SD) | −0.03 (−0.31 to 0.26) | 0.16 (−0.11 to 0.43) | −0.06 (−0.20 to 0.09) | −0.01 (−0.14 to 0.13) |
 | placebo: commercial land within 250 m, 1937 (per 10 points) | −0.01 (−0.11 to 0.09) | 0.09 (−0.02 to 0.19) | −0.02 (−0.06 to 0.02) | 0.00 (−0.04 to 0.04) |
 | HOLC grade D (vs A or B) | −1.29 (−2.01 to −0.58) | −0.16 (−1.14 to 0.82) | −0.46 (−0.75 to −0.17) | −0.26 (−0.64 to 0.11) |
-| 1965–92 sites on no inventory, kernel (per SD) | −0.29 (−0.64 to 0.05) | 0.01 (−0.36 to 0.39) | −0.12 (−0.22 to −0.02) | −0.05 (−0.16 to 0.06) |
-| 1965–92 sites on an inventory, kernel (per SD) | −0.49 (−0.81 to −0.17) | −0.19 (−0.57 to 0.20) | −0.10 (−0.20 to −0.01) | 0.00 (−0.12 to 0.12) |
+| 1965–2002 sites on no inventory, kernel (per SD) | −0.29 (−0.64 to 0.05) | 0.01 (−0.36 to 0.39) | −0.12 (−0.22 to −0.02) | −0.05 (−0.16 to 0.06) |
+| 1965–2002 sites on an inventory, kernel (per SD) | −0.49 (−0.81 to −0.17) | −0.19 (−0.57 to 0.20) | −0.10 (−0.20 to −0.01) | 0.00 (−0.12 to 0.12) |
 
 <!-- table: s7_enlistment_table23 ; source: data/results/censoc/enlistment_models.csv -->
 | exposure at the 1940 address | years of schooling | height (inches) | weight (pounds) | years of schooling, boys aged 13–17 in 1940 |

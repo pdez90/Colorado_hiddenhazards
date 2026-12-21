@@ -107,7 +107,7 @@ _S = pd.read_csv(A + 'app/data/sites.csv', dtype={'GEOID': str}); _S = _S[_S.fe_
 sites_co = len(_S); sites_denver = int((_S.GEOID.fillna('').str[:5] == '08031').sum()); hidden = int((_S.radar == 'Not on any list').sum())
 _SA = pd.read_csv(A + 'data/full_inventory/sites.csv'); sites_all_editions = int((_SA.fe_hazard == True).sum())
 chk(sites_all_editions >= sites_co and n_list_all >= n_list_complete, 'all-editions inventory holds the complete editions')
-sf = pd.read_csv(R + 'site_fate/site_fate_denver.csv'); chk(len(sf) == sites_denver, 'Denver 1965-92 sites')
+sf = pd.read_csv(R + 'site_fate/site_fate_denver.csv'); chk(len(sf) == sites_denver, 'Denver 1965-2002 sites')
 ks = pd.read_csv(R + 'known_hidden/sensitivity_counts.csv'); ks = ks[ks.rule == 'published'].set_index('sites')
 kh_all, kh_den = ks.loc['F&E hazardous-sector sites (headline)'], ks.loc['F&E sites in the City and County of Denver']
 chk((int(kh_all.n_sites), int(kh_all.n_hidden), int(kh_den.n_sites)) == (sites_co, hidden, sites_denver), 'known_hidden counts')
@@ -244,11 +244,11 @@ H("S4. Parcel matching, regulatory status and the archival check")
 # Hidden share: counted from the site inventory above (checked there against the known/hidden tables).
 # Typed: the 40 m parcel radius and the inventory radii (method parameters, manuscript §2 Instruments).
 pre = pd.read_csv(R + 'site_fate/site_fate_denver_pre1960.csv')
-chk(sf.SCHEDNUM.notna().all() and (sf.parcel_dist_m <= 40).all(), 'all 1965-92 sites matched within 40 m')
+chk(sf.SCHEDNUM.notna().all() and (sf.parcel_dist_m <= 40).all(), 'all 1965-2002 sites matched within 40 m')
 chk(len(pre) == len(h_den) and set(pre.hfirm.dropna()) <= set(h_den.hfirm), 'pre-1960 parcel matches: one row per Denver street-level F&E trade')
 med = sf.parcel_dist_m.median()
 pm = pd.read_csv(R + 'site_fate/site_fate_parcel_match.csv'); ag = pm[pm.parcel_match.str.startswith('agreement')].set_index('series').pct
-SER_M, SER_P = "Manufacturers' directory sites 1965-1992", 'Business-directory hazardous trades 1891-1956'
+SER_M, SER_P = "Manufacturers' directory sites 1965-2002", 'Business-directory hazardous trades 1891-1956'
 ag_mfg = ag[SER_M]; ag_pre = ag[SER_P]
 for ser, d_, a_ in [(SER_M, sf, ag_mfg), (SER_P, pre, ag_pre)]:        # the stage counts add up to the sites, and the agreement rate is the same-address stage over the numbered addresses
     st = pm[(pm.series == ser) & ~pm.parcel_match.str.startswith('agreement')].set_index('parcel_match').n
@@ -256,7 +256,7 @@ for ser, d_, a_ in [(SER_M, sf, ag_mfg), (SER_P, pre, ag_pre)]:        # the sta
     n_num = int(pm[(pm.series == ser) & pm.parcel_match.str.startswith('agreement')].n.iloc[0]); chk(abs(100 * st['same address'] / n_num - a_) < 0.06, 'situs agreement ' + ser)
 t = old[12]['text']
 t = rep(t, "Each geocoded Denver site was matched to the nearest City and County of Denver assessor parcel within 40 m (1,256 of 1,258 distinct coordinates; median distance 10 m).",
-              f"Each geocoded Denver site was matched to the City and County of Denver assessor parcel within 40 m whose situs address matches the directory address, else the parcel on the same street and side with the nearest house number (fewer than 100 numbers away), else the nearest parcel on the same street, else the nearest parcel. All {len(sf):,} manufacturers' sites of 1965–92 and {('all ' + str(len(pre))) if pre.SCHEDNUM.notna().all() else (str(int(pre.SCHEDNUM.notna().sum())) + ' of the ' + str(len(pre)))} pre-1960 street-located trades have a parcel within 40 m; the median distance is {med:.0f} m, and the situs address matches the directory address outright for {ag_mfg:.0f}% of the manufacturers' sites and {ag_pre:.0f}% of the pre-1960 trades.")
+              f"Each geocoded Denver site was matched to the City and County of Denver assessor parcel within 40 m whose situs address matches the directory address, else the parcel on the same street and side with the nearest house number (fewer than 100 numbers away), else the nearest parcel on the same street, else the nearest parcel. All {len(sf):,} manufacturers' sites of 1965–2002 and {('all ' + str(len(pre))) if pre.SCHEDNUM.notna().all() else (str(int(pre.SCHEDNUM.notna().sum())) + ' of the ' + str(len(pre)))} pre-1960 street-located trades have a parcel within 40 m; the median distance is {med:.0f} m, and the situs address matches the directory address outright for {ag_mfg:.0f}% of the manufacturers' sites and {ag_pre:.0f}% of the pre-1960 trades.")
 t = rep(t, "Regulatory status was assigned from EPA's Facility Registry Service, TRI, SEMS and RCRA and from Colorado's voluntary-cleanup and environmental-covenant registers by location (40–75 m), address or name; a geocoding error",
               f"Regulatory status was assigned from EPA's Facility Registry Service, TRI, SEMS, ACRES brownfields and RCRA (handlers and corrective action) and from Colorado's cleanup, Superfund, brownfield, voluntary-cleanup, UMTRA, solid-waste and environmental-covenant registers, matched by location (40–100 m by inventory, grown by the site's spread up to 250 m), by a record at the same address (street type and unit ignored) or by name; under this rule {hidden:,} of the {sites_co:,} Colorado sites ({100 * hidden / sites_co:.0f}%) match no record. A geocoding error")
 P(t)
@@ -268,7 +268,7 @@ nr = res[res.radar == 'Not on any list']; n_nr = len(nr); nr_before = int((nr.ye
 fs = pd.read_csv(R + 'site_fate/site_fate_summary.csv')
 chk(n_res == int(fs[(fs.series == SER_M) & (fs.use_now == 'Residential')].n.sum()) and before + later + nodate == n_res and int(fs[fs.series == SER_M].n.sum()) == len(sf), f'residential counts {(n_res, before, later, nodate, n_nr, nr_before)}')
 chk(2 * before > n_res and 2 * nr_before > n_nr and 0 < n_nr <= n_res, f'"most residential sites" no longer holds {(n_res, before, n_nr, nr_before)}')
-P(f"For {before} of the {n_res} residential sites of 1965–92 the present building was built in or before the site's last listing year; {later} were built later and {nodate} have no date. Most residential sites are therefore small firms in or beside dwellings, or geocodes that fell on a neighbouring dwelling, rather than conversions. Of the {n_nr} residential sites with no record in the searched inventories, {nr_before} are of this kind.")
+P(f"For {before} of the {n_res} residential sites of 1965–2002 the present building was built in or before the site's last listing year; {later} were built later and {nodate} have no date. Most residential sites are therefore small firms in or beside dwellings, or geocodes that fell on a neighbouring dwelling, rather than conversions. Of the {n_nr} residential sites with no record in the searched inventories, {nr_before} are of this kind.")
 sb = pd.read_csv(R + 'site_fate/archival_check_sanborn_1887_1904.csv'); sbv = sb.matches_geocode.value_counts()
 chk(set(sbv.index) == {'yes', 'partial', 'no', 'inconclusive'} and int(sbv.sum()) == len(sb) and sb.sanborn_sheet.str.startswith('1890').all(), 'Sanborn check rows')
 # a checked trade whose firm number is blank is no longer in the reviewed street-level layer (the check file is re-keyed to the layer)

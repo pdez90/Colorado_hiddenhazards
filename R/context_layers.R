@@ -15,7 +15,7 @@
 #   5. Superfund operable units in the study area (incl. Vasquez Boulevard/I-70 residential soils) and CDPHE's modelled childhood
 #      lead-risk decile by tract.
 #   6. Health today by tract: CDC PLACES (2024 release) and life expectancy 2010-15 (USALEEP), compared across tracts by their industrial
-#      history (1965-92 known and hidden sites, pre-1960 hazardous trades, industrial land in 1937).
+#      history (1965-2002 known and hidden sites, pre-1960 hazardous trades, industrial land in 1937).
 #   8-10. Sanborn volume extents and a digitising worklist; Vasquez Blvd/I-70 soil results by neighbourhood (ROD 2003); urban-renewal
 #      case studies (area-weighted census composition inside each project, 1940-1990).
 #   7. Sanborn fire-insurance map links for every street-level pre-1960 site (the nearest digitised Library of Congress edition, 1887-1904;
@@ -37,7 +37,7 @@ grade_of <- function(s) { w <- st_within(s, HOLC); vapply(w, function(i) if (len
 S <- fread(file.path(A, "sites.csv"))[fe_hazard %in% c(TRUE, "True") & geo_level %in% c("address", "address_approx") & !is.na(lat) & !is.na(lon)]
 SF <- fread("data/results/site_fate/site_fate_denver.csv")[, .(site_id, use_now)]
 S <- merge(S, SF, by = "site_id", all.x = TRUE)
-S <- S[, .(id = site_id, series = "Hazardous-sector manufacturers 1965-1992", status = fifelse(radar == "Not on any list", "on no current inventory", "on a current inventory"),
+S <- S[, .(id = site_id, series = "Hazardous-sector manufacturers 1965-2002", status = fifelse(radar == "Not on any list", "on no current inventory", "on a current inventory"),
            name = hazard_firms, address, first_year, last_year, use_now, lat, lon)]
 H <- fread(file.path(A, "historical_sites.csv"))[fe_hazard %in% c(TRUE, "True") & precision != "town" & !is.na(lat) & town == "DENVER"]
 HF <- fread("data/results/site_fate/site_fate_denver_pre1960.csv")[, .(hfirm, use_now)]
