@@ -1419,9 +1419,9 @@
 
 - id: paper_address_only_name_check
   file: paper/Before_and_After_the_Map_manuscript.md
-  text: "about 549 sites are matched only by address, to a record whose name shares no informative word with any firm listed there, but most of them also have a differently named record within the radius, and counting the roughly 100 that do not as unmatched would raise the 31.9% to about 35%"
+  text: "about 730 sites are matched only by address, to a record whose name shares no informative word with any firm listed there, but most of them also have a differently named record within the radius, and counting the roughly 160 that do not as unmatched would raise the 35.7% to about 39%"
   check: "(lambda r: [r.no_shared_token, r.newly_hidden_published_rule, round(100 * r.hidden_now / r.fe_hazard_sites, 1), r.hidden_published_pct])(load('data/results/known_hidden/address_only_name_check.csv').iloc[0])"
-  expect: [549, 100, 31.9, 35]
+  expect: [730, 160, 35.7, 39]
   tol: [5, 10, 0.05, 0.5]
 
 - id: paper_zoning_1944_1955_change
@@ -1446,9 +1446,9 @@
 # archival follow-up worklist (R/archival_followup.R) against the manuscript's Section 6 sentence
 - id: paper_archival_followup_counts
   file: paper/Before_and_After_the_Map_manuscript.md
-  text: "The 75 later sites now in residential (66), civic (5) or park (4) use that match no inventory record, and the 77 pre-1960 trade sites now residential"
+  text: "The 114 later sites now in residential (99), civic (8) or park (7) use that match no inventory record, and the 77 pre-1960 trade sites now residential"
   check: "(lambda w: [(w.series == 'manufacturers 1965-2002').sum(), ((w.series == 'manufacturers 1965-2002') & (w.use_now == 'Residential')).sum(), ((w.series == 'manufacturers 1965-2002') & (w.use_now == 'Civic / school / health')).sum(), ((w.series == 'manufacturers 1965-2002') & (w.use_now == 'Park / open space')).sum(), (w.series == 'business directory 1891-1956').sum()])(load('data/results/site_fate/archival_followup_hidden_conversions.csv'))"
-  expect: [75, 66, 5, 4, 77]
+  expect: [114, 99, 8, 7, 77]
 
 - id: readme_town_review_counts
   file: README.md
@@ -1577,21 +1577,21 @@
 
 - id: paper_scan_review_counts
   file: paper/Before_and_After_the_Map_manuscript.md
-  text: "(10,586 on 1,191 pages) was read against the page image following a written protocol, and the name, street or town was corrected where it had been misread (2,494 listings); 260 listings judged not to be hazardous-sector works were set aside"
+  text: "(24,192 on 2,182 pages: 10,586 in the thirteen editions reviewed in November 2026 and 13,606 in the nine editions added in December 2026) was read against the page image following a written protocol, and the name, street or town was corrected where it had been misread (7,388 listings); 792 listings judged not to be hazardous-sector works were set aside"
   check: "(lambda d: [len(d), d.groupby(['vol', 'page']).ngroups, (d.verdict == 'fix').sum(), (d.hazardous == 'no').sum()])(load('data/raw/dcm_scan_review.csv', as_str=True))"
-  expect: [10586, 1191, 2494, 260]
+  expect: [24192, 2182, 7388, 792]
 
 - id: paper_scan_review_blind_check
   file: paper/Before_and_After_the_Map_manuscript.md
-  text: "a blind second reading of 150 listings agreed with the first on the hazardous verdict and the printed codes in all 150"
+  text: "A blind second reading of 150 listings of the first review agreed with the first on the hazardous verdict and the printed codes in all 150"
   check: "(lambda c: [len(c), (c.hazardous_check == c.hazardous_review).sum(), sum(set(a.split(';')) == set(b.split(';')) for a, b in zip(c.sic_printed_check.fillna(''), c.sic_printed_review.fillna('')))])(load('data/results/scan_review_check_2026-11-14.csv', as_str=True))"
   expect: [150, 150, 150]
 
 - id: paper_residential_sites_building_age
   file: paper/Before_and_After_the_Map_manuscript.md
-  text: "For 73 of the 118 residential sites of 1965–92 the present building was built in or before the site's last listing year (36 were built later; 9 have no date)"
+  text: "For 107 of the 169 residential sites of 1965–2002 the present building was built in or before the site's last listing year (43 were built later; 19 have no date)"
   check: "(lambda r: (lambda yb: [(yb <= r.last_year).sum(), len(r), (yb > r.last_year).sum(), yb.isna().sum()])(r.year_built.apply(lambda v: float(v) if v == v and str(v).strip() != '' else float('nan'))))((lambda d: d[d.use_now == 'Residential'])(load('data/results/site_fate/site_fate_denver.csv')))"
-  expect: [73, 118, 36, 9]
+  expect: [107, 169, 43, 19]
 
 - id: readme_addresspoints_far_sites
   file: README.md
