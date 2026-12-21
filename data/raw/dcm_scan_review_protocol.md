@@ -65,3 +65,22 @@ unchanged; the key is the same (volume, page, and the name and street as read be
   the images by a second reviewer; the three disagreements replace the first reading.
 - A blind re-check of 150 of these listings by reviewers who did not do the first pass is in
   data/results/scan_review_check_2026-12-16.csv.
+
+## 21 December 2026: the printed ZIP of the 1985 and 1986 listings
+
+The 1985 and 1986 editions are placed by their ZIP (geo_prep.city_for: the ZIP's town wins over the town heading), and the
+OCR'd ZIP was often missing or wrong, so the review of 16 December left city_fix empty there. Every reviewed 1985 and 1986
+listing that is a listing (3,069: 1,349 and 1,720) was read again on the page images for one thing: the ZIP printed on the
+firm's own address line (the line with the street; with no street, the first address line under the name), never the ZIP of
+the mailing or P O box line, of a parent firm's line or of another entry.
+
+- Recorded in data/raw/dcm_scan_review_zip.csv: one row per row of dcm_scan_review.csv it extends, with that row's key (vol,
+  page, name and street as parsed; under a shared key, the same order), and zip_printed, zip_status (printed / none /
+  not_found) and a note. The rows of dcm_scan_review.csv are unchanged.
+- consolidate.apply_scan_review applies it: printed sets the ZIP; none clears it (the listing is then placed by its street and
+  town heading); not_found leaves the parsed ZIP. A row that extends no review row stops the run.
+- Result: 3,066 printed (1985: 789 as parsed, 428 where the OCR gave none, 129 different; 1986: 1,396, 158, 166), 1 with no ZIP
+  on its address line, 2 not found. The usual errors: a missing ZIP, one digit misread (80204 as 80206 or 80208, 80301 as
+  80302), and the ZIP of another line (mailing line, a parent firm's out-of-state address).
+- A blind re-check of 100 readings (50 per edition) by reviewers who did not do the first pass is in
+  data/results/scan_review_zip_check_2026-12-21.csv.

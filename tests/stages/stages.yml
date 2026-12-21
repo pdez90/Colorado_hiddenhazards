@@ -673,12 +673,16 @@ unscripted:
   why: independent reader sample of 120 rows of the no-town review
 - path: data/raw/dcm_scan_review.csv
   why: hand review of all hazardous-sector 1961-2002 listings against the page images (10,586 of the first thirteen editions, 14 Nov 2026; 13,606 of the nine editions added 16 Dec 2026; protocol data/raw/dcm_scan_review_protocol.md); read by pipeline/consolidate.py, written by no script
+- path: data/raw/dcm_scan_review_zip.csv
+  why: the ZIP printed on the firm's own address line, read on the page images for the 3,069 reviewed 1985 and 1986 hazardous-sector listings (21 Dec 2026); one row per row of data/raw/dcm_scan_review.csv it extends, same key; read by pipeline/consolidate.py, written by no script
 - path: data/raw/dcm_scan_review_protocol.md
   why: reviewer protocol for data/raw/dcm_scan_review.csv
 - path: data/results/scan_review_check_2026-11-14.csv
   why: blind second reading of 150 listings (30 judged not hazardous, 30 from 1990, 90 at random) against the page images, beside the first review
 - path: data/results/scan_review_check_2026-12-16.csv
   why: blind second reading of 150 listings of the nine editions added 16 Dec 2026 (15 per edition at random and 15 judged not hazardous, seed 20261216) against the page images, beside the first review
+- path: data/results/scan_review_zip_check_2026-12-21.csv
+  why: blind second reading of 100 of the 1985 and 1986 ZIP readings (50 per edition at random, seed 20261221) against the page images, beside the first reading
 - path: data/results/scan_check_2026-11-13.csv
   why: random sample (pipeline/scan_check_sample.py, seed 20261113) of 30 pre-1960 street-level and 30 1961-2002 hazardous-sector sites, read by eye against the page images
 - path: data/historical/placement_check_2026-11-03.csv

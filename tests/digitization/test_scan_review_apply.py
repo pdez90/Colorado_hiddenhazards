@@ -44,3 +44,30 @@ def test_fields_named_by_the_review_are_replaced_and_nothing_else(tmp_path):
 def test_missing_review_file_changes_nothing(tmp_path):
     a = _df(); b = C.apply_scan_review(_df(), str(tmp_path / 'none.csv'))
     assert a.equals(b.drop(columns='name_parsed')) and (b.name_parsed == b['name']).all()      # only the as-parsed copy of the name is added
+
+
+def test_zip_reread_sets_the_printed_zip_clears_a_zip_not_printed_and_keeps_the_rest(tmp_path):
+    """The ZIP re-read of 1985/1986 (data/raw/dcm_scan_review_zip.csv, 21 Dec 2026) extends review rows by key and order: 'printed'
+    replaces the parsed ZIP, 'none' clears it (placed by street and town heading), 'not_found' keeps it; rows of other editions
+    and listings without a ZIP row are unchanged."""
+    df = pd.DataFrame(dict(vol=['DCM_1985'] * 4 + ['DCM_1971'], page=[6] * 4 + [3],
+                           name=['A CO', 'B CO', 'B CO', 'C CO', 'D CO'], street=['1 MAIN', '2 ELM', '2 ELM', '3 OAK', '4 PINE'],
+                           city_ctx=['DENVER'] * 5, zip=['80333', '', '80216', '81075', '80022'],
+                           sic=[['3441']] * 5, sic_desc=[[]] * 5, sic_source=['directory'] * 5))
+    R = pd.DataFrame([dict(year=y, vol=v, page=p, name=n, street=s, verdict='ok', name_fix='', street_fix='', city_fix='',
+                           sic_printed='3441', hazardous='yes', note='')
+                      for y, v, p, n, s in [('1985', 'DCM_1985', '6', 'A CO', '1 MAIN'), ('1985', 'DCM_1985', '6', 'B CO', '2 ELM'),
+                                            ('1985', 'DCM_1985', '6', 'B CO', '2 ELM'), ('1985', 'DCM_1985', '6', 'C CO', '3 OAK'),
+                                            ('1971', 'DCM_1971', '3', 'D CO', '4 PINE')]])
+    f = tmp_path / 'rev.csv'; R.to_csv(f, index=False)
+    Z = pd.DataFrame([dict(year='1985', vol='DCM_1985', page='6', name=n, street=s, zip_printed=z, zip_status=st, note='x')
+                      for n, s, z, st in [('A CO', '1 MAIN', '80033', 'printed'), ('B CO', '2 ELM', '80204', 'printed'),
+                                          ('B CO', '2 ELM', '', 'none'), ('C CO', '3 OAK', '', 'not_found')]])
+    Z.to_csv(tmp_path / 'rev_zip.csv', index=False)
+    d = C.apply_scan_review(df, str(f))
+    assert list(d.zip) == ['80033', '80204', '', '81075', '80022']
+    Z.iloc[:1].assign(name='NO SUCH CO').to_csv(tmp_path / 'rev_zip.csv', index=False)     # a ZIP row that extends no review row
+    try:
+        C.apply_scan_review(df.copy(), str(f)); raise AssertionError('orphan ZIP row accepted')
+    except AssertionError as e:
+        assert 'extend no row' in str(e)

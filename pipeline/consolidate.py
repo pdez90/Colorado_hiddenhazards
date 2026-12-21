@@ -283,13 +283,32 @@ def drop_bad_hazard(df, TITLE):
     return df
 
 SCAN_REVIEW = 'data/raw/dcm_scan_review.csv'
+# the ZIP printed on the firm's own address line, re-read on the page images for the 1985 and 1986 listings (21 Dec 2026): one row
+# per row of the review file it extends, same key (vol, page, name, street as parsed) and, under a shared key, the same order
+ZIP_REVIEW = SCAN_REVIEW[:-4] + '_zip.csv'     # data/raw/dcm_scan_review_zip.csv
+
+def attach_zip_review(R, path=ZIP_REVIEW):
+    """Add zip_printed / zip_status to the review rows R from the ZIP re-read (status printed: the ZIP as printed; none: no ZIP
+    on the address line; not_found: entry not found, parsed ZIP kept). Every row of the ZIP file must extend one review row."""
+    R['zip_printed'], R['zip_status'] = '', ''
+    if not os.path.exists(path): return R
+    Z = pd.read_csv(path, dtype=str, keep_default_na=False)
+    q = collections.defaultdict(list)
+    for _, z in Z.iterrows(): q[(z.vol, str(int(float(z.page))), z['name'], z.street)].append(z)
+    for j, r in R.iterrows():
+        k = (r.vol, str(int(float(r.page))), r['name'], r.street)
+        if q.get(k): z = q[k].pop(0); R.at[j, 'zip_printed'] = z.zip_printed; R.at[j, 'zip_status'] = z.zip_status
+    left = sum(map(len, q.values()))
+    assert left == 0, f'{left} rows of {path} extend no row of the scan review'
+    return R
+
 def apply_scan_review(df, path=SCAN_REVIEW):
     """The hand review of every hazardous-sector listing against the page scans (14 Nov 2026; key: volume, page and the name and
     street as parsed). not_listing rows are dropped; name_fix / street_fix / city_fix replace the parsed field; sic_printed (the
     codes printed for the firm) replaces the codes (sic_source 'directory', or 'naics' in 1999 and 2002, mapped as in assign_sic); a 'no'
     verdict on an edition that prints no codes removes the hazardous codes. not_found rows are left as parsed. Returns df."""
     if not os.path.exists(path): df['name_parsed'] = df['name']; return df
-    R = pd.read_csv(path, dtype=str, keep_default_na=False)
+    R = attach_zip_review(pd.read_csv(path, dtype=str, keep_default_na=False), path[:-4] + '_zip.csv')   # data/raw/dcm_scan_review_zip.csv
     # the published listings file drops leading OCR punctuation from names ('+ LASTIC TOOLING' -> 'LASTIC TOOLING'): match on that form
     key = lambda v, p, n, s: (str(v), str(int(float(p))), re.sub(r"^[^A-Za-z0-9]+", "", str(n or '')).strip(), str(s or '').strip())
     # a firm printed twice on a page is reviewed twice under one key: keep every row, and give each of them its own listing
@@ -327,6 +346,8 @@ def apply_scan_review(df, path=SCAN_REVIEW):
         if r.name_fix: df.at[i, 'name'] = q(r.name_fix)
         if r.street_fix: df.at[i, 'street'] = q(r.street_fix)
         if r.city_fix: df.at[i, 'city_ctx'] = q(r.city_fix)
+        if r.zip_status == 'printed': df.at[i, 'zip'] = r.zip_printed     # 1985, 1986: the ZIP places the listing (geo_prep.city_for)
+        elif r.zip_status == 'none': df.at[i, 'zip'] = ''                # no ZIP printed: placed by street and the town heading
         codes = [c.strip() for c in r.sic_printed.split(';') if c.strip()]
         if codes:
             sic = [c for c in codes if len(c) == 4] + sic_from_naics([c for c in codes if len(c) in (5, 6)])   # 1999 prints 5- and 6-digit NAICS
