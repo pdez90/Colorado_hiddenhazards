@@ -97,6 +97,7 @@
 | what | n | pct_with_1965_92_site_150m | pct_with_hidden_site_150m | pct_with_known_site_150m |
 |---|---|---|---|---|
 | Blocks with a hazardous trade | 177 | 86.4 | 49.2 | 82.5 |
+| Blocks without a hazardous trade | 438 | 67.1 | 25.1 | 61.9 |
 | Hazardous plants on unplatted ground | 27 | 51.9 | 25.9 | 48.1 |
 
 ## Plants on unplatted ground (placed from their outlines)

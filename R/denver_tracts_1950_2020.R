@@ -5,7 +5,7 @@
 # fetch_census.R; tract-years with at least 200 residents) and each
 # census 1950-2020 this script computes, exactly as denver_eds_analysis.R does for districts:
 #   - the hazardous firms of the decade ending at the census (business-directory trades to 1960, manufacturers' directory sites from
-#     1970 from the complete editions only; 2000, 2010 and 2020 use the last complete directory decade, 1983-1992) and each tract's
+#     1970 from the complete editions only; 2000, 2010 and 2020 use the published window, 1983-1992) and each tract's
 #     distance to the nearest one;
 #   - composition of tracts with vs without a firm, and the dissimilarity index;
 #   - population-weighted regressions of each measure on log distance (HC1 SE);
@@ -62,11 +62,20 @@ res <- lapply(names(WIN), function(yc) { y <- as.integer(yc); f <- firms_of(y); 
 res <- Filter(Negate(is.null), res)
 G <- rbindlist(lapply(res, `[[`, "G"), fill = TRUE); M <- rbindlist(lapply(res, `[[`, "M")); S <- rbindlist(lapply(res, `[[`, "S")); D <- rbindlist(lapply(res, `[[`, "D"))
 # pooled model with census effects
-P <- rbindlist(lapply(names(MEAS), function(m) { dd <- D[!is.na(get(m)) & dist_m > 0]; dd$y <- dd[[m]]; if (m %in% c("mval_2020", "mrent_2020")) dd$y <- log(dd$y); if (nrow(dd) < 40) return(NULL)
+P <- if (uniqueN(D$census) > 1) rbindlist(lapply(names(MEAS), function(m) { dd <- D[!is.na(get(m)) & dist_m > 0]; dd$y <- dd[[m]]; if (m %in% c("mval_2020", "mrent_2020")) dd$y <- log(dd$y); if (nrow(dd) < 40) return(NULL)
   dd <- dd[is.finite(y)]; if (nrow(dd) < 40) return(NULL); fit <- lm(y ~ log(dist_m) + factor(census), dd, weights = pop); ct <- coeftest(fit, vcov. = vcovCL(fit, cluster = dd$GEOID, type = "HC1"))   # a tract enters once per census: errors clustered by tract
   data.table(census = 0L, outcome = if (m %in% c("mval_2020", "mrent_2020")) paste0("log_", m) else m, b_per_log_m = ct[2, 1], se = ct[2, 2], p = ct[2, 4], EDs = nrow(dd), firms = NA_integer_) }))
 M <- rbind(M, P, fill = TRUE)
 list(G = G, M = M, S = S, D = D) }
+# ---- window sensitivity: WINDOW_SENSITIVITY=1 Rscript R/denver_tracts_1950_2020.R writes only denver_tracts_window_sensitivity.csv and stops.
+# 2000: the ten years ending at the census, 1991-2000 (editions 1992, 1993, 1999), instead of 1983-1992. 2010 and 2020: every complete edition,
+# 1965-2002, i.e. proximity to any site ever listed (historical proximity, not active manufacturing). The published windows are refitted beside them.
+if (Sys.getenv("WINDOW_SENSITIVITY") == "1") {
+  runs <- list(list(w = c(1983, 1992), y = c("2000", "2010", "2020"), lab = "published"), list(w = c(1991, 2000), y = "2000", lab = "sensitivity"), list(w = c(1965, 2002), y = c("2010", "2020"), lab = "sensitivity"))
+  WS <- rbindlist(lapply(runs, function(r) { WIN <<- setNames(rep(list(r$w), length(r$y)), r$y); o <- analyse(pan)
+    x <- merge(o$M[census > 0], o$S[, .(census, outcome = fifelse(measure %in% c("mval_2020", "mrent_2020"), paste0("log_", measure), measure), share_firms_top_quartile)], by = c("census", "outcome"), all.x = TRUE)
+    x[, `:=`(window = paste(r$w, collapse = "-"), run = r$lab)][] }))
+  setcolorder(WS, c("census", "run", "window")); fwrite(WS[order(census, run, outcome)], file.path(O, "denver_tracts_window_sensitivity.csv")); print(WS[order(outcome, census, run)]); quit(save = "no") }
 out <- analyse(pan); G <- out$G; M <- out$M; S <- out$S; D <- out$D
 for (k in names(MEAS)) G[[k]] <- round(G[[k]], 2)
 fwrite(M, file.path(O, "denver_tracts_models.csv")); fwrite(S, file.path(O, "denver_tracts_shares.csv")); fwrite(G, file.path(O, "denver_tracts_groups.csv"))

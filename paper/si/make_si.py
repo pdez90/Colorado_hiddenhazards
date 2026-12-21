@@ -6,7 +6,7 @@ comments) are listed beside their paragraph.
 Prose that is unchanged is still copied from si_prose_base.json (old[...]) and edited with .replace().
 
 Run from the repository root:  python3 paper/si/make_si.py   ->  paper/si/si_blocks.json
-Then:  cd paper/si && npm install docx && node build_si.js   ->  paper/Before_and_After_the_Map_SI.docx
+Then:  NODE_PATH=<folder with docx>/node_modules node paper/si/build_si.js  (Node may live in work/, e.g. work/node_env)   ->  paper/Before_and_After_the_Map_SI.docx
 """
 import pandas as pd, numpy as np, json, sys
 import os, re
@@ -372,7 +372,43 @@ for _, r in A2.iterrows(): rows.append([f"{r['from']}–{r['to']}", r.group, int
 T("Table S12. Grid cells with no hazardous trade ever listed, by whether a first trade was listed in the next decade: composition at the start and change over the decade (all decades)", rows)
 
 # ------------------------------------------------------------------------------------------------ S8
-H("S8. The companion application")
+H("S8. Sensitivity of the 2000–2020 tract results to the directory window")
+# Both files hold the published window refitted beside the alternative; the published rows must equal the main result files.
+ws = pd.read_csv(R + 'denver_tracts/denver_tracts_window_sensitivity.csv'); wd = pd.read_csv(R + 'ej_panel_legacy_window_sensitivity.csv')
+def same_as_main(w, main, cols):
+    a = w[w.run == 'published'].set_index(['census', 'outcome'])[cols].sort_index(); b = main[main.census >= 2000].set_index(['census', 'outcome'])[cols].sort_index()
+    return a.index.equals(b.index) and np.allclose(a, b, equal_nan=True)
+chk(same_as_main(ws, tmod, ['b_per_log_m', 'p', 'b_cbd_ctrl', 'p_cbd_ctrl']) and same_as_main(wd, pd.read_csv(R + 'ej_panel_legacy_sites.csv'), ['b', 'p']), 'published rows of the window sensitivity')
+nf = {k: int(v.iloc[0]) for k, v in ws.groupby('window').firms}
+P(f"The main tract results for 2000, 2010 and 2020 use the sites listed in 1983–1992 ({nf['1983-1992']:,} in the study tracts). The 1993, 1999 and 2002 editions are now complete, so two alternatives were run once each. For 2000 the window is the ten years ending at the census, 1991–2000, which holds the editions of 1992, 1993 and 1999 ({nf['1991-2000']:,} sites). For 2010 and 2020 it is every complete edition, 1965–2002 ({nf['1965-2002']:,} sites). The second measures historical proximity, nearness to any site ever listed, and not nearness to active industry; no directory describes industry in 2010 or 2020. Tables S13 and S14 set each alternative beside the published window.")
+nw = {**nm, 'p_fb': '% foreign born', 'log_mval_2020': 'log median home value', 'log_mrent_2020': 'log median rent'}
+rows = [["Outcome", "Census", "Window", "Per log m", "p", "Downtown controlled", "p"]]
+for o, n in nw.items():
+    for _, r in ws[ws.outcome == o].sort_values(['census', 'run']).iterrows():
+        d_ = 2 if o.startswith('log') else 1
+        rows.append([n, int(r.census), r.window.replace('-', '–'), f(r.b_per_log_m, d_) + star(r.p), pv(r.p), f(r.b_cbd_ctrl, d_) + star(r.p_cbd_ctrl), pv(r.p_cbd_ctrl)])
+T("Table S13. Tract distance gradients in 2000–2020 with the published directory window (1983–1992) and with the later editions (change per log metre from the nearest site; HC1)", rows)
+nd = {'p_hisp': '% Hispanic', 'p_white': '% White', 'p_black': '% Black', 'ppov': '% below poverty', 'p_owner': '% owner-occupied', 'p_fb': '% foreign born', 'lmval': 'log median home value', 'lmrent': 'log median rent'}
+rows = [["Outcome", "Census", "Window", "Per log density", "p"]]
+for o, n in nd.items():
+    for _, r in wd[wd.outcome == o].sort_values(['census', 'run']).iterrows():
+        rows.append([n, int(r.census), r.term.replace('log hazardous density ', '').replace('-', '–'), f(r.b, 2) + star(r.p), pv(r.p)])
+T("Table S14. Tract cross-sections in 2000–2020 on the log density of listed sites, published window and later editions (population density and distance to downtown controlled; HC1)", rows)
+def crossings(w, b, p):                                               # estimates that change side of p = 0.05, or change sign while significant in either window
+    x = w.pivot(index=['outcome', 'census'], columns='run', values=[b, p]); s0, s1 = x[p]['published'] < .05, x[p]['sensitivity'] < .05
+    return x[(s0 != s1) | ((np.sign(x[b]['published']) != np.sign(x[b]['sensitivity'])) & (s0 | s1))].index.tolist()
+c1, c2, c3 = crossings(ws, 'b_per_log_m', 'p'), crossings(ws, 'b_cbd_ctrl', 'p_cbd_ctrl'), crossings(wd, 'b', 'p')
+chk(not [x for x in c1 + c2 + c3 if x[1] == 2000] and not c3, f'window sensitivity: 2000 and the density models keep every conclusion {(c1, c2, c3)}')
+lost = lambda c: listing([f"{nw[o]} in {y}" for o, y in sorted(c, key=lambda z: (list(nw).index(z[0]), z[1]))])
+chk(all(ws[(ws.outcome == o) & (ws.census == y) & (ws.run == 'published')].p.iloc[0] < .05 for o, y in c1) and all(ws[(ws.outcome == o) & (ws.census == y) & (ws.run == 'published')].p_cbd_ctrl.iloc[0] < .05 for o, y in c2), 'every crossing is a loss of significance')
+P(f"With the later editions for 2000 no estimate changes side of p = 0.05. With the full inventory for 2010 and 2020 no significant estimate changes sign, but these are no longer significant: {lost(c1)} without the downtown control, and {lost(c2)} with it. All density associations in Table S14 stay on the same side of p = 0.05. The coefficients of Table S14 are per log unit of a density that is itself higher when more editions are counted, so their size should not be compared across windows.")
+s3 = pd.read_csv(R + 'sanborn_1903/persist.csv').set_index('what'); b3 = pd.read_csv(R + 'sanborn_1903/blocks.csv')
+hz, nh = "Blocks with a hazardous trade", "Blocks without a hazardous trade"; near = b3.later_hidden_150 | b3.later_known_150; hb = b3.n_hazardous > 0
+for k, m_ in ((hz, hb), (nh, ~hb)): chk(int(m_.sum()) == s3.n[k] and abs(100 * near[m_].mean() - s3.pct_with_1965_92_site_150m[k]) < 0.051, 'persistence of the 1903 blocks: ' + k)
+P(f"The comparison of 1903 blocks in the main text uses one rule for both groups, a hazardous-sector manufacturer of 1965–2002 within 150 m of the block: {int(near[hb].sum())} of the {int(hb.sum())} blocks with a hazardous trade ({100 * near[hb].mean():.0f}%) and {int(near[~hb].sum())} of the {int((~hb).sum())} without one ({100 * near[~hb].mean():.0f}%). The second group includes blocks with no dwellings.")
+
+# ------------------------------------------------------------------------------------------------ S9
+H("S9. The companion application")
 P(old[-1]['text'])
 
 json.dump(B, open(os.path.join(HERE, 'si_blocks.json'), 'w'), ensure_ascii=False)

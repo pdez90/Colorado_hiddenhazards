@@ -1054,3 +1054,15 @@ def test_app_copies_of_census_tables_are_identical():
     E, _ = ed_layer(1880)
     ip = E.assign(ED=E.ED.astype(int)).set_index("ED")["pop"]
     assert (a.set_index("ED").ipums_pop == ip.reindex(a.ED).values).all()    # the same IPUMS district totals in both 1880 layers
+
+
+def test_window_sensitivity_published_rows_equal_the_main_results():
+    """The window-sensitivity files went stale, or their published-window rows no longer equal the main 2000-2020 results they are compared with."""
+    pairs = [(RES / "denver_tracts" / "denver_tracts_window_sensitivity.csv", RES / "denver_tracts" / "denver_tracts_models.csv", ["b_per_log_m", "se", "p", "b_cbd_ctrl", "p_cbd_ctrl", "firms"]),
+             (RES / "ej_panel_legacy_window_sensitivity.csv", RES / "ej_panel_legacy_sites.csv", ["b", "se", "p", "tracts"])]
+    for sens, main, cols in pairs:
+        s, m = csv(sens), csv(main)
+        assert set(zip(s.census, s.run)) == {(y, r) for y in (2000, 2010, 2020) for r in ("published", "sensitivity")}
+        a = s[s.run == "published"].set_index(["census", "outcome"])[cols].sort_index()
+        b = m[m.census >= 2000].set_index(["census", "outcome"])[cols].sort_index()
+        assert a.index.equals(b.index) and np.allclose(a, b)

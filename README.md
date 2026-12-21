@@ -18,7 +18,10 @@ and `R/build_sites.R`, so that every downstream product — sites, firm historie
 redlining comparisons and the health models — inherits it. The all-editions files are kept in `data/full_inventory/`; `R/edition_coverage.R`
 and `R/benchmarks.R` read those so the Data and Benchmarks tabs still document every edition. Where an analysis needs "firms of the
 decade" for 2000, 2010 or 2020 it uses the decade 1983–1992 (the window is kept as published; the 1993, 1999 and 2002 editions are not
-in it). "Firms of a decade" are defined in one way throughout: a
+in it). A sensitivity run (`WINDOW_SENSITIVITY=1 Rscript R/denver_tracts_1950_2020.R` and the same for `R/ej_panel.R`) uses the 1992, 1993
+and 1999 editions for 2000 and every edition of 1965–2002 (historical proximity, not active industry) for 2010 and 2020; it writes
+`denver_tracts/denver_tracts_window_sensitivity.csv` and `ej_panel_legacy_window_sensitivity.csv` in `data/results/` and changes no other file. The 2000 results
+hold; the 2010 and 2020 distance gradients are mostly weaker (SI Tables S13 and S14). "Firms of a decade" are defined in one way throughout: a
 1965–2002 site is a firm of a decade in the tract tables for 1970–2020 only when it has a hazardous-sector listing in that decade
 (read from the listings file, `fe_hazard`; the site's first and last years span every listing at the address, hazardous or not, and
 `app/data/site_years.csv` also holds extended-sector years, so neither is used); a

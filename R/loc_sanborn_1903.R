@@ -275,7 +275,7 @@ WHO <- merge(B[dwellings > 0 & !is.na(ed_1910), .(dwellings, exposure, ed = ed_1
 WHO <- WHO[, lapply(.SD, function(v) round(weighted.mean(v, dwellings, na.rm = TRUE), 1)), by = exposure, .SDcols = c("pct_fb", "pct_black", "pct_laborers", "pct_owner_hh")]
 pers <- function(d, what) d[, .(what = what, n = .N, pct_with_1965_92_site_150m = round(100 * mean(later_hidden_150 | later_known_150), 1),
                                 pct_with_hidden_site_150m = round(100 * mean(later_hidden_150), 1), pct_with_known_site_150m = round(100 * mean(later_known_150), 1))]
-PERSIST <- rbind(pers(B[n_hazardous > 0], "Blocks with a hazardous trade"), if (nrow(OP) && any(OP$hazardous)) pers(OP[hazardous == TRUE], "Hazardous plants on unplatted ground"))
+PERSIST <- rbind(pers(B[n_hazardous > 0], "Blocks with a hazardous trade"), pers(B[n_hazardous == 0], "Blocks without a hazardous trade"), if (nrow(OP) && any(OP$hazardous)) pers(OP[hazardous == TRUE], "Hazardous plants on unplatted ground"))
 OUTSIDE <- if (nrow(OP)) OP[, .(plants = .N), by = trade][order(-plants)] else data.table(trade = character(), plants = integer())
 POLYQ <- B[, .(blocks = .N, dwellings = sum(dwellings)), by = poly_from]
 COVER <- SHT[, .(sheets_read = .N, sheets_placed = sum(placed), dwellings_read = sum(dwellings), dwellings_on_placed_sheets = sum(dwellings[placed])), by = .(volume)]

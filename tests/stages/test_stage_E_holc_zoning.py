@@ -784,6 +784,9 @@ def test_sanborn_tables_recomputed_from_blocks():
     hz = b[b.n_hazardous > 0]
     assert PS.n == len(hz) and abs(PS.pct_with_hidden_site_150m - 100 * hz.later_hidden_150.mean()) < 0.051
     assert abs(PS.pct_with_1965_92_site_150m - 100 * (hz.later_hidden_150 | hz.later_known_150).mean()) < 0.051
+    NH = pd.read_csv(O / "persist.csv").set_index("what").loc["Blocks without a hazardous trade"]
+    nh = b[b.n_hazardous == 0]
+    assert NH.n == len(nh) and abs(NH.pct_with_1965_92_site_150m - 100 * (nh.later_hidden_150 | nh.later_known_150).mean()) < 0.051
 
 
 def test_sanborn_cover_follows_from_sheets():

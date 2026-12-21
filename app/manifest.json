@@ -2699,7 +2699,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "472291017b1d124f41712d5e5af9d556"
+      "checksum": "50aa3bac27cdfe804fc64141174107e2"
     },
     "appendix.html": {
       "checksum": "770bb72bc61f85c30fd453fafb61a5da"
@@ -3227,7 +3227,7 @@
       "checksum": "6ad4880eceeeb4b8d2901e2cff150af6"
     },
     "data/sanborn1903_persist.csv": {
-      "checksum": "41871d16d3ebdd1ac288ab77a012b10c"
+      "checksum": "8555fd8c38e0fed2e96819a5063417e9"
     },
     "data/sanborn1903_trades.csv": {
       "checksum": "07a1682b55294c958f13ee4a5122e7fe"

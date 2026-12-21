@@ -391,3 +391,28 @@
   text: "the printed ZIP of every hazardous-sector listing of 1985 and 1986 (3,069) was re-read from the page (`data/raw/dcm_scan_review_zip.csv`; a blind re-read of 100 agreed in all 100)"
   check: "(lambda z, c: [len(z), len(c), int((c.agree_status == 'True').sum()), int((c.agree_zip == 'True').sum())])(load('data/raw/dcm_scan_review_zip.csv', as_str=True), load('data/results/scan_review_zip_check_2026-12-21.csv', as_str=True))"
   expect: [3069, 100, 100, 100]
+- id: h_paper_window_sensitivity_2000
+  file: paper/Before_and_After_the_Map_manuscript.md
+  text: "Defining 2000 by the editions of 1992, 1993 and 1999 leaves every estimate on the same side of p = 0.05 (% Hispanic −10.8 against −8.9)"
+  check: "(lambda x: [x[(x.outcome == 'p_hisp') & (x.run == r)].b_per_log_m.iloc[0] for r in ('sensitivity', 'published')] + [x.groupby('outcome').apply(lambda g: ((g.p < 0.05).nunique() == 1) and ((g.p_cbd_ctrl < 0.05).nunique() == 1)).all() * 0.05])((lambda w: w[w.census == 2000])(load('data/results/denver_tracts/denver_tracts_window_sensitivity.csv')))"
+  expect: [-10.8, -8.9, 0.05]
+- id: h_paper_window_sensitivity_2010_2020
+  file: paper/Before_and_After_the_Map_manuscript.md
+  text: "% Hispanic is −3.9 in 2010 (p = 0.11) and −2.1 in 2020 (p = 0.39), and is significant only with downtown controlled (−5.2 and −4.7)"
+  check: "(lambda x: [x.b_per_log_m[2010], x.p[2010], x.b_per_log_m[2020], x.p[2020], x.b_cbd_ctrl[2010], x.b_cbd_ctrl[2020]])((lambda w: w[(w.outcome == 'p_hisp') & (w.run == 'sensitivity') & (w.p_cbd_ctrl < 0.05)].set_index('census'))(load('data/results/denver_tracts/denver_tracts_window_sensitivity.csv')))"
+  expect: [-3.9, 0.11, -2.1, 0.39, -5.2, -4.7]
+- id: h_paper_sanborn_persistence
+  file: paper/Before_and_After_the_Map_manuscript.md
+  text: "86% of those blocks had a hazardous-sector manufacturer of 1965–2002 within 150 m, against 67% of the 1903 blocks without a hazardous trade"
+  check: "(lambda d: [d['Blocks with a hazardous trade'], d['Blocks without a hazardous trade'], 150])(load('data/results/sanborn_1903/persist.csv').set_index('what').pct_with_1965_92_site_150m)"
+  expect: [86, 67, 150]
+- id: h_paper_two_d_areas_hold_black_residents
+  file: paper/Before_and_After_the_Map_manuscript.md
+  text: "in 1940 two areas held 98% of the Black residents of all sixteen D areas"
+  check: "(lambda b: 100 * b.sort_values(ascending=False).head(2).sum() / b.sum() if len(b) == 16 else -1)((lambda h: (h.pop_1940 * h.pct_black_1940)[h.grade == 'D'])(load('data/results/holc/holc_areas.csv')))"
+  expect: 98
+- id: h_paper_two_d_areas_zoning
+  file: paper/Before_and_After_the_Map_manuscript.md
+  text: "in 1940 two D areas northeast of downtown, one 13% zoned industrial and one with no industrially zoned land, held 98% of the Black residents of the sixteen D areas"
+  check: "[(lambda b: 100 * b.sort_values(ascending=False).head(2).sum() / b.sum() if len(b) == 16 else -1)((lambda h: (h.pop_1940 * h.pct_black_1940)[h.grade == 'D'])(load('data/results/holc/holc_areas.csv'))), *(lambda z: [100 * z[6531], 100 * z[6532] + 13 * (z[6532] == 0)])(load('data/results/zoning_1929/zoning_shares_holc.csv').set_index('area_id').share_industrial_1929)]"
+  expect: [98, 13, 13]

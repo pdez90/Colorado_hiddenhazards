@@ -14,9 +14,10 @@
 #   within 10 km of downtown Denver (147 tracts; the same set as the app's "Denver core"), tract-years with at least 200 residents.
 #
 # Directory-census matching (complete editions only, config/editions.json): 1970 <- 1970 directory, 1980 <- 1980, 1990 <- 1990.
-# There is no complete edition after 1992, so the within/between panel stops at 1990 (three censuses, the minimum for the design).
+# The within/between panel keeps its published censuses and stops at 1990 (three censuses, the minimum for the design); the 1993, 1999 and 2002
+# editions became complete in December 2026 and enter only the window sensitivity (WINDOW_SENSITIVITY=1, ej_panel_legacy_window_sensitivity.csv).
 # The 2000, 2010 and 2020 censuses are analysed separately as legacy-site exposure: each tract's density of hazardous establishments
-# listed 1983-1992 (the last complete decade, the window the app uses for 2000-2020), census by census (data/results/ej_panel_legacy_sites.csv).
+# listed 1983-1992 (the published window, which the app uses for 2000-2020), census by census (data/results/ej_panel_legacy_sites.csv).
 # Exposure is the directory's street-located establishments flagged fe_hazard (Frickel & Elliott hazardous sectors, the definition used
 # everywhere) throughout; all-manufacturer density is kept as a sensitivity. Study area: every Colorado 2010 tract whose centroid is within
 # 10 km of downtown (whatever its county; the historically industrial core), to avoid mixing suburbanisation with neighbourhood change.
@@ -60,6 +61,19 @@ ind <- rbindlist(lapply(names(MATCH), function(y) { yr <- MATCH[[y]]
   leg <- unique(leg)[, .(legacy = .N, legacy_haz = sum(haz)), by = GEOID]
   merge(act, leg, by = "GEOID", all = TRUE)[, census := as.integer(y)] }), fill = TRUE)
 cen_late <- cen[census %in% LATE]; cen <- cen[census %in% as.integer(names(MATCH))]
+# 2000-2020: cross-section of each outcome on the density of hazardous establishments listed in a window of editions (used at the end of the script)
+legacy_models <- function(win, censuses) {
+  LW <- L[year >= win[1] & year <= win[2] & haz == TRUE, .(late_haz = uniqueN(estab_id)), by = GEOID]
+  pl <- merge(cen_late, LW, by = "GEOID", all.x = TRUE)[is.na(late_haz), late_haz := 0]
+  pl <- merge(pl, data.table(GEOID = tr$GEOID, area_km2 = as.numeric(st_area(tr)) / 1e6, dist_km = tr$dist_km), by = "GEOID")[pop >= 200]
+  pl[, `:=`(late_d = late_haz / area_km2, pop_d = pop / area_km2)]
+  rbindlist(lapply(c("p_black", "p_hisp", "p_white", "p_fb", "ppov", "p_owner", "lmval", "lmrent"), function(yv) rbindlist(lapply(censuses, function(cy) { d <- pl[census == cy & !is.na(get(yv))]; if (nrow(d) < 40) return(NULL)
+    m <- lm(as.formula(paste(yv, "~ log1p(late_d) + log1p(pop_d) + dist_km")), d); cf <- lmtest::coeftest(m, vcov. = sandwich::vcovHC(m, type = "HC1"))
+    data.table(outcome = yv, census = cy, term = sprintf("log hazardous density %d-%d", win[1], win[2]), b = cf[2, 1], se = cf[2, 2], p = cf[2, 4], tracts = nrow(d)) })))) }
+# window sensitivity: WINDOW_SENSITIVITY=1 Rscript R/ej_panel.R writes only ej_panel_legacy_window_sensitivity.csv and stops (see denver_tracts_1950_2020.R)
+if (Sys.getenv("WINDOW_SENSITIVITY") == "1") {
+  WS <- rbind(legacy_models(LAST_WIN, LATE)[, run := "published"], legacy_models(c(1991L, 2000L), 2000L)[, run := "sensitivity"], legacy_models(c(1965L, 2002L), c(2010L, 2020L))[, run := "sensitivity"])
+  fwrite(WS[order(outcome, census, run)], "data/results/ej_panel_legacy_window_sensitivity.csv"); print(WS[order(outcome, census, run)]); quit(save = "no") }
 pan <- merge(cen, ind, by = c("GEOID", "census"), all.x = TRUE)
 for (v in c("active", "active_haz", "legacy", "legacy_haz")) pan[is.na(get(v)), (v) := 0]
 pan <- merge(pan, data.table(GEOID = tr$GEOID, area_km2 = as.numeric(st_area(tr)) / 1e6, dist_km = tr$dist_km), by = "GEOID")
@@ -107,15 +121,9 @@ R2 <- rbindlist(lapply(OUTS, function(xv) { if (!xv %in% names(pan) || all(is.na
   cf <- lmtest::coeftest(m, vcov. = sandwich::vcovCL(m, cluster = d$GEOID)); data.table(predictor = xv, b = cf[2, 1], se = cf[2, 2], p = cf[2, 4], n = nrow(d)) }))   # tract-clustered SE, as in the hybrid panel
 fwrite(R2, "data/results/ej_panel_reverse.csv")
 
-# ---------------------------------------------------------------- 2000-2020: legacy-site exposure (no complete directory after 1992)
+# ---------------------------------------------------------------- 2000-2020: legacy-site exposure (published window)
 # density of hazardous establishments listed in 1983-1992 per tract; cross-sectional association with each later census, HC1 SE.
-LW <- L[year >= LAST_WIN[1] & year <= LAST_WIN[2] & haz == TRUE, .(late_haz = uniqueN(estab_id)), by = GEOID]
-pl <- merge(cen_late, LW, by = "GEOID", all.x = TRUE)[is.na(late_haz), late_haz := 0]
-pl <- merge(pl, data.table(GEOID = tr$GEOID, area_km2 = as.numeric(st_area(tr)) / 1e6, dist_km = tr$dist_km), by = "GEOID")[pop >= 200]
-pl[, `:=`(late_d = late_haz / area_km2, pop_d = pop / area_km2)]
-R3 <- rbindlist(lapply(OUTS, function(yv) rbindlist(lapply(LATE, function(cy) { d <- pl[census == cy & !is.na(get(yv))]; if (nrow(d) < 40) return(NULL)
-  m <- lm(as.formula(paste(yv, "~ log1p(late_d) + log1p(pop_d) + dist_km")), d); cf <- lmtest::coeftest(m, vcov. = sandwich::vcovHC(m, type = "HC1"))
-  data.table(outcome = yv, census = cy, term = "log hazardous density 1983-1992", b = cf[2, 1], se = cf[2, 2], p = cf[2, 4], tracts = nrow(d)) }))))
+R3 <- legacy_models(LAST_WIN, LATE)
 fwrite(R3, "data/results/ej_panel_legacy_sites.csv"); print(R3)
 file.copy(file.path("data/results", c("ej_panel_models.csv", "ej_panel_reverse.csv", "ej_panel_by_decade.csv", "ej_panel_legacy_sites.csv")), "app/data", overwrite = TRUE)
 print(R1); print(R2)

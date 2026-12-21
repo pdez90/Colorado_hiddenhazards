@@ -40,6 +40,8 @@ for s in "${STEPS[@]}"; do
   [[ "$started" == 1 ]] || continue
   echo ">> Rscript R/$s.R"
   Rscript "R/$s.R"
+  # the 2000-2020 window sensitivity (separate files; the results above keep the published windows)
+  case "$s" in ej_panel|denver_tracts_1950_2020) WINDOW_SENSITIVITY=1 Rscript "R/$s.R" ;; esac
 done
 if [[ -z "$from" || "$from" == health ]]; then started=1; fi
 if [[ "$started" == 1 ]]; then
