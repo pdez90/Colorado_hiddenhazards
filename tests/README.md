@@ -87,7 +87,9 @@ when the data are fixed; there are none at present (the tract-panel zeros once r
 text is gone **or** the data no longer give the quoted value, so a rerun that changes a number is caught
 until the text is updated. Tolerance defaults to half a unit of the last printed decimal; `tol`
 overrides it; the decimals are taken as the number is WRITTEN in claims.yml, so write `1.10`, not `1.1`, for a number printed with two. A claim with `stale: reason` is a known out-of-date statement (strict xfail). Since the rebuild of 22 December 2026 the paper claims whose new numbers are still open suggestions in the author's Doc are marked stale, and the paper tables in the same state are listed in
-`tests/outputs/pending_doc_tables.txt`; both markers fail as soon as the exported manuscript carries the new numbers, and are then removed.
+`tests/outputs/pending_doc_tables.txt`; once the suggestions are
+accepted and the manuscript is re-exported, the table tests and the split-off manuscript tests fail until their markers are removed; the claims need their `text` and
+`expect` set to the new wording and their `stale` line taken out by hand.
 
 To add a claim: copy the sentence or table row verbatim into `text`, write a `check` that recomputes it
 from the committed data (not from the file the text was generated from, where possible), run
