@@ -13,7 +13,7 @@
 
 ## Tract models (R/health_models.R vs pipeline/health/health_models.py)
 
-77 model rows compared; largest absolute difference per quantity:
+77 model rows compared (the published tables are the R versions, written by pipeline/health/write_health_tables.py, so a zero difference here is not a check; the last real comparison, equal to 1e-6, is described in R/README.md); largest absolute difference per quantity:
 
 | quantity | max abs diff | max abs value |
 |---|---|---|
@@ -31,7 +31,7 @@
 
 ## Block-group mortality (R/mortality_bg.R vs pipeline/health/mortality_bg.py)
 
-14 model rows compared; largest absolute difference per quantity:
+14 model rows compared (the published tables are the R versions, written by pipeline/health/write_health_tables.py, so a zero difference here is not a check; the last real comparison, equal to 1e-6, is described in R/README.md); largest absolute difference per quantity:
 
 | quantity | max abs diff | max abs value |
 |---|---|---|

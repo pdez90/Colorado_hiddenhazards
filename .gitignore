@@ -6,6 +6,7 @@ __pycache__/
 .RData
 rsconnect/
 *.whl
+node_modules/
 data/geocoder/r_vs_python.csv
 work/benchmarks/
 _to_delete/

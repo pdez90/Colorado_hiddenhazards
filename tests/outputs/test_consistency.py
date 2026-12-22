@@ -704,3 +704,30 @@ def test_no_quote_characters_in_published_text_fields():
         if n:
             bad.append((f.name, n))
     assert not bad, bad
+
+
+# --------------------------------------------------------------------------------------------
+# app controls and prose follow the inventory's years (review of 22 December 2026)
+# --------------------------------------------------------------------------------------------
+def test_app_year_slider_reaches_the_last_edition():
+    """The slider once stopped at 1992, which hid every site listed only in 1993, 1999 or 2002."""
+    line = next(l for l in (REPO / "app/app.R").read_text(encoding="utf-8").splitlines() if 'sliderInput("yrs"' in l)
+    m = re.search(r"max = ([^,]+(?:\([^)]*\))?), value = c\((\d+), (.+?)\), sep", line)
+    last = int(pd.read_csv(APP_DATA / "site_years.csv").year.max())
+    for v in (m.group(1), m.group(3)):
+        assert v.strip() == "max(site_yr$year)" or int(v) >= last, line
+
+
+def test_app_graded_cities_table_names_every_column():
+    src = (REPO / "app/app.R").read_text(encoding="utf-8")
+    block = src[src.index("output$t_co_gc"):][:700]
+    names = re.findall(r'"([^"]+)"', block[block.index('c("City"'):block.index("), digits" if "), digits" in block else ") }")])
+    assert len(names) == len(pd.read_csv(APP_DATA / "graded_cities_firm_density.csv", nrows=1).columns), names
+
+
+def test_appendix_headline_counts_match_the_inventory():
+    s = sites(); fe = s[s.fe_hazard.astype(str).str.upper() == "TRUE"]; hid = fe.radar == "Not on any list"; den = fe.county == "Denver"
+    txt = (REPO / "app/appendix.html").read_text(encoding="utf-8")
+    want = (f"{len(fe):,} hazardous-sector sites, {hid.sum():,} ({100 * hid.mean():.1f}%) on no list; "
+            f"Denver {den.sum():,} sites, {(hid & den).sum():,} on no list.")
+    assert want in txt

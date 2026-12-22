@@ -108,7 +108,7 @@ for (yv in OUTS) { if (!yv %in% names(pan) || all(is.na(pan[[yv]])) || sum(!is.n
   res[[paste0(yv, "_all")]] <- data.table(outcome = yv, model = "sensitivity: all manufacturers, tract-clustered SE", term = c("act_w", "act_b", "leg_b"), b = cA[2:4, 1], se = cA[2:4, 2], p = cA[2:4, 4], n = nrow(d), tracts = uniqueN(d$GEOID))
 }
 R1 <- rbindlist(res); fwrite(R1, "data/results/ej_panel_models.csv")
-# the same within/between associations census by census (the pooled coefficients above average over 1970-2010)
+# the same within/between associations census by census (the pooled coefficients above average over 1970-1990)
 res_d <- list()
 for (yv in OUTS) for (cy in sort(unique(pan$census))) { d <- pan[!is.na(get(yv)) & census == cy]; if (nrow(d) < 40 || sd(d$act_w) == 0) next
   ols <- lm(as.formula(paste(yv, "~ act_w + act_b + leg_b + popd_w + dist_km")), d); cf <- lmtest::coeftest(ols, vcov. = sandwich::vcovHC(ols, type = "HC1"))

@@ -6,9 +6,9 @@ writes the comparison to `data/results/r_vs_python.md`.
 
 | Step | R | Python original | Check |
 |---|---|---|---|
-| Address geocoding (TIGER/Line 2023 address ranges, offline) | `geocode_tiger.R` | `pipeline/tiger_geocode.py` | `compare_with_python.R`: same match type and the same point (max difference 0.0 m) for all 36,615 address keys |
+| Address geocoding (TIGER/Line 2023 address ranges, offline) | `geocode_tiger.R` | `pipeline/tiger_geocode.py` | `compare_with_python.R`: same match type and the same point (max difference 0.0 m) for all 45,845 address keys |
 | String similarity (rapidfuzz `ratio`, `token_set_ratio`, `token_sort_ratio`) | `fuzz.R` | rapidfuzz | identical scores on 500 name pairs |
-| Sites (30 m clusters) and inventory matching ("Not on any list") | `build_sites.R` | `pipeline/build_sites.py`, `finalize.py` | 9,848 identical sites; all 4,312 hazardous sites get the same status and confidence |
+| Sites (30 m clusters) and inventory matching ("Not on any list") | `build_sites.R` | `pipeline/build_sites.py`, `finalize.py` | 12,434 identical sites; all 4,790 hazardous sites get the same status and confidence |
 | Exposures (kernel density at block groups → tracts) | `build_exposures.R` | `pipeline/health/build_exposures.py` | equal to 2e-10 at all 4,058 block groups |
 | Tract models (OLS HC3, spatial error ML) | `health_models.R` | `pipeline/health/health_models.py` | coefficients, SEs, λ and LR tests equal to 1e-6 (AIC differs by a constant 4: spreg and spatialreg count parameters differently) |
 | Block-group mortality (negative binomial, county FE, tract-clustered SE) | `mortality_bg.R` | `pipeline/health/mortality_bg.py` | rate ratios equal to 1e-5, CI limits to 4e-4 (small-sample factor of the clustered SE); needs the restricted death counts |

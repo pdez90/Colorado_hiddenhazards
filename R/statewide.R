@@ -6,13 +6,13 @@
 #   1. Counties 1880-1940: share of the state's listed hazardous trades by region and census, and across counties the correlation of
 #      trades per 1,000 residents with the foreign-born, Hispanic and laborer shares (each census's own counties).
 #   2. Regions 1965-2002: share of located hazardous-sector manufacturers by region in each complete edition, against population shares.
-#   3. Tracts 1980-2020, all of Colorado: the 1,159 tracts with 200+ residents in every census from 1990 (and 955 from 1980), regressing
+#   3. Tracts 1980-2020, all of Colorado: the 1,158 tracts with 200+ residents in every census from 1990 (and 900 from 1980), regressing
 #      each composition measure on the tract's log density of hazardous firms of the decade, with log population density and county
 #      fixed effects (HC1), for the state and by region; 2000-2020 use the 1983-92 sites (legacy, as in Denver).
 #   4. The other graded cities: Mapping Inequality has Pueblo's HOLC map (A-D) and local appraisal maps of Colorado Springs, Greeley,
 #      Fort Collins, Grand Junction, Boulder, Longmont and Fort Morgan with their own grade names. Grades are put on one three-step
 #      scale (best / middle / worst; business, industrial and fire districts kept apart) and, for each city, hazardous-sector
-#      manufacturers per km2 per edition (1965-80, 1981-92) and tract location quotients by dominant grade, 1970-2020, are tabulated.
+#      manufacturers per km2 per edition (1965-80, 1981-92, 1993-2002) and tract location quotients by dominant grade, 1970-2020, are tabulated.
 # Outputs: data/results/statewide/*.csv and statewide_summary.md; copies in app/data.
 suppressPackageStartupMessages({ library(sf); library(data.table); library(sandwich); library(lmtest) })
 sf_use_s2(FALSE); UTM <- 26913; O <- "data/results/statewide"; A <- "app/data"; dir.create(O, showWarnings = FALSE, recursive = TRUE)

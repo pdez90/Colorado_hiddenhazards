@@ -36,10 +36,10 @@ All of these read only files that are in the repository (`app/data`, `data/resul
 * **Copies.** Every `.csv`/`.geojson`/`.md` under `app/data` that also exists under
   `data/results/**` (same name, or `rezoning_`/`sanborn1903_`/`ownership_`/`conditions_` prefix →
   the matching results folder) is byte-identical; the 20 m land-use `.tif` rasters are binary and are
-  compared by size only; `app/data/by_year/*.csv` equals `data/by_year/*.csv`, whose 13 files hold the
-  same 44,808 listings as `data/results/CO_directory_listings_1961-2002.csv`.
-* **Sites.** `app/data/sites.csv` (3,657 hazardous sites: 3,487 F&E + 170 extended-sector only),
-  `data/results/CO_historical_industrial_sites.geojson` (7,973 located sites, hazardous or not) and the
+  compared by size only; `app/data/by_year/*.csv` equals `data/by_year/*.csv`, whose 22 files hold the
+  same 84,972 listings as `data/results/CO_directory_listings_1961-2002.csv`.
+* **Sites.** `app/data/sites.csv` (5,126 hazardous sites: 4,790 F&E + 336 extended-sector only),
+  `data/results/CO_historical_industrial_sites.geojson` (12,434 located sites, hazardous or not) and the
   three site sheets of `CO_hazardous_sites_1961-2002.xlsx` agree on ids, coordinates, years,
   `hazard_years`, status, confidence and the fe/ext flags; the workbook's coverage sheet matches the
   listings; `data/full_inventory` (the all-25-edition run, with its own site numbering) is internally
@@ -99,8 +99,8 @@ from the committed data (not from the file the text was generated from, where po
 writes them to `paper/tables_generated.md`, each with a comment naming its source files). The test imports the same builders and
 asserts that every generated data row appears verbatim in `paper/Before_and_After_the_Map_manuscript.md`, the Markdown export of the
 manuscript Doc that is committed next to the .docx. A rerun that moves a table cell fails the test until the Doc is updated and
-re-exported; a Doc edit that changes a number fails it until the data agree. Prose numbers in the manuscript are not yet covered (add
-them to `claims.yml` with `file: paper/Before_and_After_the_Map_manuscript.md`).
+re-exported; a Doc edit that changes a number fails it until the data agree. The main prose numbers of the manuscript are
+covered by entries in `claims.yml` and `tests/stages/new_claims.yml` with `file: paper/Before_and_After_the_Map_manuscript.md`; add new ones there.
 
 ### `test_si_blocks.py` + `paper/si/make_si.py` — the Supplementary Information is what the data say (~1 s)
 

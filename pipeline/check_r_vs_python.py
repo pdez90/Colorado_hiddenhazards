@@ -39,7 +39,8 @@ def cmp(py, rr, keys, cols, title):
     global out
     if not (os.path.exists(py) and os.path.exists(rr)): return
     a = pd.read_csv(py); b = pd.read_csv(rr); m = a.merge(b, on=keys, suffixes=('_py', '_r'))
-    out += [f'## {title}', '', f'{len(m)} model rows compared; largest absolute difference per quantity:', '', '| quantity | max abs diff | max abs value |', '|---|---|---|']
+    same = ' (the published tables are the R versions, written by pipeline/health/write_health_tables.py, so a zero difference here is not a check; the last real comparison, equal to 1e-6, is described in R/README.md)'
+    out += [f'## {title}', '', f'{len(m)} model rows compared{same}; largest absolute difference per quantity:', '', '| quantity | max abs diff | max abs value |', '|---|---|---|']
     for c in cols:
         if f'{c}_py' in m and f'{c}_r' in m:
             x = pd.to_numeric(m[f'{c}_py'], errors='coerce'); y = pd.to_numeric(m[f'{c}_r'], errors='coerce')

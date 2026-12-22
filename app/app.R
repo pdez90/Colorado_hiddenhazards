@@ -208,6 +208,7 @@ DEN_AREA <- local({ a <- den_tr[substr(den_tr$GEOID, 1, 5) == "08031" | den_tr$c
 in_den <- function(d) { if (is.null(d) || !nrow(d)) return(d); ok <- !is.na(d$lat) & !is.na(d$lon); d <- d[ok, , drop = FALSE]
   p <- st_as_sf(d, coords = c("lon", "lat"), crs = 4326, remove = FALSE); d[lengths(st_intersects(p, DEN_AREA)) > 0, , drop = FALSE] }
 sites <- in_den(sites); site_yr <- site_yr[site_yr$site_id %in% sites$site_id, ]
+FE_PAT <- "Chemicals|Petroleum refining|Rubber & plastics|Primary metals|Fabricated metals|Industrial machinery|Transportation equipment"   # Frickel & Elliott's sectors, as in R/app_census_layers.R
 tri <- in_den(tri); cleanup <- in_den(cleanup); schools <- in_den(schools); health <- in_den(health)
 if (!is.null(hist)) hist <- in_den(hist); if (!is.null(radium)) radium <- in_den(radium); if (!is.null(cells)) cells <- in_den(cells)
 tracts <- tracts[lengths(st_intersects(st_point_on_surface(st_make_valid(tracts)), DEN_AREA)) > 0, ]
@@ -236,7 +237,7 @@ hleg <- function(p) plotly::layout(p, legend = list(orientation = "h", x = 0, y 
 
 # ---------------------------------------------------------------- UI
 filters <- list(
-  sliderInput("yrs", "Listed in a directory between", min = 1871, max = 1992, value = c(1871, 1992), sep = "", step = 1, ticks = FALSE),
+  sliderInput("yrs", "Listed in a directory between", min = 1871, max = max(site_yr$year), value = c(1871, max(site_yr$year)), sep = "", step = 1, ticks = FALSE),
   uiOutput("yrs_note"),
   helpText("1871–1956: hazardous trades in the Colorado State Business Directory (brown). 1965–2002: Directory of Colorado Manufacturers, the 22 editions whose scans are complete (the 3 partial editions are set aside until CU Boulder supplies the missing pages; see Data & downloads)."),
   checkboxGroupInput("sec", "Sector (Frickel & Elliott)", SECTORS, selected = SECTORS[1:7]),
@@ -292,9 +293,9 @@ ui <- page_navbar(id = "nav",
                "CDPHE's Institutional Controls layer (environmental covenants, use restrictions and notices of environmental use restrictions). The clearest public record that a parcel still holds managed contamination."),
              tags$dt("Schools, hospitals, clinics, residential care"), tags$dd("Colorado Department of Education school locations and CDPHE licensed health facilities (geodata.colorado.gov), used on the Nearby schools & health care tab."))))))),
   nav_panel("Trends",
-    card(card_header("Hazardous-trade firms and sites listed, 1871\u20131992: both directory series on one timeline"), unit_note("pre-1960 firms (street address, or the town centre when the sidebar includes town-placed listings) and 1965\u201392 sites (street addresses) in the Denver study area (City and County of Denver plus the 147 2010 census tracts within 10 km of downtown), counted per directory edition"),
+    card(card_header("Hazardous-trade firms and sites listed, 1871\u20132002: both directory series on one timeline"), unit_note("pre-1960 firms (street address, or the town centre when the sidebar includes town-placed listings) and 1965\u20132002 sites (street addresses) in the Denver study area (City and County of Denver plus the 147 2010 census tracts within 10 km of downtown), counted per directory edition"),
          plotlyOutput("p_timeline", height = 320),
-         tags$small(class = "text-muted", "Brown: hazardous trades found in the Colorado State Business Directory (34 editions, every trade, OCR'd scans; counts depend on each edition's coverage and scan quality). Orange: hazardous-sector sites in the Directory of Colorado Manufacturers (25 editions, manufacturers only). The two series are not on the same footing \u2014 the business directories list far more small trades \u2014 but together they trace the whole span. Twelve of the 25 manufacturers' directory editions reached us as partial scans - typically the scan stops at Denver or Colorado Springs and the counties after them are missing - and are drawn hollow or dropped (complete: 1965-68, 1970, 1973-74, 1977, 1980, 1983, 1988, 1990, 1992); the Data & downloads tab lists what each edition contains. Both respond to the sidebar filters.")),
+         tags$small(class = "text-muted", "Brown: hazardous trades found in the Colorado State Business Directory (34 editions, every trade, OCR'd scans; counts depend on each edition's coverage and scan quality). Orange: hazardous-sector sites in the Directory of Colorado Manufacturers (25 editions, manufacturers only). The two series are not on the same footing \u2014 the business directories list far more small trades \u2014 but together they trace the whole span. Three of the 25 manufacturers' directory editions (1961, 1962 and 1984) reached us as partial scans and are left out; the 22 complete editions are drawn. The Data & downloads tab lists what each edition contains. Both respond to the sidebar filters.")),
     layout_columns(col_widths = c(6, 6),
       card(card_header("Hazardous-sector sites listed per directory edition, by sector"), unit_note("sites (street addresses) in the Denver study area (City and County of Denver plus the 147 2010 census tracts within 10 km of downtown), counted per edition"), plotlyOutput("p_sector", height = 420)),
       card(card_header("…by current regulatory status"), unit_note("sites (street addresses) in the Denver study area (City and County of Denver plus the 147 2010 census tracts within 10 km of downtown), counted per edition"), plotlyOutput("p_status", height = 420))),
@@ -351,7 +352,7 @@ ui <- page_navbar(id = "nav",
   nav_panel("What became of the sites",
     layout_columns(col_widths = c(3, 6, 3),
       card(card_header("Denver's historical hazardous sites on today's parcels"), unit_note("sites matched to today's assessor parcels, City and County of Denver"),
-           radioButtons("sf_series", "Sites", c("Manufacturers' directory sites, complete editions 1965\u20131992" = "S", "Business-directory hazardous trades 1891\u20131956 (street level)" = "H")),
+           radioButtons("sf_series", "Sites", c("Manufacturers' directory sites, complete editions 1965\u20132002" = "S", "Business-directory hazardous trades 1891\u20131956 (street level)" = "H")),
            checkboxGroupInput("sf_use", "Current parcel use", choices = names(USE_COL)[1:6], selected = names(USE_COL)[1:6]),
            checkboxInput("sf_sens", "Only residential, school, park or health parcels with no matching cleanup record", FALSE),
            radioButtons("sf_zyear", "Zoning drawn under the sites", c("None" = "none", ZYEARS), selected = "today"),
@@ -362,7 +363,7 @@ ui <- page_navbar(id = "nav",
       card(card_header("Current use of the former sites"), unit_note("sites matched to today's assessor parcels, City and County of Denver"), plotlyOutput("p_sf_use", height = 300), tableOutput("t_sf_zone"),
            tags$small(class = "text-muted", "Share of each series' sites by the assessor's current property class. 'Rebuilt' = the present building is newer than the site's last directory listing (a redevelopment indicator, not a closure date); 'zoned industrial' = I-A, I-B or I-MX districts of the 2010 code."))),
     card(card_header("Current use by the decade a site was last listed"), unit_note("sites matched to today's assessor parcels, City and County of Denver"), tableOutput("t_sf_dec"),
-         tags$small(class = "text-muted", "Sites that left the directory earlier have had longer to be converted, so the rows are not a conversion rate; they show what stands today on the sites of each cohort. The 1990s row is the sites still listed in 1990 or 1992, the last complete editions.")),
+         tags$small(class = "text-muted", "Sites that left the directory earlier have had longer to be converted, so the rows are not a conversion rate; they show what stands today on the sites of each cohort. The 2000s row is the sites still listed in 2002, the last edition.")),
     h5(class = "mt-3 mb-2", "Zoning, 1929 to today"),
     tags$p(class = "small text-muted", "Every Denver zoning map available in digital form: the 1925 ordinance as amended to January 1929 and to April 1944 (Denver Public Library scans, classified for this project), the zone map of 1 July 1955 drawn for the comprehensive ordinance that replaced the 1925 one (Zone map, City and County of Denver, July 1, 1955. History Colorado. rG4314 .D4G44 1955 .D4.; only its industrial districts were classified), the National Zoning Atlas layer of October 2023 (C. Makarewicz, CU Denver), and the city's official zoning map today, which records the year of the ordinance that last zoned each district. Later citywide maps before 2010 have not been digitised (the library holds them in print), so there is a gap between 1955 and 2023."),
     tags$details(tags$summary(tags$small("See the 1955 zone map and its industrial districts")),
@@ -382,7 +383,7 @@ ui <- page_navbar(id = "nav",
       card(card_header("Hazardous sites standing in an industrial district, each year"), unit_note("street-located sites within the part of the City and County of Denver covered by both the 1929 and 1944 map sheets (203 km²; half the county, the city as built by 1944)"), tableOutput("t_zsites"),
            tags$small(class = "text-muted", "The 1929 and 1944 columns ask whether the land was zoned industrial before the 1965–2002 firms were listed; housing allowed = residential, mixed-use or I-MX districts."))),
     card(card_header("Tracts zoned for industry in 1929 and today: who lived there, 1970–2020"), unit_note("2010 census tracts within 10 km of downtown that lie at least half within the 1929 and 1944 map sheets and Denver County; 'industrial' = 20% or more of the tract's land in industrial districts"), tableOutput("t_zpaths"),
-         tags$small(class = "text-muted", "Population-weighted means of tracts with 200+ residents. Between 1990 and 2020 the tracts whose industrial zoning has since been removed lost much of their Hispanic and Black population and their poverty fell by more than half, while tracts still zoned industrial changed less: they stayed largely Hispanic (49% in 1990, 44% in 2020), though their Black share (22% to 14%) and poverty rate (36% to 21%) also fell. Only one tract became industrial after 1929. A description, not an estimate of what rezoning caused.")),
+         tags$small(class = "text-muted", "Population-weighted means of tracts with 200+ residents. Between 1990 and 2020 the tracts whose industrial zoning has since been removed more than doubled in population while their Hispanic and Black shares (45% to 25% and 26% to 7%) and their poverty rate (33% to 14%) fell, while tracts still zoned industrial changed less: they stayed largely Hispanic (49% in 1990, 44% in 2020), though their Black share (22% to 14%) and poverty rate (36% to 21%) also fell. Only one tract became industrial after 1929. A description, not an estimate of what rezoning caused.")),
     h5(class = "mt-3 mb-2", "The whole study area in 2023 (National Zoning Atlas)"),
     tags$p(class = "small text-muted", "The 2023 layer was compiled by Carrie Makarewicz (University of Colorado Denver) for the National Zoning Atlas and is shown here with her permission. It is not available for download from this site; to request it, use the form on the ", tags$a(href = "https://storymaps.arcgis.com/stories/adb86c7ab2624e95a84566fecb8a6f6d", target = "_blank", "Denver-metro zoning StoryMap"), "."),
     layout_columns(col_widths = c(7, 5),
@@ -440,7 +441,7 @@ ui <- page_navbar(id = "nav",
       card(card_header("Do the directory sites fall on industrial land?"), unit_note("street-located sites in the study area; a site counts if industrial land lies within 30 m"), tableOutput("t_lu_sites"),
            tags$small(class = "text-muted", "An independent check on the inventory: the land-use maps were drawn from aerial photographs without reference to the directories. Sites on no current inventory are the project's 'hidden' sites."))),
     layout_columns(col_widths = c(5, 7),
-      card(card_header("What replaced the 1965\u201392 sites' industrial land, 1977 to 1997"), unit_note("land under each site point"), tableOutput("t_lu_trans")),
+      card(card_header("What replaced the 1965\u20132002 sites' industrial land, 1977 to 1997"), unit_note("land under each site point"), tableOutput("t_lu_trans")),
       card(card_header("Tracts that lost their industrial land: who lived there"), unit_note("2010 census tracts within 10 km of downtown, at least 90% mapped; industrial = 10% or more of the tract's land in industrial use"), tableOutput("t_lu_paths"),
            tags$small(class = "text-muted", "Population-weighted means of tracts with 200+ residents; 1957 land use is set against the 1960 census, 1997 against 2000. A description, not an estimate of what the change in land use caused."))),
     h5(class = "mt-3 mb-2", "Freeways"),
@@ -467,7 +468,7 @@ ui <- page_navbar(id = "nav",
             tags$small(class = "text-muted", "Area weighting assumes residents were spread evenly within each tract, so small projects inherit their surrounding tracts' composition. Hispanic origin is first counted in 1960 and poverty in 1970."))))),
   nav_panel("Lifespan of 1940 residents",
     card(card_header("Where Denver's residents lived in 1940, and how long they lived"),
-      tags$p("CenSoc (UC Berkeley) links people counted in the 1940 census to Social Security death records. Every linked Denver resident of 1940 was placed at the street address where the census found them, and features of that address were measured: the 1929 zoning district, industrial land nearby in 1937 (USGS aerial-photograph maps), hazardous trades listed in the city directories up to 1940, the 1938 HOLC grade, and the 1965\u201392 hazardous sites. Age at death is compared among people born in the same year."),
+      tags$p("CenSoc (UC Berkeley) links people counted in the 1940 census to Social Security death records. Every linked Denver resident of 1940 was placed at the street address where the census found them, and features of that address were measured: the 1929 zoning district, industrial land nearby in 1937 (USGS aerial-photograph maps), hazardous trades listed in the city directories up to 1940, the 1938 HOLC grade, and the 1965\u20132002 hazardous sites. Age at death is compared among people born in the same year."),
       uiOutput("cs_counts"),
       unit_note("person, at their 1940 street address (Denver residents of 1940 linked to a death record; people in institutions excluded). Only group averages and model estimates are shown; no individual records.")),
     layout_columns(col_widths = c(5, 7),
@@ -495,7 +496,7 @@ ui <- page_navbar(id = "nav",
       tags$ul(
         tags$li("Men who lived in 1940 in a 1929 industrial district died about 1.3 years younger than other Denver men born the same year, and about 0.7 years younger once their own and their household's 1940 circumstances are taken into account (an estimate too imprecise to rule out no difference). More industrial land within 250 m of the home went with shorter lives (about 0.2 years per 10 percentage points)."),
         tags$li("Commercial land nearby, a check for simply living somewhere busy and central, shows nothing."),
-        tags$li("The HOLC D gap shrinks to about a sixth of a year once household circumstances are accounted for: the grade mostly reflects who lived there. Hazardous trades counted as firms, and the 1965\u201392 hidden sites, show little once circumstances are accounted for."),
+        tags$li("The HOLC D gap shrinks to about a sixth of a year once household circumstances are accounted for: the grade mostly reflects who lived there. Hazardous trades counted as firms, and the 1965\u20132002 hidden sites, show little once circumstances are accounted for."),
         tags$li("Within a single 1940 enumeration district the industrial-land difference disappears, so it lies between neighbourhoods and could reflect something else about them. Men and women dying at 65+ in 1988\u20132005 show the same direction, much weaker."),
         tags$li("The gap for men is concentrated among those aged 15\u201329 in 1940 (about 1.3 years in an industrial district, imprecisely estimated; 0.5 years per 10 points of industrial land). It holds when each man's own 1940 job, or his household head's, is taken into account: hazardous-industry jobs themselves show nothing. Residents of industrial districts were linked to a death record about as often as other residents and were as likely to die in the Denver area; in the Numident file, people within 500 m of a listed hazardous trade were linked somewhat less often."),
         tags$li("The survival-model check (Gompertz, deaths 1975\u20132005) points the same way for the industrial district (hazard ratio 1.07) and the D grade (1.09, 0.95\u20131.25), neither statistically clear, and shows nothing for industrial land: treat the size of the industrial-land gradient with caution."),
@@ -510,7 +511,7 @@ ui <- page_navbar(id = "nav",
                               selected = c("holc", "cov", "firms")),
            conditionalPanel("input.rl_layers.includes('zon')", radioButtons("rl_zyear", "Zoning year", ZYEARS, inline = FALSE), tags$small(class = "text-muted", "1944: districts changed since 1929 are outlined (dashed). 1955: the industrial districts (I-1, I-2) of the zone map of 1 July 1955 (Zone map, City and County of Denver, July 1, 1955. History Colorado. rG4314 .D4G44 1955 .D4.). Today: the city's official zoning map; 2023: the National Zoning Atlas layer (C. Makarewicz, CU Denver; to obtain it, use the request form on the ", tags$a(href = "https://storymaps.arcgis.com/stories/adb86c7ab2624e95a84566fecb8a6f6d", target = "_blank", "StoryMap"), "). ", "Denver's first zoning ordinance (February 1925) as shown on the official Building Zone Map revised to January 1929 (Denver Public Library, CG4314 .D4 G44 1929), georeferenced from 15 street intersections and park corners (RMSE 19 m) and classified by hatch pattern: Industrial A, Industrial B and Commercial districts; everything else was Residence A–E or Business. Residence E (apartments) shares a hatch with Industrial A and is told apart only by lot lines, so a few platted blocks are uncertain (R/zoning_1925.R).")),
            conditionalPanel("input.rl_layers.includes('ed30')", selectInput("rl_edvar", "Shade 1930 districts by", c("Black (%)" = "pct_black", "Hispanic (%)" = "pct_hisp", "Foreign born (%)" = "pct_fb", "Laborers (%)" = "pct_laborers",
-                                                                                 "Racial covenants recorded 1931-35" = "covenants", "HOLC class of the district (1938)" = "grade", "Hazardous firms before the map (to 1937)" = "firms_pre1938", "Hazardous firms after the map (1938-56)" = "firms_1938_1956", "Hazardous-sector sites 1965-1992" = "firms_1961_2002"))),
+                                                                                 "Racial covenants recorded 1931-35" = "covenants", "HOLC class of the district (1938)" = "grade", "Hazardous firms before the map (to 1937)" = "firms_pre1938", "Hazardous firms after the map (1938-56)" = "firms_1938_1956", "Hazardous-sector sites 1965-2002" = "firms_1961_2002"))),
            conditionalPanel("input.rl_layers.includes('firms')", radioButtons("rl_firms", "Hazardous-trade firms listed (orange-red dots)", c("Before the map: 1871-1937 (street level)" = "pre", "1921-1937 only" = "mid", "After the map: 1938-1956" = "post"), selected = "pre")),
            tags$small(class = "text-muted",
              "The Home Owners' Loan Corporation graded Denver's neighbourhoods A (\u2018best\u2019) to D (\u2018hazardous\u2019) in 1938; its appraisers' forms record what they saw as detrimental influences, the share of foreign-born and Black families and any \u2018infiltration\u2019. ",
@@ -605,7 +606,7 @@ ui <- page_navbar(id = "nav",
       card(card_header("Phases of Colorado manufacturing: share of listed firms by industry, 1965–2002 (all manufacturers, complete editions)"), unit_note("firms statewide, per edition"), plotlyOutput("p_mix", height = 420),
            tags$small(class = "text-muted", "* = Frickel & Elliott hazardous sector. Shares of firm–industry pairs among firms with an industry code in each edition (a firm printed with codes in several major groups counts once in each); the directories' coverage changes between editions.")),
       card(card_header("How long did firms stay listed?"), unit_note("firms statewide"), plotlyOutput("p_longev", height = 420),
-           tags$small(class = "text-muted", "Years between a firm's first and last listing (firms linked across editions). Firms still listed in 1992 or first listed in 1965 are cut off by the directory's own span."))),
+           tags$small(class = "text-muted", "Years between a firm's first and last listing (firms linked across editions). Firms still listed in 2002 or first listed in 1965 are cut off by the directory's own span."))),
     layout_columns(col_widths = c(7, 5),
       card(card_header("Do hazardous sectors cluster more than manufacturing in general? Ellison–Glaeser index by edition, statewide"), unit_note("1 km grid cells, all of Colorado"), plotlyOutput("p_eg_co", height = 380),
            tags$small(class = "text-muted", "As on the Trends tab, for all of Colorado (1 km cells).")),
@@ -641,7 +642,7 @@ ui <- page_navbar(id = "nav",
     layout_columns(col_widths = c(7, 5),
       card(card_header("Health today, by the industrial history of the tract"), unit_note("2010 census tracts within 10 km of downtown plus the City and County of Denver; population-weighted means"),
            div(style = "overflow-x:auto", tableOutput("t_cx_health")),
-           tags$small(class = "text-muted", "Tracts grouped by the historical sites inside them (1965\u201392 hazardous-sector manufacturers on a current inventory = known, on none = hidden; street-level hazardous trades before 1960). PLACES values are % of adults; these are descriptive comparisons that do not adjust for income, age or smoking.")),
+           tags$small(class = "text-muted", "Tracts grouped by the historical sites inside them (1965\u20132002 hazardous-sector manufacturers on a current inventory = known, on none = hidden; street-level hazardous trades before 1960). PLACES values are % of adults; these are descriptive comparisons that do not adjust for income, age or smoking.")),
       card(card_header("Superfund and lead in north Denver"), unit_note("EPA Superfund operable units; CDPHE modelled lead-risk decile by tract"),
            tags$p(class = "small", "The Vasquez Boulevard/I-70 Superfund site covers about 4.5 square miles of Globeville, Elyria-Swansea, Cole, Clayton and Curtis Park, contaminated with lead and arsenic from the Omaha & Grant and Argo smelters (1870s to early 1900s). EPA sampled about 99% of some 4,500 residential properties and replaced the soil at about 800; the residential unit was deleted from the National Priorities List in 2019 (CDPHE)."),
            tableOutput("t_cx_rod"),
@@ -733,7 +734,7 @@ ui <- page_navbar(id = "nav",
            tags$small(class = "text-muted", "CBP: Eckert, Fort, Schott & Yang (2021) raw county files (1975–85 National Archives, 1986+ Census Bureau). NHGIS: county manufacturing tables 1880–1940 (IPUMS NHGIS). Atack–Bateman–Weiss: Census of Manufactures samples 1870, 1880 (Vanderbilt / ICPSR). Rscript R/benchmarks.R reproduces this tab.")),
       div(
         layout_columns(col_widths = c(6, 6),
-          card(card_header("1977–1992: manufacturing establishments in Colorado — County Business Patterns vs the complete editions of the Directory of Colorado Manufacturers"), unit_note("Colorado counties (state totals)"), plotlyOutput("p_bm_state", height = 360),
+          card(card_header("1976–2002: manufacturing establishments in Colorado — County Business Patterns vs the complete editions of the Directory of Colorado Manufacturers"), unit_note("Colorado counties (state totals)"), plotlyOutput("p_bm_state", height = 360),
                tags$small(class = "text-muted", "CBP counts every establishment with a payroll (SIC 20–39 to 1997, NAICS 31–33 from 1998), from administrative records; the directory lists firms that answered the publisher's questionnaire. The ratio is the directory's coverage rate; it varies by edition mainly with how much of each volume was scanned (see the table), which is why edition-to-edition changes in site counts on the Trends tab should be read against this chart.")),
           card(card_header("County agreement"), unit_note("Colorado counties"), tableOutput("t_bm_fit"), uiOutput("bm_fit_note"))),
         layout_columns(col_widths = c(7, 5),
@@ -752,7 +753,7 @@ ui <- page_navbar(id = "nav",
                   "Three editions (1961, 1962, 1984) are partial scans that stop part-way through the geographic section or miss pages, so they are set aside until CU Boulder Libraries supplies the missing pages (the other nine editions once partial, 1971, 1976, 1979, 1982, 1985, 1986, 1993, 1999 and 2002, arrived as full scans on 16 December 2026): ",
                   "sites, firm histories, corridors, the census panels, the redlining comparisons, the site-fate parcel matches and the health models are all built from the complete editions (config/editions.json; the full-inventory files are kept in data/full_inventory/). ",
                   "Where an analysis needs 'firms of the decade' for 2000, 2010 or 2020 it uses the published window, 1983\u20131992, which measures nearness to historically listed sites, not active industry; the paper's SI (Tables S13\u2013S14) repeats the results with the 1993, 1999 and 2002 editions. The Data & downloads tab lists what every edition contains."),
-          tags$dt("Historical hazardous sites, 1965\u20131992 (complete editions)"),
+          tags$dt("Historical hazardous sites, 1965\u20132002 (complete editions)"),
           tags$dd("Every manufacturer listed in the Colorado Directory of Manufacturers (25 editions, CU Boulder Libraries scans, OCR'd with Tesseract) ",
                   "whose industry code falls in Frickel & Elliott's hazardous sectors: SIC 28 chemicals, 29 petroleum, 30 rubber & plastics, 33 primary metals, ",
                   "34 fabricated metals, 35 industrial machinery, 37 transportation equipment. Addresses are geocoded offline on US Census TIGER/Line 2023 address ranges; ",
@@ -773,7 +774,7 @@ ui <- page_navbar(id = "nav",
           tags$dt("Firms at this site (popups)"),
           tags$dd("All manufacturers the directories list at the site, linked across editions, with the street address each was listed at: a site is a cluster of listings within 30 m of one another, not a parcel, so next-door premises appear as one site. What the directory says they made, year established and employment class are as printed (uncorrected OCR)."),
           tags$dt("Industrial corridors (500 m cells)"),
-          tags$dd("Every 500 m grid cell (UTM 13N) with a street-level-geocoded manufacturer in the complete editions 1965\u20131992, classed by how long industry stayed: persistent (first listed by 1968, still listed in 1990 or later, with a firm in at least 60% of the editions in between), ",
+          tags$dd("Every 500 m grid cell (UTM 13N) with a street-level-geocoded manufacturer in the complete editions 1965\u20132002, classed by how long industry stayed: persistent (first listed by 1968, still listed in 1990 or later, with a firm in at least 60% of the editions in between), ",
                   "persistent with sector turnover (dominant 2-digit SIC sector changed, three or more sectors led the cell), emerging (first listed 1980 or later), former (last listed 1980 or earlier) and intermittent (the rest). Popups give first and last edition, peak number of firms, ",
                   "first and last dominant sector and any street-level pre-1960 hazardous trade in the cell. Clustering (Ellison\u2013Glaeser) and succession statistics are on the Trends tab; Rscript R/corridors.R reproduces them."),
           tags$dt("Census tracts 1940\u20132020 (Denver 1880\u20132020 tab)"),
@@ -798,7 +799,7 @@ ui <- page_navbar(id = "nav",
                   "where they are compared with HOLC areas or 2010 tracts, their counts are area-weighted onto those units in the same way as the tracts."),
           tags$dt("HOLC 1938 redlining map (Redlining & covenants tab)"),
           tags$dd("The Home Owners' Loan Corporation's Residential Security Map of Denver (1938) and the appraisers' area-description forms, from Mapping Inequality (Nelson, Winling et al., University of Richmond Digital Scholarship Lab; spatial data CC-BY-NC), ",
-                  "with their crosswalk of HOLC areas to 2010 census tracts. HOLC graded only residential neighbourhoods, A ('best') to D ('hazardous'); areas it judged non-residential were outlined but not graded and labelled Industrial or Commercial - Denver has 16 such zones, drawn in grey and lilac on the map, holding 16% of HOLC's land area and 15% of the 1940 population but 86% of the pre-map hazardous trades (the Industrial zone alone: 12% of the land, 6% of the population). The tab reads the grades against the reconstructed 1930 and 1940 districts (area-weighted), the firms of 1921\u201340 and the 1940\u20132020 tract panel. Rscript R/holc_covenants.R."),
+                  "with their crosswalk of HOLC areas to 2010 census tracts. HOLC graded only residential neighbourhoods, A ('best') to D ('hazardous'); areas it judged non-residential were outlined but not graded and labelled Industrial or Commercial - in Denver one Industrial and one Commercial zone, each in several pieces, drawn in grey and lilac on the map, holding 16% of HOLC's land area and 15% of the 1940 population but 86% of the pre-map hazardous trades (the Industrial zone alone: 12% of the land, 6% of the population). The tab reads the grades against the reconstructed 1930 and 1940 districts (area-weighted), the firms of 1921\u201340 and the 1940\u20132020 tract panel. Rscript R/holc_covenants.R."),
           tags$dt("Denver 1925 zoning ordinance (Map and Redlining tabs)"),
           tags$dd("Building Zone Map, City and County of Denver, as adopted by the City Council February 1925, revised to January 1, 1929 (Denver Public Library Western History Collection, CG4314 .D4 G44 1929; the 1944 revision is CG4314 .G44 1944). ",
                   "The scan is a monochrome hatched map; a texture classifier labelled 32-pixel cells by hatch pattern as Industrial A, Industrial B or Commercial districts (residence and business districts are not drawn), and R/zoning_1925.R georeferenced it from 15 street intersections and park corners resolved to TIGER road intersections (affine fit, RMSE about 19 m). ",
@@ -816,7 +817,7 @@ ui <- page_navbar(id = "nav",
                   "and residents' distance to the nearest firm computed at the building. The app shows only enumeration-district aggregates, firm points and model results; the person- and building-level files ",
                   "stay with the project under Brown's conditions of use (no redistribution). Rscript R/denver_1880.R reproduces the analysis from Brown's downloads."),
           tags$dt("Denver 1950\u20132020 by census tract (Denver 1880\u20132020 tab)"),
-          tags$dd("The district analyses carried forward on the 147 2010 tracts within 10 km of downtown (earlier censuses interpolated; see Census tracts 1940–2020 below; tract-years under 200 residents dropped; robustness on fixed sets of tracts and with distance to downtown controlled): firms of the decade from the business directory (1941-60) and the manufacturers' directory (1961-1992 complete editions; 2000, 2010 and 2020 use the published window, 1983-1992, i.e. proximity to historically listed sites), ",
+          tags$dd("The district analyses carried forward on the 147 2010 tracts within 10 km of downtown (earlier censuses interpolated; see Census tracts 1940–2020 below; tract-years under 200 residents dropped; robustness on fixed sets of tracts and with distance to downtown controlled): firms of the decade from the business directory (1941-60) and the manufacturers' directory (the complete editions of 1965-1990 for 1970, 1980 and 1990; 2000, 2010 and 2020 use the published window, 1983-1992, i.e. proximity to historically listed sites), ",
                   "distance from each tract centroid to the nearest one, population-weighted regressions on log distance, tracts with vs without a firm, and firm shares by population quartile. Measures are the tract tables' (race, Hispanic origin from 1960, nativity, poverty from 1970, tenure, value, rent). Rscript R/denver_tracts_1950_2020.R."),
           tags$dt("Denver 1880\u20131940 (IPUMS USA full count)"),
           tags$dd("The complete-count census microdata for 1880, 1900, 1910, 1920, 1930 and 1940 (Ruggles et al., IPUMS USA), Colorado only, aggregated to enumeration districts (Rscript R/fetch_ipums_fullcount.R): ",
@@ -975,7 +976,7 @@ server <- function(input, output, session) {
                         esc(pet$release_source), esc(pet$release_cause)))
     if (!is.null(ur_poly)) m <- m |> addPolygons(data = ur_poly, color = "#4a1486", weight = 2, fillColor = "#9e9ac8", fillOpacity = 0.25, dashArray = ifelse(ur_poly$boundary_confidence == "mapped boundary", NA, "4"),
         group = "Urban renewal projects", options = pathOptions(pane = "tr"),
-        popup = sprintf("<b>%s</b> urban-renewal project (%s\u2013%s)<br>%s<br>Families in the project area: %s (white %s, non-white %s) · substandard dwellings: %s<br>Historical hazardous sites inside: %s pre-1960, %s 1965\u201392<br><small>Renewing Inequality, University of Richmond (federal reports, 1955\u20131966)</small>",
+        popup = sprintf("<b>%s</b> urban-renewal project (%s\u2013%s)<br>%s<br>Families in the project area: %s (white %s, non-white %s) · substandard dwellings: %s<br>Historical hazardous sites inside: %s pre-1960, %s 1965\u20132002<br><small>Renewing Inequality, University of Richmond (federal reports, 1955\u20131966)</small>",
                         tools::toTitleCase(ur_poly$project), ur_poly$first_year, ur_poly$last_year, ur_poly$boundary_confidence, ifelse(is.na(ur_poly$total_families), "not reported", ur_poly$total_families),
                         ifelse(is.na(ur_poly$white_families), "\u2013", ur_poly$white_families), ifelse(is.na(ur_poly$nonwhite_families), "\u2013", ur_poly$nonwhite_families),
                         ifelse(is.na(ur_poly$substandard_dwellings), "\u2013", ur_poly$substandard_dwellings), ur_poly$historical_sites_inside, ur_poly$sites_1965_92_inside))
@@ -1310,7 +1311,7 @@ server <- function(input, output, session) {
     d$predictor <- c("log1p(firm_years)" = "All manufacturing, firm-years", "log1p(haz_firm_years)" = "Hazardous sectors, firm-years", "log1p(hidden_sites)" = "Hazardous sites on no list")[d$predictor]
     data.frame(Outcome = d$outcome, Predictor = d$predictor, Estimate = sprintf("%+.2f", d$b), SE = sprintf("%.2f", d$se), p = ifelse(d$p < 0.001, "<0.001", sprintf("%.3f", d$p))) })
   output$t_co_gc <- renderTable({ req(co_gcd); d <- co_gcd[co_gcd$city != "Denver", ]; d$step[d$step == "business, industrial or fire district"] <- "business / industrial"
-    setNames(d[order(d$city, match(d$step, c("best", "middle", "worst", "business / industrial"))), ], c("City", "Grade (common scale)", "Areas", "km²", "1965–1980", "1981–1992")) }, digits = 2)
+    setNames(d[order(d$city, match(d$step, c("best", "middle", "worst", "business / industrial"))), ], c("City", "Grade (common scale)", "Areas", "km²", "1965–1980", "1981–1992", "1993–2002")) }, digits = 2)
 
   # ---- Denver over time: NHGIS tract panel on 2010 tracts + firms active in the decade
   output$p_pan <- renderPlotly({
@@ -1320,14 +1321,14 @@ server <- function(input, output, session) {
     d <- pan_trend()$d |> filter(tracts >= 15)
     validate(need(nrow(d) > 0, "Too few tracts with this measure to draw a series."))
     ggplotly(ggplot(d, aes(census, val, colour = group, group = group, text = sprintf("%s, %s: %s (%s tracts)", group, census, round(val, 1), tracts))) + geom_line() + geom_point(size = 2) +
-               scale_colour_manual(values = c("Active hazardous firm in tract" = "#d1491f", "Legacy only (firms gone)" = "#7a4aa8", "Never a hazardous firm" = "#7f8c8d")) +
+               scale_colour_manual(values = c("Active hazardous firm in tract" = "#d1491f", "Legacy only (firms gone)" = "#7a4aa8", "None listed through 1992" = "#7f8c8d")) +
                scale_x_continuous(breaks = seq(1940, 2020, 10)) + labs(x = "Census", y = lab, colour = NULL) + theme_minimal(), tooltip = "text") |> hleg() })
   output$pan_title <- renderText({ v <- input$pan_var; lab <- names(PAN_VARS)[PAN_VARS == v]; if (!length(lab)) "Census tracts, 1940\u20132020" else paste0(lab, ", 1940\u20132020") })
   pan_trend <- reactive({ v <- input$pan_var; req(v %in% names(den_pan))
     b <- den_pan |> filter(!is.na(.data[[v]]), !is.na(pop), pop > 0, core)
     yrs <- sort(unique(b$census)); keep <- NULL
     if (isTRUE(input$pan_bal)) { keep <- b |> count(GEOID) |> filter(n == length(yrs)) |> pull(GEOID); b <- b |> filter(GEOID %in% keep) }
-    d <- b |> mutate(group = case_when(firms_haz > 0 ~ "Active hazardous firm in tract", legacy_haz > 0 ~ "Legacy only (firms gone)", TRUE ~ "Never a hazardous firm")) |>
+    d <- b |> mutate(group = case_when(firms_haz > 0 ~ "Active hazardous firm in tract", legacy_haz > 0 ~ "Legacy only (firms gone)", TRUE ~ "None listed through 1992")) |>
       group_by(census, group) |> summarise(val = weighted.mean(.data[[v]], pop), tracts = n(), .groups = "drop")
     list(d = d, yrs = yrs, n_bal = length(keep)) })
   output$pan_note <- renderUI({ tt <- pan_trend(); d <- tt$d; drop <- d |> filter(tracts < 15)
@@ -1393,7 +1394,7 @@ server <- function(input, output, session) {
       else px <- px |> addControl(sprintf("<div style='background:#fff3cd;padding:6px 10px;border-radius:4px;max-width:260px'><b>%s: not in the %s tract tables</b><br><small>Hispanic from 1960, poverty from 1970, foreign born not in 1950/1990 tract tables.</small></div>", lab, y), position = "bottomright", layerId = "ednote")
       if (isTRUE(input$ed_firms)) { a <- list("1950" = c(1941, 1950), "1960" = c(1951, 1960), "1970" = c(1961, 1970), "1980" = c(1971, 1980), "1990" = c(1981, 1990), "2000" = c(1983, 1992), "2010" = c(1983, 1992), "2020" = c(1983, 1992))[[as.character(y)]]
         f <- if (y <= 1960) { if (is.null(hist)) NULL else hist |> filter(precision != "town", !is.na(lat), fe_hazard %in% c(TRUE, "True"), first_year <= a[2], last_year >= a[1]) |> transmute(lon, lat, name, info = years) }
-             else { ss <- sites |> filter(!is.na(lat), fe_hazard %in% c(TRUE, "True"), first_year <= a[2], last_year >= a[1]); ss |> transmute(lon, lat, name = address, info = paste(first_year, last_year, sep = "-")) }
+             else { ids <- site_yr$site_id[site_yr$year >= a[1] & site_yr$year <= a[2] & grepl(FE_PAT, site_yr$sectors)]; ss <- sites |> filter(!is.na(lat), fe_hazard %in% c(TRUE, "True"), site_id %in% ids); ss |> transmute(lon, lat, name = address, info = paste(first_year, last_year, sep = "-")) }
         if (!is.null(f) && nrow(f)) px <- px |> addCircleMarkers(data = f, ~lon, ~lat, radius = 4, color = "#000000", weight = 1, fillColor = "#d1491f", fillOpacity = 0.9, group = "firms", options = pathOptions(pane = "haz"), label = sprintf("%s (%s)", f$name, f$info)) }
       return(px) }
     if (is.null(eds) || !v %in% names(eds)) return(); d <- eds[eds$year == y, ]; x <- d[[v]]; lab <- names(ED_VARS)[ED_VARS == v]
@@ -1605,7 +1606,7 @@ server <- function(input, output, session) {
   output$t_lu_zone <- renderTable({ req(lu_zone); d <- lu_zone
     data.frame(`1929 zoning` = d$zoning, Year = d$year, `Industrial use (sq km)` = d$industrial_use_km2, `% of the district in industrial use` = d$pct_of_zone_in_industrial_use, `Share of all industrial use (%)` = d$share_of_all_industrial_use, check.names = FALSE) }, digits = 1, striped = TRUE, spacing = "xs")
   output$t_lu_sites <- renderTable({ req(lu_sites); d <- lu_sites
-    data.frame(Sites = ifelse(grepl("^Hazardous-sector", d$series), "1965\u201392 manufacturers", "Pre-1960 trades"), Status = d$status, Year = d$year, n = d$sites, `% on industrial land` = d$pct_on_industrial_land, check.names = FALSE) }, digits = 1, striped = TRUE, spacing = "xs")
+    data.frame(Sites = ifelse(grepl("^Hazardous-sector", d$series), "1965\u20132002 manufacturers", "Pre-1960 trades"), Status = d$status, Year = d$year, n = d$sites, `% on industrial land` = d$pct_on_industrial_land, check.names = FALSE) }, digits = 1, striped = TRUE, spacing = "xs")
   output$t_lu_trans <- renderTable({ req(lu_trans); d <- lu_trans[lu_trans$land_use_1977 == "Industrial", ]
     data.frame(`1977` = d$land_use_1977, `1997` = d$land_use_1997, Sites = d$N, `%` = d$pct_of_1977_group, check.names = FALSE) }, digits = 1, striped = TRUE, spacing = "xs")
   output$t_lu_paths <- renderTable({ req(lu_paths); d <- lu_paths
@@ -1638,7 +1639,7 @@ server <- function(input, output, session) {
       layout(xaxis = list(title = "Mean age at death (years)", range = c(min(d$adj_mean_age_at_death) - 0.8, max(d$adj_mean_age_at_death) + 0.8)), yaxis = list(title = "", automargin = TRUE), margin = list(l = 10, t = 10)) })
   CS_EXP <- c(zone_ind = "1929 industrial district", ind10 = "Industrial land within 250 m, 1937 (per 10 points)", haz_500 = "Hazardous trade within 500 m (to 1940)",
               haz_kz = "Hazardous trades to 1940 (per SD)", com10 = "Commercial land within 250 m (check)", holc_D = "HOLC grade D (vs A/B)",
-              hidden_kz = "1965\u201392 sites on no inventory (per SD)", known_kz = "1965\u201392 sites on an inventory (per SD)")
+              hidden_kz = "1965\u20132002 sites on no inventory (per SD)", known_kz = "1965\u20132002 sites on an inventory (per SD)")
   cs_mods <- reactive({ req(cs_mod, input$cs_file); d <- cs_pick(cs_mod, CS_FILE[[input$cs_file]]); d <- d[d$term %in% names(CS_EXP) & grepl("^M[123]:", d$model), ]
     d$m <- substr(d$model, 1, 2); d$feature <- CS_EXP[d$term]; d })
   output$p_cs_coef <- renderPlotly({ d <- cs_mods(); d <- d[d$m %in% input$cs_models, ]; req(nrow(d))
@@ -1698,11 +1699,11 @@ server <- function(input, output, session) {
                                                    group = "Petroleum releases", options = pathOptions(pane = "pts"), popup = sprintf("<b>%s</b><br>%s<br>Reported %s · %s", esc(pet$site_name), esc(pet$address), pet$release_year, esc(pet$status)))
     if (!is.null(sites)) { hs <- sites[sites$fe_hazard %in% c(TRUE, "True") & !is.na(sites$lat), ]
       m <- m |> addCircleMarkers(data = hs, ~lon, ~lat, radius = 3, color = "#222222", weight = 0.6, fillColor = ifelse(hs$radar == "Not on any list", "#e6550d", "#3182bd"), fillOpacity = 0.9,
-                                 group = "Historical sites 1965\u201392", options = pathOptions(pane = "pts"), popup = paste0("<b>", esc(hs$address), "</b><br>", esc(hs$radar), ctx_html(hs$site_id))) }
+                                 group = "Historical sites 1965\u20132002", options = pathOptions(pane = "pts"), popup = paste0("<b>", esc(hs$address), "</b><br>", esc(hs$radar), ctx_html(hs$site_id))) }
     if (!is.null(aqs_mon)) m <- m |> addCircleMarkers(data = aqs_mon, ~longitude, ~latitude, radius = 6, color = "#006d2c", weight = 2, fillColor = "#a1d99b", fillOpacity = 1,
                                                        group = "Air monitors (AQS)", options = pathOptions(pane = "pts"), label = ~site_name)
-    m |> addLegend("bottomleft", colors = c("#d94801", "#fdae6b", "#e6550d", "#3182bd", "#7a0177"), labels = c("Petroleum release, open", "Petroleum release, closed", "1965\u201392 site on no inventory", "1965\u201392 site on an inventory", "TRI facility (size = air releases)"), opacity = 0.9) |>
-      addLayersControl(overlayGroups = c("Petroleum releases", "Historical sites 1965\u201392", "TRI facilities", "Air monitors (AQS)", "Urban renewal projects", "Superfund operable units", "Superfund soil sampling by neighbourhood"),
+    m |> addLegend("bottomleft", colors = c("#d94801", "#fdae6b", "#e6550d", "#3182bd", "#7a0177"), labels = c("Petroleum release, open", "Petroleum release, closed", "1965\u20132002 site on no inventory", "1965\u20132002 site on an inventory", "TRI facility (size = air releases)"), opacity = 0.9) |>
+      addLayersControl(overlayGroups = c("Petroleum releases", "Historical sites 1965\u20132002", "TRI facilities", "Air monitors (AQS)", "Urban renewal projects", "Superfund operable units", "Superfund soil sampling by neighbourhood"),
                        options = layersControlOptions(collapsed = TRUE)) |> hideGroup(c("Air monitors (AQS)"))
   })
   observe({ t <- cx_tr(); v <- input$cx_var; req(v %in% names(t)); x <- t[[v]]
@@ -1710,7 +1711,7 @@ server <- function(input, output, session) {
     lab <- names(CX_VARS)[CX_VARS == v]
     leafletProxy("map_cx") |> clearGroup("tracts") |> removeControl("cxleg") |>
       addPolygons(data = t, fillColor = pal(x), fillOpacity = input$cx_op, color = "#ffffff", weight = 0.4, group = "tracts", options = pathOptions(pane = "trc"),
-                  popup = sprintf("<b>Tract %s</b><br>%s: <b>%s</b><br>Historical sites inside: %s known, %s hidden 1965\u201392 · %s pre-1960 trades%s",
+                  popup = sprintf("<b>Tract %s</b><br>%s: <b>%s</b><br>Historical sites inside: %s known, %s hidden 1965\u20132002 · %s pre-1960 trades%s",
                                   t$GEOID, lab, ifelse(is.na(x), "\u2013", round(x, 1)), t$known_1965_92, t$hidden_1965_92, t$pre1960_trades,
                                   if ("industrial_1937" %in% names(t)) sprintf("<br>Industrial land in 1937: %s%%", round(t$industrial_1937, 1)) else "")) |>
       addLegend("bottomright", pal = pal, values = x, title = lab, layerId = "cxleg", opacity = 0.8) })
@@ -1752,7 +1753,7 @@ server <- function(input, output, session) {
   output$ur_case_text <- renderUI({ k <- input$ur_case; req(k); u <- if (!is.null(ur_tab)) ur_tab[ur_tab$project_name == k, ] else NULL; st <- if (!is.null(ur_sites)) ur_sites[ur_sites$project == k, ] else NULL
     tagList(tags$p(class = "small", UR_TEXT[[k]]),
       if (!is.null(u) && nrow(u)) tags$p(class = "small text-muted", sprintf("Federal reports, %s\u2013%s.", u$first_year[1], u$last_year[1])),
-      if (!is.null(st) && nrow(st)) tags$p(class = "small", tags$b("Inside the project area: "), sprintf("%s pre-1960 hazardous trades, %s hazardous-sector manufacturers of 1965\u201392, %s petroleum releases since 1986.",
+      if (!is.null(st) && nrow(st)) tags$p(class = "small", tags$b("Inside the project area: "), sprintf("%s pre-1960 hazardous trades, %s hazardous-sector manufacturers of 1965\u20132002, %s petroleum releases since 1986.",
                                                                                                 st$historical_sites_inside[1], st$sites_1965_92_inside[1], st$petroleum_releases_inside[1]))) })
   ur_case_d <- reactive({ req(ur_comp, input$ur_case); ur_comp[ur_comp$project == input$ur_case, ] })
   output$p_ur_case <- renderPlotly({ d <- ur_case_d(); req(nrow(d)); pl <- plot_ly()
@@ -1770,7 +1771,7 @@ server <- function(input, output, session) {
     leaflet(options = leafletOptions(preferCanvas = TRUE)) |> addTiles("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", options = tileOptions(maxNativeZoom = 16), attribution = "Tiles &copy; Esri") |>
       fitBounds(bb[1], bb[2], bb[3], bb[4]) |>
       addPolygons(data = t, fillColor = pal(x), fillOpacity = 0.7, color = "#ffffff", weight = 0.5,
-                  popup = sprintf("<b>Tract %s</b><br>%s units, %s not owner-occupied (%s%%)<br>Held by owners of 20+ units: %s%% · 100+: %s%%<br>Companies: %s%% · Owners outside Colorado: %s%% · Public: %s%%<br>Historical sites inside: %s known, %s hidden 1965\u201392",
+                  popup = sprintf("<b>Tract %s</b><br>%s units, %s not owner-occupied (%s%%)<br>Held by owners of 20+ units: %s%% · 100+: %s%%<br>Companies: %s%% · Owners outside Colorado: %s%% · Public: %s%%<br>Historical sites inside: %s known, %s hidden 1965\u20132002",
                                   t$GEOID, format(t$units, big.mark = ","), format(t$rental_units, big.mark = ","), t$pct_rental, t$pct_rental_owner_20plus, t$pct_rental_owner_100plus,
                                   t$pct_rental_company, t$pct_rental_out_of_state, t$pct_rental_public, t$known_1965_92, t$hidden_1965_92)) |>
       addLegend("bottomright", pal = pal, values = c(0, 100), title = paste0(lab, "<br>"), opacity = 0.8) })

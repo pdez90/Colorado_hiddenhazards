@@ -154,7 +154,8 @@ grid_info <- function(dt) {
 tiger_geocoder <- function(tiger_dir = "work/tiger", zip_city_csv = "data/geocoder/zip_city.csv",
                            zip_centroid_csv = "data/geocoder/zip_centroids.csv", max_km = 15,
                            cache = file.path(tiger_dir, "tiger_index_r.rds")) {
-  if (!is.null(cache) && file.exists(cache)) { g <- readRDS(cache); g$max_km <- max_km; if (!is.null(g$gridzips)) return(g) }
+  # the cached index stores the ZIP tables: rebuild it when they are newer
+  if (!is.null(cache) && file.exists(cache) && file.mtime(cache) >= max(file.mtime(c(zip_city_csv, zip_centroid_csv)))) { g <- readRDS(cache); g$max_km <- max_km; if (!is.null(g$gridzips)) return(g) }
   files <- sort(Sys.glob(file.path(tiger_dir, "*_addrfeat.shp")))
   if (!length(files)) stop("no ADDRFEAT shapefiles in ", tiger_dir, "; run fetch_tiger_addrfeat()")
   segs <- lapply(files, function(f) {

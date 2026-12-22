@@ -19,8 +19,10 @@
 # The tract and block-group health models run last, from inputs read in place (R/prepare_health_inputs.R: the death records and block-group
 # populations in ~/Downloads/CO_HIA and the EnviroScreen 2.0 block groups in ~/Downloads); the R versions are published
 # (pipeline/health/write_health_tables.py), because the Python versions need libpysal/spreg. Not included: network downloads
-# (R/fetch_*.R, R/benchmarks.R).
+# (R/fetch_*.R).
 set -euo pipefail
+# a UTF-8 locale: sources and outputs hold dashes and accents, which some steps cut or escape under LANG=C
+case "${LC_ALL:-${LANG:-}}" in *[Uu][Tt][Ff]*8*) ;; *) if locale -a 2>/dev/null | grep -qi '^en_US.utf-\{0,1\}8$'; then export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8; else export LANG=C.UTF-8 LC_ALL=C.UTF-8; fi ;; esac
 cd "$(dirname "$0")"
 STEPS=(
   denver_1880 denver_eds_analysis county_panel_1880_1940 ej_panel app_census_layers
@@ -32,6 +34,7 @@ STEPS=(
   edition_coverage benchmarks
 )
 from="${2:-}"; [[ "${1:-}" == "--from" ]] || from=""
+if [[ -n "$from" && "$from" != health && " ${STEPS[*]} " != *" $from "* ]]; then echo "unknown step: $from" >&2; exit 1; fi
 # the radium table reads the pre-1960 layer and the directory records: refresh it whenever the whole chain runs
 if [[ -z "$from" && -f work/inv/records_final.pkl ]]; then echo ">> python3 pipeline/app_radium.py"; python3 pipeline/app_radium.py; fi
 started=$([[ -z "$from" ]] && echo 1 || echo 0)
@@ -55,5 +58,7 @@ fi
 python3 pipeline/address_only_name_check.py   # reads the site evidence; its table feeds two README claims
 python3 paper/make_tables.py
 python3 paper/si/make_si.py
+if command -v node >/dev/null && [[ -d paper/si/node_modules/docx || -n "${NODE_PATH:-}" ]]; then node paper/si/build_si.js
+else echo "!! SI Word file NOT rebuilt: install Node, run 'npm install --prefix paper/si', then 'node paper/si/build_si.js'"; fi
 Rscript -e 'rsconnect::writeManifest("app")'
 echo ">> done; now run tests/run_tests.sh"

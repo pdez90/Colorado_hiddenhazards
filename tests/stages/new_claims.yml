@@ -416,3 +416,13 @@
   text: "in 1940 two D areas northeast of downtown, one 13% zoned industrial and one with no industrially zoned land, held 98% of the Black residents of the sixteen D areas"
   check: "[(lambda b: 100 * b.sort_values(ascending=False).head(2).sum() / b.sum() if len(b) == 16 else -1)((lambda h: (h.pop_1940 * h.pct_black_1940)[h.grade == 'D'])(load('data/results/holc/holc_areas.csv'))), *(lambda z: [100 * z[6531], 100 * z[6532] + 13 * (z[6532] == 0)])(load('data/results/zoning_1929/zoning_shares_holc.csv').set_index('area_id').share_industrial_1929)]"
   expect: [98, 13, 13]
+- id: h_readme_dc_ratio_within_manufacturers_directory
+  file: README.md
+  text: "the manufacturers' directory the ratio rose from 14.1× to 19.4×"
+  check: "(lambda d: [d[d.period == p].dc_ratio_within_period.iloc[0] for p in ('1965-1980', '1981-1992')])(load('data/results/holc/holc_industry_periods.csv'))"
+  expect: [14.1, 19.4]
+- id: h_readme_unreviewed_unlocated_listings
+  file: README.md
+  text: "about 5,200 listings of those 13 editions that have no street-level point"
+  check: "(lambda d: [round(((d.fe_hazard.astype(str).str.upper() == 'TRUE') & d.site_id.isna() & ~d.year.astype(int).isin([1971, 1976, 1979, 1982, 1985, 1986, 1993, 1999, 2002])).sum(), -2), 13])(load('data/results/CO_directory_listings_1961-2002.csv'))"
+  expect: [5200, 13]

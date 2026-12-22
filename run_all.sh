@@ -3,10 +3,13 @@
 #   0. put the Colorado Directory of Manufacturers scans in work/pdf/  (see README)
 #   1. pip install -r requirements.txt ; apt/brew install tesseract (5.3.x) 
 set -euo pipefail
+# a UTF-8 locale: sources and outputs hold dashes and accents, which some steps cut or escape under LANG=C
+case "${LC_ALL:-${LANG:-}}" in *[Uu][Tt][Ff]*8*) ;; *) if locale -a 2>/dev/null | grep -qi '^en_US.utf-\{0,1\}8$'; then export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8; else export LANG=C.UTF-8 LC_ALL=C.UTF-8; fi ;; esac
 STAGE=${1:-all}
 mkdir -p work/inv work/geo work/parsed data/results data/by_year app/data
 py() { echo ">> $*"; python3 "$@"; }
 if [[ $STAGE == all || $STAGE == fetch ]]; then py pipeline/fetch_inputs.py; fi
+if [[ $STAGE == fetch ]]; then exit 0; fi
 if [[ $STAGE == all || $STAGE == ocr ]]; then
   py pipeline/extract.py          # page images from the scans -> work/img
   py pipeline/split_spreads.py    # 1986 and 2002 were scanned as two-page spreads: cut at the fold into single pages

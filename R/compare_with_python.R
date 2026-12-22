@@ -1,5 +1,5 @@
 # Re-geocode the directory addresses in R and compare with the published (Python) geocodes.
-#   Rscript R/compare_with_python.R            # all 36,852 unique address keys (~1 hour)
+#   Rscript R/compare_with_python.R            # every unique address key (45,845 in December 2026) (~1 hour)
 #   Rscript R/compare_with_python.R 3000       # random sample of 3,000 keys
 # Needs work/tiger (R: fetch_tiger_addrfeat()) and data/geocoder/*.csv (in the repository).
 # Writes data/geocoder/r_vs_python.csv and prints agreement.

@@ -11,7 +11,7 @@
 #   - population-weighted regressions of each measure on log distance (HC1 SE);
 #   - the share of the decade's firms in the tracts housing the top population quartile on each measure;
 #   - the same models on FIXED sets of tracts (tracts with population and a Black share in every census from 1950, 1960 or 1970), because
-#     the tracted area grows (only the city of Denver in 1940-50, 164 core tracts with data in 1960, ~180 from 1970), so the all-tract
+#     the tracted area grows (only the city of Denver in 1940-50, 144 of the 147 core tracts with data in 1960, 145-147 from 1970), so the all-tract
 #     series compares different places across censuses. Written to denver_tracts_models_fixed.csv and denver_tracts_shares_fixed.csv.
 # Outputs: data/results/denver_tracts/{denver_tracts_models.csv, denver_tracts_shares.csv, denver_tracts_groups.csv} and app/data/
 #   denver_tracts.geojson (+ the three csvs), read by the Denver tab for 1950-2020.

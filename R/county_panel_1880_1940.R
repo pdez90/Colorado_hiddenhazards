@@ -16,7 +16,8 @@ hist <- fread("app/data/historical_sites.csv")[!is.na(lat) & fe_hazard %in% c(TR
 hp <- st_transform(st_as_sf(hist[, .(hfirm, first_year, last_year, lon, lat)], coords = c("lon", "lat"), crs = 4326), UTM)
 out <- list(); tab <- list()
 for (yr in c(1880, 1900, 1910, 1920, 1930, 1940)) {
-  shp <- Sys.glob(file.path(W, "*", sprintf("US_county_%d.shp", yr)))   # county boundaries only (not the tract-county files); if (!length(shp)) { message(yr, ": county boundaries missing (run R/fetch_census.R)"); next }
+  shp <- Sys.glob(file.path(W, "*", sprintf("US_county_%d.shp", yr)))   # county boundaries only (not the tract-county files)
+  if (!length(shp)) { message(yr, ": county boundaries missing (run R/fetch_census.R)"); next }
   S <- st_make_valid(st_transform(st_read(shp[1], quiet = TRUE), UTM)); S <- S[substr(S$GISJOIN, 1, 3) == "G08", ]
   S$icp <- as.integer(S$NHGISCTY); S$name <- if ("NHGISNAM" %in% names(S)) S$NHGISNAM else S$GISJOIN
   w <- st_within(hp[hp$first_year <= yr & hp$last_year >= yr - 9, ], S); f <- data.table(k = unlist(w))[, .(firms_haz = .N), by = k]

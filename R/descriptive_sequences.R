@@ -11,7 +11,7 @@
 #   B. 2010 tracts, 1940-2020, the fixed set of the 147 study tracts with data from 1960 (142):
 #        B1 location quotients by dominant 1938 class (A, B, C, D, Industrial, Commercial)
 #        B2 first arrival of a hazardous manufacturer WITHIN the manufacturers' directory (none in 1965-70, first listed 1971-80)
-#           vs tracts with none through 1992: composition in 1970 and change 1970 -> 1990
+#           vs tracts with none through 2002: composition in 1970 and change 1970 -> 1990
 #   C. timeline: for each future D area, the census at which its Black / Hispanic share first exceeded twice the city share,
 #      and the year its first hazardous trade was listed.
 # Outputs: data/results/descriptive/*.csv and descriptive_summary.md; copies in app/data.
@@ -113,7 +113,8 @@ sp <- st_transform(st_as_sf(st[, .(lon, lat)], coords = c("lon", "lat"), crs = 4
 k <- vapply(st_within(sp, TR10), function(i) if (length(i)) i[1] else NA_integer_, 1L)
 miss <- which(is.na(k)); if (length(miss)) { nn <- st_nearest_feature(sp[miss, ], TR10); d <- as.numeric(st_distance(sp[miss, ], TR10[nn, ], by_element = TRUE)); k[miss[d <= 100]] <- nn[d <= 100] }   # on a simplified edge
 st[, GEOID := TR10$GEOID[k]]; st <- st[!is.na(GEOID)]
-sy <- fread("app/data/site_years.csv"); ED_OK <- as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)   # complete directory editions; sy <- sy[year %in% ED_OK & site_id %in% st$site_id]
+sy <- fread("app/data/site_years.csv"); ED_OK <- as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)   # complete directory editions
+sy <- sy[year %in% ED_OK & site_id %in% st$site_id]
 sy <- merge(sy, st[, .(site_id, GEOID)], by = "site_id")
 tf <- sy[, .(first = min(year)), by = GEOID]; tb <- sy[year <= 1970, .N, by = GEOID]
 W2 <- dcast(P[census %in% c(1960, 1970, 1980, 1990)], GEOID + cls ~ census, value.var = c("pop", "p_black", "p_hisp", "p_fb", "p_pov", "p_owner"))

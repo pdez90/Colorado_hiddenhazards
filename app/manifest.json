@@ -2699,10 +2699,10 @@
   },
   "files": {
     "app.R": {
-      "checksum": "50aa3bac27cdfe804fc64141174107e2"
+      "checksum": "5c6ea2e05fbfd21ed792d235dd3d8f44"
     },
     "appendix.html": {
-      "checksum": "770bb72bc61f85c30fd453fafb61a5da"
+      "checksum": "914030b5d11ded372c2c93f37e7441d7"
     },
     "data/aqs_denver_by_year.csv": {
       "checksum": "3cf11657a17f261f9902ec39853a4cde"
@@ -3398,7 +3398,7 @@
       "checksum": "88f4cda03c249591ed93ca7327b956ec"
     },
     "install_packages.R": {
-      "checksum": "86a55f8babccff330bbac6f7d30ea4e6"
+      "checksum": "b8632ddaacc452ba95a6b545c3a199f1"
     },
     "www/zoning_1929_classified.jpg": {
       "checksum": "04b11cb9a90317505d8206590cfa9fa5"

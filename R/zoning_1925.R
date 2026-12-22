@@ -7,7 +7,7 @@
 # result drawn over the scan) labelled 32-pixel cells of the 11,849 x 12,000 scan as Industrial A ("/" hatch without lot lines, or thick
 # "/" hatch), Industrial B ("\" hatch) or Commercial (dense cross-hatch); everything else is residential or business. The cells are in
 # data/raw/zoning_1929/zone_cells_1929.csv. This script
-#   1. georeferences the scan with the 16 candidate control points (13 resolve to TIGER intersections) (street intersections and park corners read off the scan, data/raw/zoning_1929/
+#   1. georeferences the scan with 15 control points, all of which resolve to TIGER intersections (street intersections and park corners read off the scan, data/raw/zoning_1929/
 #      gcps_1929.csv) whose real positions come from TIGER road intersections (tigris), by an affine fit in UTM 13N (RMSE printed);
 #   2. writes the zoned cells as dissolved polygons, data/results/zoning_1929/zoning_1929.geojson (+ app/data copy);
 #   3. computes the share of each HOLC area, 1930/1940 enumeration district and 2010 core tract that was zoned industrial and commercial

@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Builds the Supplementary Information Word file: node paper/si/build_si.js",
+  "engines": { "node": ">=20" },
+  "dependencies": { "docx": "9.19.0" }
+}
