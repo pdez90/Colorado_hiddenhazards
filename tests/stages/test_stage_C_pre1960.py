@@ -610,7 +610,7 @@ def test_address_links_recomputed_from_sites_csv(L, S):
     r = pd.DataFrame(rows, columns=['hfirm', 'd', 'sid']).merge(S, on='hfirm', validate='1:1')
     assert set(S[S.link == 'address'].hfirm) <= set(r.hfirm) and len(r) == int((S.precision == 'street').sum())
     a = r[r.link == 'address']
-    assert len(a) == 231 and (a.d <= 40).all() and (a.sid == a.dcm_site).all() and (a.link_score == a.d.astype(int)).all()
+    assert len(a) == 233 and (a.d <= 40).all() and (a.sid == a.dcm_site).all() and (a.link_score == a.d.astype(int)).all()
     assert r.link.notna()[r.d <= 40].all()
 
 
@@ -620,7 +620,7 @@ def test_linked_sites_exist_in_the_published_site_file(S):
     sites = _csv(APP / 'sites.csv')
     assert S.dcm_site.notna().sum() > 0 and S.dcm_site.dropna().isin(sites.site_id).all() and not (S.dcm_site == '').any()
     assert _csv(APP / 'site_precursors.csv').site_id.isin(sites.site_id).all()
-    assert [int(S.link.notna().sum()), S.dcm_site.nunique()] == [307, 180]
+    assert [int(S.link.notna().sum()), S.dcm_site.nunique()] == [309, 181]
     assert S[S.link == 'address'].dcm_site.notna().all()
 
 

@@ -181,13 +181,14 @@ def t02_ed_gradients():
 def t03_segregation():
     src = "data/results/denver_eds/ed_dissimilarity_fixed_grid.csv"
     d = read("denver_eds/ed_dissimilarity_fixed_grid.csv")
-    header = ["census", "EDs", "dissimilarity on that census's EDs", "fixed grid, 1880 city (53 cells)",
-              "fixed grid, 1900 city (310 cells)"]
+    n80, n00 = int(d.cells.min()), int(d.cells.max())      # cells of the 1880 city and of the 1900 city (they move with the district map)
+    header = ["census", "EDs", "dissimilarity on that census's EDs", f"fixed grid, 1880 city ({n80} cells)",
+              f"fixed grid, 1900 city ({n00} cells)"]
     rows = []
     for census in sorted(d.census.unique()):
         s = d[d.census == census]
-        g53 = s[s.cells == 53]
-        g310 = s[s.cells == 310]
+        g53 = s[s.cells == n80]
+        g310 = s[s.cells == n00]
         rows.append([census, int(s.iloc[0].EDs), num(s.iloc[0].dissimilarity_on_EDs, 2),
                      num(g53.iloc[0].dissimilarity_black_vs_nonblack, 2) if len(g53) else DASH,
                      num(g310.iloc[0].dissimilarity_black_vs_nonblack, 2) if len(g310) else DASH])

@@ -56,11 +56,12 @@ cen[is.na(pop) | pop < POPMIN, c("p_white", "p_black", "p_hisp", "p_fb", "p_pov"
 # so in the app. "Hazardous" is the Frickel & Elliott sector set everywhere (fe_hazard): chemicals, petroleum, rubber & plastics,
 # primary and fabricated metals, industrial machinery, transportation equipment; the extended sectors are not counted here.
 sites <- fread(file.path(A, "sites.csv"), colClasses = c(GEOID = "character")); sy <- fread(file.path(A, "site_years.csv"))
-firms <- fread(file.path(A, "site_firms.csv"))
 pts <- st_transform(st_as_sf(sites[, .(site_id, lon, lat)], coords = c("lon", "lat"), crs = 4326), UTM)
 w <- st_within(pts, tr); sites$GEOID10 <- tr$GEOID[sapply(w, function(i) if (length(i)) i[1] else NA_integer_)]
-FE <- "Chemicals|Petroleum refining|Rubber & plastics|Primary metals|Fabricated metals|Industrial machinery|Transportation equipment"
-fy <- merge(firms[, .(site_id, first_year, last_year, hazardous = grepl(FE, sectors))], sites[, .(site_id, GEOID10)], by = "site_id")[!is.na(GEOID10)]
+# one row per establishment, site and year of listing: an establishment is a firm of a decade when it is LISTED in it, in a hazardous sector for
+# firms_haz, as in R/denver_tracts_1950_2020.R (until 22 Dec 2026 this file counted the span from its first to its last listing)
+fy <- merge(unique(fread("data/results/CO_directory_listings_1961-2002.csv", select = c("site_id", "estab_id", "year", "fe_hazard"))[!is.na(site_id) & site_id != ""][, .(hazardous = any(fe_hazard)), by = .(site_id, estab_id, year)]),
+            sites[, .(site_id, GEOID10)], by = "site_id")[!is.na(GEOID10)]
 hist <- fread(file.path(A, "historical_sites.csv"), colClasses = c(GEOID = "character"))[precision != "town" & !is.na(lat) & fe_hazard %in% c(TRUE, "True")]
 hp <- st_transform(st_as_sf(hist[, .(hfirm, lon, lat)], coords = c("lon", "lat"), crs = 4326), UTM)
 w <- st_within(hp, tr); hist$GEOID10 <- tr$GEOID[sapply(w, function(i) if (length(i)) i[1] else NA_integer_)]
@@ -69,9 +70,9 @@ WIN <- list("1940" = c(1931, 1940), "1950" = c(1941, 1950), "1960" = c(1951, 196
             "1990" = c(1981, 1990), "2000" = c(1983, 1992), "2010" = c(1983, 1992), "2020" = c(1983, 1992))
 act <- rbindlist(lapply(names(WIN), function(y) { a <- WIN[[y]]
   if (as.integer(y) <= 1960) { d <- hist[first_year <= a[2] & last_year >= a[1], .(firms_haz = .N, firms_all = NA_integer_), by = .(GEOID = GEOID10)]
-  } else d <- fy[first_year <= a[2] & last_year >= a[1], .(firms_haz = sum(hazardous), firms_all = .N), by = .(GEOID = GEOID10)]
+  } else d <- fy[year >= a[1] & year <= a[2], .(hazardous = any(hazardous)), by = .(site_id, estab_id, GEOID10)][, .(firms_haz = sum(hazardous), firms_all = .N), by = .(GEOID = GEOID10)]
   leg <- if (as.integer(y) <= 1960) hist[last_year < a[1], .(legacy_haz = .N), by = .(GEOID = GEOID10)] else
-    rbind(hist[, .(GEOID = GEOID10, hazardous = TRUE)], fy[last_year < a[1], .(GEOID = GEOID10, hazardous)])[hazardous == TRUE, .(legacy_haz = .N), by = GEOID]
+    rbind(hist[, .(GEOID = GEOID10, hazardous = TRUE)], fy[hazardous == TRUE, .(last = max(year)), by = .(site_id, estab_id, GEOID10)][last < a[1], .(GEOID = GEOID10, hazardous = TRUE)])[hazardous == TRUE, .(legacy_haz = .N), by = GEOID]
   merge(merge(data.table(GEOID = tr$GEOID), d, by = "GEOID", all.x = TRUE), leg, by = "GEOID", all.x = TRUE)[, census := as.integer(y)] }))
 for (v in c("firms_haz", "firms_all", "legacy_haz")) act[is.na(get(v)) & !(census <= 1960 & v == "firms_all"), (v) := 0L]
 pan <- merge(cen[, .(GEOID, census, pop = round(pop), p_white = round(p_white, 1), p_black = round(p_black, 1), p_hisp = round(p_hisp, 1), p_fb = round(p_fb, 1), p_pov = round(p_pov, 1), p_owner = round(p_owner, 1), mval_2020 = round(mval_2020), mrent_2020 = round(mrent_2020))],

@@ -226,3 +226,36 @@ def test_one_digit_twin_rule_moves_only_inner_digit_misreadings():
                           city_g=['W', 'W', 'D', 'D', 'D', 'D', 'X', 'D'], located=[False, True, False, True, False, True, True, False],
                           geo_key=list('abcdefgh'), geo_quality=['zip_centroid', 'range_interp', 'zip_centroid', 'range_interp', 'zip_centroid', 'range_interp', 'range_interp', 'range_interp_dirambig_cityzips']))
     assert B.twin_keys(t) == {0: 'b', 4: 'f'}
+
+
+# ---- 22 Dec 2026 rebuild: every address of a site, same address beyond 250 m, whole names where no point supports them
+def test_site_is_matched_on_every_address_of_its_hazardous_firms():
+    s = site(address='4305 ONEIDA ST', zip5='80216'); s['addresses'] = [('4305 ONEIDA ST', '80216', 'DENVER'), ('4195 ONEIDA ST', '80216', 'DENVER')]
+    R = [reg('Someone Else', 'rcra_handler', LAT0 + dlat(180), LON0, address='4195 Oneida St', zip5='80216')]
+    assert run([s], R).iloc[0].match_basis == 'same entity (name or address)'
+    s['addresses'] = s['addresses'][:1]
+    assert run([s], R).iloc[0].match_basis == 'none'
+
+def test_same_address_beyond_250m_needs_the_zip_and_a_type_or_name():
+    far = lambda street, name='Later Tenant LLC', z='80204': [reg(name, 'tri', LAT0 + dlat(620), LON0, address=street, zip5=z, city='DENVER')]
+    entity, none = 'same entity (name or address)', 'none'
+    assert run([site()], far('450 Kalamath St')).iloc[0].match_basis == entity                    # both print ST
+    assert run([site(address='450 KALAMATH')], far('450 Kalamath St')).iloc[0].match_basis == none      # could be another Kalamath
+    assert run([site(address='450 KALAMATH')], far('450 Kalamath St', 'Acme Plating Works')).iloc[0].match_basis == entity
+    assert run([site(address='450 KALAMATH CT')], far('450 Kalamath St', 'Acme Plating Works')).iloc[0].match_basis == none
+    assert run([site()], far('450 Kalamath St', z='80223')).iloc[0].match_basis == none            # street + city alone is not enough
+
+def test_record_without_a_point_is_matched_by_the_whole_name_only():
+    R = lambda n: [reg(n, 'cleanup', None, None, address='516 Costilla St', zip5='80903', city='DENVER')]
+    s = site(names=('COLORADO CUSTOM CHROME',))
+    assert run([s], R('Rocky Mtn Custom Chrome')).iloc[0].match_basis == 'none'
+    assert run([s], R('Custom Chrome Inc')).iloc[0].match_basis == 'same entity (name or address)'
+
+def test_agg_site_addresses_skip_a_misread_twin_and_non_hazardous_tenants():
+    g = pd.DataFrame(dict(year=[1970, 1975, 1980, 1985], hazard_any=[True, True, False, True], fe_hazard=[True, True, False, True], ext_hazard=False,
+                          fe_sectors=['Chemicals', 'Chemicals', None, 'Chemicals'], ext_sectors=None, estab_id=['E1', 'E1', 'E2', 'E3'],
+                          geo_level=['address'] * 4, lat=LAT0, lon=LON0, street_n=['12280 W 90TH PL', '12280 W 50TH PL', '12290 W 50TH PL', '12284 W 50TH PL'],
+                          city_g='GOLDEN', zip5='80401', placed_loose=False, located=True, geo_twin=[True, False, False, False], name=list('ABCD'),
+                          sic=[['2899']] * 4, est=None, size=None, name_n=list('ABCD')))
+    r = bs.agg_site(g)
+    assert r.address == '12280 W 50TH PL' and [a for a, _, _ in r.addresses] == ['12280 W 50TH PL', '12284 W 50TH PL']

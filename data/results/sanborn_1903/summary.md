@@ -86,17 +86,17 @@
 
 | exposure | pct_fb | pct_black | pct_laborers | pct_owner_hh |
 |---|---|---|---|---|
-| Same block as a hazardous trade | 22.0 | 6.6 | 11.4 | 10.9 |
-| Across the street from a hazardous trade | 22.9 | 8.6 | 10.5 | 16.6 |
-| Same block as other industry, or facing industry | 20.8 | 7.5 | 8.0 | 21.7 |
-| Within 150 m of a hazardous trade | 17.6 | 6.9 | 6.8 | 25.3 |
-| No hazardous trade within 150 m | 18.9 | 3.0 | 7.1 | 33.0 |
+| Same block as a hazardous trade | 22.7 | 6.3 | 11.8 | 10.7 |
+| Across the street from a hazardous trade | 22.6 | 8.0 | 10.3 | 16.5 |
+| Same block as other industry, or facing industry | 20.3 | 7.9 | 7.8 | 21.7 |
+| Within 150 m of a hazardous trade | 17.6 | 6.9 | 6.6 | 25.2 |
+| No hazardous trade within 150 m | 18.9 | 3.0 | 7.0 | 33.2 |
 
 ## Persistence: 1903 hazardous blocks and plants with a 1965-2002 hazardous-sector site within 150 m
 
 | what | n | pct_with_1965_92_site_150m | pct_with_hidden_site_150m | pct_with_known_site_150m |
 |---|---|---|---|---|
-| Blocks with a hazardous trade | 177 | 86.4 | 49.2 | 82.5 |
+| Blocks with a hazardous trade | 177 | 86.4 | 49.2 | 83.6 |
 | Blocks without a hazardous trade | 438 | 67.1 | 25.1 | 61.9 |
 | Hazardous plants on unplatted ground | 27 | 51.9 | 25.9 | 48.1 |
 

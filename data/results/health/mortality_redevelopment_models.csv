@@ -1,13 +1,13 @@
 model,outcome,term,rr,lo,hi,p,n_obs
-All three groups together,deaths_nat,hidden,1.3297,0.9275,1.9063,0.121,156400
-All three groups together,deaths_nat,known,0.8093,0.5265,1.2442,0.335,156400
-All three groups together,deaths_nat,pre1960,1.0641,0.8609,1.3153,0.565,156400
-One group: hidden,deaths_nat,hidden,1.214,0.8307,1.7743,0.316,156400
-One group: known,deaths_nat,known,0.933,0.615,1.4153,0.744,156400
+All three groups together,deaths_nat,hidden,1.3045,0.9289,1.832,0.125,156400
+All three groups together,deaths_nat,known,0.7378,0.4022,1.3535,0.326,156400
+All three groups together,deaths_nat,pre1960,1.0183,0.7789,1.3314,0.894,156400
+One group: hidden,deaths_nat,hidden,1.1205,0.7842,1.601,0.532,156400
+One group: known,deaths_nat,known,0.923,0.5703,1.4937,0.744,156400
 One group: pre1960,deaths_nat,pre1960,0.9699,0.7319,1.2854,0.832,156400
-All three groups together,deaths_all,hidden,1.3034,0.9313,1.824,0.122,159360
-All three groups together,deaths_all,known,0.7271,0.4396,1.2024,0.214,159360
-All three groups together,deaths_all,pre1960,1.0971,0.8691,1.385,0.436,159360
-One group: hidden,deaths_all,hidden,1.1334,0.7887,1.6288,0.498,159360
-One group: known,deaths_all,known,0.8521,0.5444,1.3336,0.484,159360
+All three groups together,deaths_all,hidden,1.2456,0.9019,1.7204,0.183,159360
+All three groups together,deaths_all,known,0.6798,0.364,1.2697,0.226,159360
+All three groups together,deaths_all,pre1960,1.0415,0.7861,1.3799,0.777,159360
+One group: hidden,deaths_all,hidden,1.0332,0.7099,1.5036,0.865,159360
+One group: known,deaths_all,known,0.8359,0.5027,1.3902,0.49,159360
 One group: pre1960,deaths_all,pre1960,0.9359,0.6898,1.2699,0.671,159360

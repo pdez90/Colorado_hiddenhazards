@@ -35,10 +35,25 @@ nn <- function(s) { s <- gsub("[^A-Z0-9 ]", " ", toupper(ifelse(is.na(s), "", s)
 name_match <- function(a, b) { if (!nzchar(a) || !nzchar(b)) return(FALSE); if (fz_token_sort_ratio(a, b) >= 88) return(TRUE)
   fz_token_set_ratio(a, b) >= 88 && fz_shared_tokens(a, b) >= 2 }
 BASIS <- c("same entity (name or address)", "inside a cleanup boundary", "nearby record only", "none")
+# the whole names agree: used where no location supports the name (whole_name_match in pipeline/build_sites.py)
+sorted_name <- function(x) vapply(x, function(s) paste(sort(toks(s), method = "radix"), collapse = " "), "", USE.NAMES = FALSE)
+# A, B: names with their words sorted (sorted_name). For each of A: does its whole name match any of B? Pairs whose lengths alone rule out
+# 88% are skipped, which changes no result.
+whole_match_any <- function(A, B) {
+  B <- B[nzchar(B)]; out <- logical(length(A)); if (!length(B) || !length(A)) return(out)
+  la <- nchar(A); lb <- nchar(B); w <- which(nzchar(A) & la * 1.28 >= min(lb) & la <= 1.28 * max(lb)); if (!length(w)) return(out)
+  D <- utils::adist(A[w], B, costs = list(insertions = 1, deletions = 1, substitutions = 2))
+  out[w] <- rowSums(100 * (1 - D / outer(la[w], lb, "+")) >= 88) > 0; out
+}
+whole_name_match <- function(a, b) whole_match_any(sorted_name(a), sorted_name(b))
+# beyond 250 m a record with the site's number, direction, street name and ZIP is the same address when both print the same street type, or
+# when the types do not conflict and the firm's name matches (same_address_far in pipeline/build_sites.py)
+same_address_far <- function(type_a, type_b, names, reg_name) (nzchar(type_a) && type_a == type_b) ||
+  (!(nzchar(type_a) && nzchar(type_b) && type_a != type_b) && any(vapply(names, function(n) name_match(reg_name, n), TRUE)))
 match_basis <- function(b) if ("entity" %in% b) BASIS[1] else if ("boundary" %in% b) BASIS[2] else if ("prox" %in% b) BASIS[3] else BASIS[4]
 REP <- c(STREET = "ST", AVENUE = "AVE", AV = "AVE", BOULEVARD = "BLVD", ROAD = "RD", DRIVE = "DR", PLACE = "PL", COURT = "CT", NORTH = "N",
          SOUTH = "S", EAST = "E", WEST = "W", HIGHWAY = "HWY", PARKWAY = "PKWY", CIRCLE = "CIR", LANE = "LN")
-norm_street <- function(s) vapply(strsplit(gsub("[^A-Z0-9 ]", " ", toupper(ifelse(is.na(s), "", s))), " "), function(t) {
+norm_street <- function(s) vapply(strsplit(gsub("[^A-Z0-9 ]", " ", sub("^(\\s*[0-9]+[A-Z]?)\\s*1/2\\b", "\\1", toupper(ifelse(is.na(s), "", s)), perl = TRUE)), " "), function(t) {
   t <- t[nzchar(t)]; r <- REP[t]; paste(ifelse(is.na(r), t, r), collapse = " ") }, "")
 
 # Row number -> geo_key of the located listing one digit away (see twin_keys() in pipeline/build_sites.py; same rule, same tie-break).
@@ -114,8 +129,11 @@ if (!exists("TESTING") && !nzchar(Sys.getenv("AUDIT_TESTING"))) {
   df <- merge(df, P[, .(geo_key, site_id)], by = "geo_key", all.x = TRUE); setorder(df, row)
   splitsec <- function(x) { x <- unlist(strsplit(x[!is.na(x)], "; ", fixed = TRUE)); sort(unique(x[nzchar(x)])) }
   S <- df[!is.na(site_id), {
-    la <- mean(lat); lo <- mean(lon); lvl <- c(address = 1, address_approx = 2)[geo_level]; b <- order(lvl, year)[1]
+    la <- mean(lat); lo <- mean(lon); lvl <- c(address = 1, address_approx = 2)[geo_level]; b <- order(geo_twin, lvl, year)[1]   # a twin's street number is misread
     h <- .SD[hazard_any == TRUE]
+    ha <- if (nrow(h)) h else .SD; ha <- ha[geo_twin == FALSE & !is.na(street_n) & nzchar(street_n)]; e0 <- function(v) ifelse(is.na(v), "", v)
+    # every address the site is matched on: the published one and each address of its hazardous firms, as in Python
+    adr <- unique(rbind(data.table(a = e0(street_n[b]), z = e0(zip5[b]), c = e0(city_g[b])), ha[, .(a = street_n, z = e0(zip5), c = e0(city_g))]))
     .(lat = la, lon = lo, spread_m = max(RE * sqrt(rad(lat - la)^2 + (rad(lon - lo) * cos(rad(la)))^2)),
       address = street_n[b], city = city_g[b], zip = zip5[b],
       geo_level = if (any(geo_level == "address")) "address" else "address_approx",
@@ -128,6 +146,7 @@ if (!exists("TESTING") && !nzchar(Sys.getenv("AUDIT_TESTING"))) {
       industry_evidence = if (any(h$sic_source %in% c("directory", "naics"))) "printed" else "inferred",
       # names for the inventory name match: the hazardous firms' names only (a retailer or office that later shared the address must not
       # make the site 'known' through its own RCRA notification); a site without a hazardous firm keeps all names (as in Python)
+      addresses = list(adr),
       names_n = list(sort(unique({ nm <- if (nrow(h)) h$name_n else name_n; nm[!is.na(nm) & nzchar(nm)] }), method = "radix")))
   }, by = site_id]
   # ---- regulatory comparison
@@ -135,11 +154,14 @@ if (!exists("TESTING") && !nzchar(Sys.getenv("AUDIT_TESTING"))) {
   reg$nn <- nn(reg$name); reg$street_n <- norm_street(reg$address); reg$zip5 <- substr(ifelse(is.na(reg$zip), "", reg$zip), 1, 5)
   # the address key drops the street type and any unit ('230 YUMA ST STE 4' -> '230 YUMA'), as in Python: directories rarely print the type
   addr_key <- function(x) vapply(x, function(s) { a <- e$parse_addr(s); if (is.na(a$num)) trimws(s) else trimws(gsub("\\s+", " ", paste(a$num, a$pre, a$core))) }, "", USE.NAMES = FALSE)
-  reg$akey <- addr_key(reg$street_n); S$akey <- addr_key(S$address)
+  reg$akey <- addr_key(reg$street_n)
+  addr_type <- function(x) vapply(x, function(s) { t <- e$parse_addr(s)$suf; if (is.null(t) || is.na(t)) "" else t }, "", USE.NAMES = FALSE)
+  reg$atype <- addr_type(reg$street_n)
   # number and street name only (no direction, type or unit), for records within 250 m: the same address written with another ZIP or
   # town, or with the direction on one side only (19 Nov 2026), as loose_key() in pipeline/build_sites.py
   loose_key <- function(x) vapply(x, function(s) { a <- e$parse_addr(s); if (is.na(a$num) || is.na(a$core) || !nzchar(a$core)) "" else paste(a$num, a$core) }, "", USE.NAMES = FALSE)
-  reg$lkey <- loose_key(reg$street_n); S$lkey <- loose_key(S$address)
+  reg$lkey <- loose_key(reg$street_n)
+  AD <- rbindlist(S$addresses, idcol = "k"); AD[, `:=`(akey = addr_key(a), lkey = loose_key(a), atype = addr_type(a), c = toupper(trimws(c)))]; setkey(AD, k)
   reg$city_u <- toupper(trimws(ifelse(is.na(reg$city), "", reg$city)))
   src_lab <- function(x) sub("CDPHE_", "CDPHE ", sub("EPA_", "", x))
   R <- reg[!is.na(lat) & !is.na(lon)][order(lat)]
@@ -156,6 +178,10 @@ if (!exists("TESTING") && !nzchar(Sys.getenv("AUDIT_TESTING"))) {
       list(j = j, m = as.numeric(st_distance(spts[k], PGs[j]))[seq_along(j)]) }) } else replicate(nrow(S), list(j = integer(), m = numeric()), simplify = FALSE)
   RULES <- c(cleanup = 75, tri = 100, rcra_handler = 40, other_epa = 40, solid_waste = 75)
   key_zip <- paste(reg$akey, reg$zip5, sep = "|"); key_city <- paste(reg$akey, reg$city_u, sep = "|")
+  # row numbers by key, looked up instead of scanning the register for every address (row order kept)
+  index <- function(key) list2env(split(seq_along(key), key), hash = TRUE)
+  look <- function(ix, key) if (!is.na(key) && nzchar(key)) { v <- ix[[key]]; if (is.null(v)) integer() else v } else integer()
+  ix_zip <- index(key_zip); ix_city <- index(key_city); lk <- reg$lkey; lk[is.na(reg$lat) | !nzchar(lk)] <- NA; ix_loose <- index(lk)
   rv_key <- character(); rv_reg <- integer()
   if (file.exists("data/raw/known_match_review.csv") && "src_id" %in% names(reg)) {
     rv <- fread("data/raw/known_match_review.csv", colClasses = "character", na.strings = NULL); rv <- rv[verdict == "same"]
@@ -163,7 +189,7 @@ if (!exists("TESTING") && !nzchar(Sys.getenv("AUDIT_TESTING"))) {
     rv_key <- paste(rv$site_akey, toupper(trimws(rv$site_city)), sep = "|")[!is.na(j)]; rv_reg <- j[!is.na(j)]
   }
   # records without a usable point are matched by name within the site's ZIP or town (20 Nov 2026), as in pipeline/build_sites.py
-  np_ok <- is.na(reg$lat) & nzchar(reg$nn)
+  np_ok <- which(is.na(reg$lat) & nzchar(reg$nn)); np_srt <- character(nrow(reg)); np_srt[np_ok] <- sorted_name(reg$nn[np_ok]); np_zip <- reg$zip5[np_ok]; np_city <- reg$city_u[np_ok]
   dl <- 250 / RE * 180 / pi
   res <- vector("list", nrow(S))
   for (k in seq_len(nrow(S))) {
@@ -171,17 +197,22 @@ if (!exists("TESTING") && !nzchar(Sys.getenv("AUDIT_TESTING"))) {
     ii <- if (hi_i >= lo_i) lo_i:hi_i else integer()
     if (length(ii)) { d <- hav(s$lat, s$lon, R$lat[ii], R$lon[ii]); keep <- d <= 250; ii <- ii[keep]; d <- d[keep]; o2 <- order(d); ii <- ii[o2]; d <- d[o2] } else d <- numeric()
     names <- nn(unlist(s$names_n))
-    am <- if (!is.na(s$zip) && nzchar(s$zip)) which(key_zip == paste(s$akey, s$zip, sep = "|")) else integer()
-    if (!length(am)) am <- which(key_city == paste(s$akey, toupper(trimws(ifelse(is.na(s$city), "", s$city))), sep = "|"))   # blank ZIP: street + city
-    # either way, only a record within 250 m (or without a point), as in Python: the key drops the street type ('DOVER DR' = 'DOVER RD')
-    if (length(am)) am <- am[is.na(reg$lat[am]) | hav(s$lat, s$lon, reg$lat[am], reg$lon[am]) <= 250]
-    if (nzchar(s$lkey)) { lm <- which(reg$lkey == s$lkey & !is.na(reg$lat)); lm <- lm[hav(s$lat, s$lon, reg$lat[lm], reg$lon[lm]) <= 250]; am <- union(am, lm) }
-    # author-reviewed matches (data/raw/known_match_review.csv), as in pipeline/build_sites.py
-    if (length(rv_key)) am <- union(am, rv_reg[rv_key == paste(s$akey, toupper(trimws(ifelse(is.na(s$city), "", s$city))), sep = "|")])
+    am <- integer(); site_i <- k; Ak <- AD[.(site_i)]   # not AD[.(k)]: inside [ ] k is the table's own column
+    for (q in seq_len(nrow(Ak))) {
+      hit <- if (nzchar(Ak$z[q])) look(ix_zip, paste(Ak$akey[q], Ak$z[q], sep = "|")) else integer(); byzip <- length(hit) > 0
+      if (!byzip) hit <- look(ix_city, paste(Ak$akey[q], Ak$c[q], sep = "|"))   # blank ZIP: street + city
+      # within 250 m (or without a point) the key is enough; further away the ZIP must agree and the street type or name confirm it, as in Python
+      if (length(hit)) hit <- hit[vapply(hit, function(j) is.na(reg$lat[j]) || hav(s$lat, s$lon, reg$lat[j], reg$lon[j]) <= 250 ||
+                                           (byzip && same_address_far(Ak$atype[q], reg$atype[j], names, reg$nn[j])), TRUE)]
+      am <- union(am, hit)
+      if (nzchar(Ak$lkey[q])) { lm <- look(ix_loose, Ak$lkey[q]); lm <- lm[hav(s$lat, s$lon, reg$lat[lm], reg$lon[lm]) <= 250]; am <- union(am, lm) }
+      # author-reviewed matches (data/raw/known_match_review.csv), as in pipeline/build_sites.py
+      if (length(rv_key)) am <- union(am, rv_reg[rv_key == paste(Ak$akey[q], Ak$c[q], sep = "|")])
+    }
     sc <- toupper(trimws(ifelse(is.na(s$city), "", s$city)))
-    npc <- which(np_ok & ((!is.na(s$zip) & nzchar(s$zip) & reg$zip5 == s$zip) | (nzchar(sc) & reg$city_u == sc)))
+    npc <- np_ok[(!is.na(s$zip) & nzchar(s$zip) & np_zip == s$zip) | (nzchar(sc) & np_city == sc)]
     npc <- setdiff(npc, am)
-    npm <- if (length(names) && length(npc)) npc[vapply(npc, function(j) any(vapply(names, function(n) name_match(reg$nn[j], n), TRUE)), TRUE)] else integer()
+    npm <- if (length(names) && length(npc)) npc[whole_match_any(np_srt[npc], sorted_name(names))] else integer()
     rec <- list(); basis <- character()   # evidence behind every hit, over all tiers: 'entity' (name or address), 'boundary', 'prox'
     for (tier in names(RULES)) {
       ct <- R$tier[ii] == tier; cj <- ii[ct]; cd <- d[ct]
@@ -214,7 +245,7 @@ if (!exists("TESTING") && !nzchar(Sys.getenv("AUDIT_TESTING"))) {
     res[[k]] <- rec
   }
   M <- rbindlist(res)
-  S <- cbind(S[, !"names_n"], M)
+  S <- cbind(S[, !c("names_n", "addresses")], M)
   S$radar_status <- fcase(S$cleanup_match != "", "1 Cleanup / contamination list", S$tri_match != "", "2 TRI reporter",
                           S$rcra_handler_match != "", "3 RCRA hazardous-waste handler", S$solid_waste_match != "", "4 Solid waste facility",
                           S$other_epa_match != "", "5 Other EPA permit only", default = "6 Not on any list")

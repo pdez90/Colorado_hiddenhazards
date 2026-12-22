@@ -109,6 +109,34 @@ def drop_nameless(R):
     keep = [r for r in R if re.search(r'[A-Za-z0-9]', r.get('name') or '')]
     return keep, len(R) - len(keep)
 
+TRANSCRIBED = 'data/raw/dcm_transcribed_pages.csv'
+# town in force where a transcribed column hands over to the parsed ones: (volume, page) -> heading read on the page image
+TRANSCRIBED_TOWN = {('DCM_1986', 39): 'COMMERCE CITY'}
+def apply_transcription(parsed, path=TRANSCRIBED, town=TRANSCRIBED_TOWN):
+    """Printed columns the OCR could not read whole, transcribed from the page image (22 Dec 2026: the 1986 spread p020.png had been cut
+    through a text column, which lost or garbled the listings of pages 38 and 39). Every parsed record of a transcribed page column is
+    replaced by the transcription; on a page transcribed in full that is every record of the page. parsed: {vol: records}, in place."""
+    if not os.path.exists(path): return 0
+    import csv
+    rows = collections.defaultdict(list)
+    for r in csv.DictReader(open(path, encoding='utf-8')): rows[(r['vol'], int(r['page']))].append(r)
+    n = 0
+    for (vol, page), T in rows.items():
+        if vol not in parsed: continue
+        cols = {int(t['col']) for t in T}; year = VOLUMES[vol][0]
+        here = [r for r in parsed[vol] if r['page'] == page and not (r['col'] in cols or len(cols) > 1)]
+        for r in here:
+            if (vol, page) in town and r['col'] == max(cols) + 1: r['city_ctx'] = town[(vol, page)]
+        new = []
+        for t in T:
+            codes = [c.split(' ', 1) for c in t['codes'].split('|') if c]
+            new.append(dict(vol=vol, year=year, page=page, col=int(t['col']), name=t['name'], street=t['street'], zip=t['zip'], city_ctx=t['city_ctx'],
+                            county_ctx='', est=int(t['est']) if t['est'] else None, size=t['size'], sic=[c for c, _ in codes], sic_desc=[d for _, d in codes]))
+        k = next((i for i, r in enumerate(parsed[vol]) if r['page'] >= page), len(parsed[vol]))
+        rest = [r for r in parsed[vol] if r['page'] != page]; k = sum(1 for r in parsed[vol][:k] if r['page'] != page)
+        parsed[vol] = rest[:k] + new + here + rest[k:]; n += len(new)
+    return n
+
 def main():
     os.makedirs('work/parsed', exist_ok=True)
     by_year = collections.defaultdict(list)
@@ -123,6 +151,8 @@ def main():
             ctx = handover(ctx, prev, vol, groups) if year in COMPLETE else {}
             parsed[vol] = parse_vol(vol, *VOLUMES[vol], ctx=ctx); prev = vol
         parsed, skipped = drop_duplicate_pages(parsed, pages, groups=groups)
+        n_tr = apply_transcription(parsed)
+        if n_tr: print(f'  {n_tr} listings of {year} taken from the page transcription ({TRANSCRIBED})')
         tot_dup += sum(n for _, _, n in skipped)
         for vol in vols:
             R, nfrag = drop_nameless(parsed[vol]); tot_frag += nfrag

@@ -214,7 +214,8 @@ def test_holc_facility_shares_recomputed():
 
 def _per_edition():
     """firms per edition by grade and period, recomputed from the site files (pre-1960: years listed; 1965-92: site_years)."""
-    p, s, sy = hist_denver(), sites_fe(), site_years()
+    p, s, sy = hist_denver(), sites_fe(), csv("data/results/CO_directory_listings_1961-2002.csv", usecols=["site_id", "year", "fe_hazard"])
+    sy = sy[(sy.fe_hazard == True) & sy.site_id.notna()]   # noqa: E712  the years with a hazardous-sector listing
     eds_h = sorted({y for yl in p.yl for y in yl})
     rows = []
     for a, b in [(1891, 1905), (1906, 1920), (1921, 1937), (1938, 1956), (1965, 1980), (1981, 1992)]:
@@ -222,7 +223,7 @@ def _per_edition():
         for gr in GR:
             if a >= 1960:
                 n = sum(((s.cls == gr) & s.site_id.isin(set(sy[sy.year == y].site_id))).sum() for y in eds)
-                firms = ((s.cls == gr) & (s.first_year <= b) & (s.last_year >= a)).sum()
+                firms = ((s.cls == gr) & s.site_id.isin(set(sy[sy.year.between(a, b)].site_id))).sum()   # listed in the period, not spanning it
             else:
                 n = sum(((p.cls == gr) & p.yl.apply(lambda z: y in z)).sum() for y in eds)
                 firms = ((p.cls == gr) & (p.first_year <= b) & (p.last_year >= a)).sum()
@@ -544,10 +545,10 @@ def common_points():
 
 
 def test_zoning_sites_by_year_recomputed():
-    """Catches wrong site counts on the two sheets in Denver (1,131 and 378) and wrong shares standing in an industrial district in each year."""
+    """Catches wrong site counts on the two sheets in Denver (1,152 and 378) and wrong shares standing in an industrial district in each year."""
     L = layers()
     s, p = common_points()
-    assert (len(s), len(p)) == (1131, 378)
+    assert (len(s), len(p)) == (1152, 378)
     R4 = csv("data/results/zoning_over_time/zoning_sites_by_year.csv").set_index(["series", "year"])
     for nm, q in (("Hazardous-sector manufacturers 1965-2002", s), ("Hazardous trades before 1960 (street level)", p)):
         assert (R4.sites[nm] == len(q)).all()
@@ -562,16 +563,16 @@ def test_zoning_sites_by_year_recomputed():
 
 
 def test_sites_off_the_common_land_are_accounted_for():
-    """Catches unexplained loss of sites between Denver (1,255 sites by GEOID / 380 street-level trades of the town) and the zoning tables (1,131 / 378)."""
+    """Catches unexplained loss of sites between Denver (1,277 sites by GEOID / 380 street-level trades of the town) and the zoning tables (1,152 / 378)."""
     L = layers()
     s, p = sites_addr(), hist_street()
     sd, pd_ = s[_denver(s)], p[p.town == "DENVER"]
-    assert (len(sd), len(pd_)) == (1255, 380)
+    assert (len(sd), len(pd_)) == (1277, 380)
     cs, cp = common_points()
     # 1965-2002: every Denver site is either on both sheets (counted) or off them; none is lost at a tract boundary any more
     off_s = ~sd.intersects(L["on_sheets"])
-    assert off_s.sum() == 124 and len(cs) == len(sd) - off_s.sum() == 1131
-    assert (off_s & sd.intersects(den())).sum() == 123                                   # 123 of the 124 lie inside the simplified county outline
+    assert off_s.sum() == 125 and len(cs) == len(sd) - off_s.sum() == 1152
+    assert (off_s & sd.intersects(den())).sum() == 124                                   # 124 of the 125 lie inside the simplified county outline
     assert (sd[~sd.intersects(den())].distance(den()) < 20).all()                        # sites of Denver tracts outside the simplified outline: slivers only
     # pre-1960: all 380 lie on both sheets; the 2 not counted have an Adams County GEOID (the 3 that had none get one from the full-resolution tracts since 13 Nov)
     assert (~pd_.intersects(L["on_sheets"])).sum() == 0 and set(cp.hfirm) <= set(pd_.hfirm)
@@ -617,15 +618,15 @@ def test_sites_zoning_2023_rows_are_the_selected_sites_once_each():
     """Catches duplicated or foreign rows in sites_zoning_2023.csv and a 'where' label that disagrees with the site's county."""
     z = csv("data/results/zoning_2023/sites_zoning_2023.csv")
     s = sites_addr().set_index("site_id")
-    assert z.site_id.is_unique and z.site_id.isin(s.index).all() and len(z) == 1797
+    assert z.site_id.is_unique and z.site_id.isin(s.index).all() and len(z) == 1823
     t = tracts()
     core = t[(t.core.astype(str).str.lower() == "true") | (t.GEOID.str[:5] == "08031")]
     sa = sites_addr()
     member = sa.GEOID.isin(set(core.GEOID)).values | sa.intersects(shapely.union_all(core.geometry.values)).values   # own tract, or inside the outline
     left = set(sa.site_id[member]) - set(z.site_id)                                                                # no polygon within 50 m
-    assert set(z.site_id) <= set(sa.site_id[member]) and left == {"S09114"}                                        # one suburban site (Commerce City, 1993)
+    assert set(z.site_id) <= set(sa.site_id[member]) and left == {"S09127"}                                        # one suburban site (Commerce City, 1993)
     assert "1 and 0 remain unmatched and are left out" in (ROOT / "data/results/zoning_2023/zoning_2023_summary.md").read_text(encoding="utf-8")
-    assert (z["where"] == "Denver County").sum() == 1255
+    assert (z["where"] == "Denver County").sum() == 1277
     den_geoid = s.GEOID.reindex(z.site_id).str[:5].values == "08031"
     assert ((z["where"] == "Denver County").values == den_geoid).all()
     last = site_years()[site_years().year.isin(ED_OK)].groupby("site_id").year.max()
@@ -875,7 +876,7 @@ def test_landuse_tables_add_up():
     t_ = tracts()
     study = shapely.union_all(t_[(t_.core.astype(str).str.lower() == "true") | (t_.GEOID.str[:5] == "08031")].geometry.values)
     n_study = int(sites_addr().intersects(study).sum())                                   # landuse_1937_1997.R selects by the study-area outline
-    assert n_study == 1797
+    assert n_study == 1823
     assert (m["all"] == m["on a current inventory"] + m["on no current inventory"]).all() and (m["all"] <= n_study).all() and (m["all"] >= n_study - 1).all()
     w = S[S.series.str.startswith("Hazardous-sector")].pivot(index="year", columns="status", values="pct_on_industrial_land")
     mix = (w["on a current inventory"] * m["on a current inventory"] + w["on no current inventory"] * m["on no current inventory"]) / m["all"]
@@ -1022,7 +1023,7 @@ def test_tri_tables_recomputed_from_facility_years():
     r2 = fy.groupby(["year", "holc"]).agg(f=("trifd", "nunique"), air=("air_lb", "sum")).reset_index().merge(th, on=["year", "holc"], how="outer")
     assert len(r2) == len(th) and (r2.f == r2.facilities).all() and (abs(r2.air - r2.air_lb) <= 0.51).all()
     tn = csv("data/results/context/tri_near_sites.csv")
-    assert tn.facility_years.sum() == len(fy) and (tn.set_index("near_historical_site").facility_years == fy.groupby("near_historical_site").size()).all()
+    assert tn.facility_years.sum() == len(fy) and (tn.set_index("near_historical_site").facility_years.sort_index() == fy.groupby("near_historical_site").size().sort_index()).all()
 
 
 def test_site_context_counts_agree_across_tables():

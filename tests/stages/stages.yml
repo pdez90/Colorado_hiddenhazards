@@ -672,15 +672,19 @@ unscripted:
 - path: data/historical/notown_check_2026-11-13.csv
   why: independent reader sample of 120 rows of the no-town review
 - path: data/raw/dcm_scan_review.csv
-  why: hand review of all hazardous-sector 1961-2002 listings against the page images (10,586 of the first thirteen editions, 14 Nov 2026; 13,606 of the nine editions added 16 Dec 2026; protocol data/raw/dcm_scan_review_protocol.md); read by pipeline/consolidate.py, written by no script
+  why: hand review of all hazardous-sector 1961-2002 listings against the page images (10,586 of the first thirteen editions, 14 Nov 2026; 13,606 of the nine editions added 16 Dec 2026; 402 listings that became hazardous-sector and two transcribed 1986 pages, 22 Dec 2026; protocol data/raw/dcm_scan_review_protocol.md); read by pipeline/consolidate.py, written by no script
 - path: data/raw/dcm_scan_review_zip.csv
-  why: the ZIP printed on the firm's own address line, read on the page images for the 3,069 reviewed 1985 and 1986 hazardous-sector listings (21 Dec 2026); one row per row of data/raw/dcm_scan_review.csv it extends, same key; read by pipeline/consolidate.py, written by no script
+  why: the ZIP printed on the firm's own address line, read on the page images for the 3,082 reviewed 1985 and 1986 hazardous-sector listings (21-22 Dec 2026); one row per row of data/raw/dcm_scan_review.csv it extends, same key; read by pipeline/consolidate.py, written by no script
+- path: data/raw/dcm_transcribed_pages.csv
+  why: 53 listings of printed pages 38 and 39 of the 1986 edition transcribed from the page image, because the two-page scan had been cut through a text column (22 Dec 2026); read by pipeline/parse_all.py, written by no script
 - path: data/raw/dcm_scan_review_protocol.md
   why: reviewer protocol for data/raw/dcm_scan_review.csv
 - path: data/results/scan_review_check_2026-11-14.csv
   why: blind second reading of 150 listings (30 judged not hazardous, 30 from 1990, 90 at random) against the page images, beside the first review
 - path: data/results/scan_review_check_2026-12-16.csv
   why: blind second reading of 150 listings of the nine editions added 16 Dec 2026 (15 per edition at random and 15 judged not hazardous, seed 20261216) against the page images, beside the first review
+- path: data/results/scan_review_check_2026-12-22.csv
+  why: blind second reading of 50 of the 402 listings reviewed on 22 Dec 2026 (10 of 1990 and 1992, 40 of 1999, seed 22) against the page images, beside the first review
 - path: data/results/scan_review_zip_check_2026-12-21.csv
   why: blind second reading of 100 of the 1985 and 1986 ZIP readings (50 per edition at random, seed 20261221) against the page images, beside the first reading
 - path: data/results/scan_check_2026-11-13.csv

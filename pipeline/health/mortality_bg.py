@@ -12,7 +12,7 @@ Models: negative binomial GLM with county fixed effects, cluster-robust SE by tr
 Exposure = Gaussian kernel density (sigma 500 m, 2 km cut) at the block-group representative point, log1p, per SD.
 Outputs data/results/mortality_bg_models.csv / .md (coefficients and rate ratios only; no small-area counts).
 """
-import warnings, numpy as np, pandas as pd, geopandas as gpd
+import re, warnings, numpy as np, pandas as pd, geopandas as gpd
 import statsmodels.api as sm, statsmodels.formula.api as smf
 from scipy.spatial import cKDTree
 warnings.filterwarnings('ignore')
@@ -52,7 +52,9 @@ S = pd.read_csv('app/data/sites.csv'); S = S[S.fe_hazard]
 R = pd.read_pickle('work/inv/records_final.pkl')
 nh = R[(R.geo_level == 'address') & ~R.hazard_any.astype(bool) & ~R.site_id.isin(set(pd.read_csv('app/data/sites.csv').site_id))].copy()
 # manufacturers only (SIC 20-39), as in R/build_exposures.R and R/mortality_block.R: listings with no SIC or a non-manufacturing SIC are left out
-nh = nh[pd.to_numeric(nh.sic.astype(str).str[:2], errors='coerce').between(20, 39)]
+# (NAICS 31-33 where the listing has no SIC: the 1999 and 2002 editions print NAICS codes)
+code = lambda L: L[0] if isinstance(L, list) and L else ''
+nh = nh[pd.to_numeric(nh.sic.map(code).str[:2], errors='coerce').between(20, 39) | (nh.sic.map(code).eq('') & nh.naics.map(lambda L: any(re.match('3[123]', c) for c in L) if isinstance(L, list) else False))]
 nh['k'] = nh.lat.round(4).astype(str) + nh.lon.round(4).astype(str); nh = nh.drop_duplicates('k')
 dd, _ = cKDTree(xy(S)).query(xy(nh)); nh = nh[dd > 100]
 groups = {'hidden': S[S.radar == 'Not on any list'], 'hidden_hiconf': S[(S.radar == 'Not on any list') & (S.confidence == 'high')],

@@ -77,7 +77,7 @@ CC[, `:=`(ratio_mfg = fifelse(cbp_mfg > 0, round(dir_mfg / cbp_mfg, 2), NA_real_
 fwrite(CC, file.path(O, "cbp_vs_directory_county.csv"))
 print(CMP_state[year %in% c(1976, 1980, 1985, 1990, 1993, 1999, 2002)])
 # county-level fit in the editions with CBP (the median ratio leaves out county-years with no CBP manufacturer, where the ratio is undefined)
-fit <- CC[dir_all > 0, .(editions = uniqueN(year), counties = uniqueN(county), r_mfg = round(cor(log1p(dir_mfg), log1p(cbp_mfg)), 3), r_haz = round(cor(log1p(dir_haz), log1p(cbp_haz)), 3),
+fit <- CC[dir_all > 0, .(editions = uniqueN(year), counties = uniqueN(county), r_mfg = cor(log1p(dir_mfg), log1p(cbp_mfg)), r_haz = cor(log1p(dir_haz), log1p(cbp_haz)),
                         median_ratio_mfg = round(median((dir_mfg / cbp_mfg)[cbp_mfg > 0]), 2), denver_ratio_mfg = round(median((dir_mfg / cbp_mfg)[county == "031"]), 2))]
 print(fit)
 

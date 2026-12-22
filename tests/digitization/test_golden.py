@@ -21,13 +21,13 @@ BASELINE = {
     'DCM_1967_part1': dict(records=1734, zip=1395, garbage=39, hazardous=638, with_sic=1650, with_street=1318),
     'DCM_1977_part1': dict(records=1998, zip=1863, garbage=25, hazardous=828, with_sic=1901, with_street=1686),
     'DCM_1965':       dict(records=3127, zip=0,    garbage=1,  hazardous=790, with_sic=2816, with_street=1852),
-    'DCM_1992_part3': dict(records=1385, zip=877,  garbage=0,  hazardous=440, with_sic=1197, with_street=831),
+    'DCM_1992_part3': dict(records=1389, zip=877,  garbage=0,  hazardous=468, with_sic=1248, with_street=831),
 }
 # consolidate over the same four volumes (classifier trained on 1967 + 1977): F&E / extended hazard flags per edition
 # (before review 4: 1965 fe=651 ext=36, 1967 fe=604 ext=36, 1977 fe=820 ext=38, 1992 fe=410 ext=30. 1965 now has 3130 listings,
 # its codes are validated (consolidate.validate_bare_codes) and its mining codes kept: ext 36 -> 72.)
-BASELINE_FLAGS = {1965: dict(fe=654, ext=72), 1967: dict(fe=613, ext=35), 1977: dict(fe=818, ext=38), 1992: dict(fe=409, ext=30)}
-BASELINE_OCR_FIXES = 42       # printed codes corrected by one digit (sic_ocr_fix)
+BASELINE_FLAGS = {1965: dict(fe=654, ext=72), 1967: dict(fe=613, ext=35), 1977: dict(fe=818, ext=38), 1992: dict(fe=432, ext=30)}
+BASELINE_OCR_FIXES = 46       # printed codes corrected by one digit (sic_ocr_fix)
 BASELINE_DROPPED = 6          # records with a hazardous code dropped as software / bled in
 
 
@@ -94,7 +94,7 @@ VERIFIED = [
     ('DCM_1965',       43, 'CHERRY PRODUCTS, INC.',               'L.S. HWY. 34',           '',      'LOVELAND',    ['2037']),
     ('DCM_1965',       47, 'MCHRLAND BROTHERS MFG. CO.',          '',                       '',      'BRUSH',       ['2042']),
     ('DCM_1992_part3', 20, 'ALL-RITE PAVING & REDILMIX',          '200 Speculater Ave',     '81052', 'LAMAR',       ['3272', '2999']),
-    ('DCM_1992_part3', 44, 'INTERSTATE PATTERN + MEG CO',         '3650 W 69TH PI',         '80030', 'WESTMINSTER', ['3363', '3469', '3869']),
+    ('DCM_1992_part3', 44, 'INTERSTATE PATTERN + MEG CO',         '3650 W 69TH PI',         '80030', 'WESTMINSTER', ['3363', '3469', '3869', '3544']),
     ('DCM_1992_part3', 17, 'MORRELL GRAPHICS COMM',               '111 Public Rd',          '80026', 'LAFAYETTE',   ['2759', '2761']),
     ('DCM_1992_part3', 24, 'DFM ENGINEERING INC',                 '1035 Delaware Ave No D', '80501', 'LONGMONT',    ['3829']),
 ]

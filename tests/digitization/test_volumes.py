@@ -61,3 +61,17 @@ def test_every_volume_has_ocr_output(ocr_dirs):
 def test_ocr_pages_named_pNNN(ocr_dirs):
     names = [n for n in ocr_members() if n.endswith('.tsv')]
     assert names and all(re.fullmatch(r'tsv/[^/]+/p\d{3}\.tsv', n) for n in names)
+
+
+def test_transcribed_page_column_replaces_the_parsed_one(tmp_path):
+    """1986 spread p020.png was cut through a text column: pages 38-39 come from data/raw/dcm_transcribed_pages.csv (22 Dec 2026)."""
+    import parse_all as A
+    from volumes import SPREAD_VOLUMES
+    p = tmp_path / 't.csv'
+    p.write_text('vol,page,col,name,street,zip,city_ctx,est,size,codes\nDCM_1986,38,0,A CO,1 X ST,80907,CS,1970,1-9,3599 SHOP\nDCM_1986,38,1,B CO,2 X ST,80907,CS,,1-9,\nDCM_1986,39,0,C CO,3 X ST,80022,CC,,,2911 GAS|3441 STEEL\n')
+    r = lambda pg, c, n: dict(page=pg, col=c, name=n, city_ctx='COLUMBINE')
+    d = {'DCM_1986': [r(37, 0, 'before'), r(38, 0, 'junk'), r(38, 2, 'junk'), r(39, 0, 'half'), r(39, 1, 'kept'), r(40, 0, 'after')]}
+    assert A.apply_transcription(d, str(p)) == 3
+    assert [x['name'] for x in d['DCM_1986']] == ['before', 'A CO', 'B CO', 'C CO', 'kept', 'after']
+    assert d['DCM_1986'][3]['sic'] == ['2911', '3441'] and d['DCM_1986'][4]['city_ctx'] == 'COMMERCE CITY'
+    assert SPREAD_VOLUMES['DCM_1986']['p020.png'] == 1325

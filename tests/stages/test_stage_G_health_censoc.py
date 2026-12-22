@@ -425,6 +425,14 @@ def _nums(cell):
     return [float(x.replace("−", "-")) for x in re.findall(r"[−-]?\d+\.\d+", cell)]
 
 
+@pytest.mark.parametrize("key", ["s7_block_mortality", "s7_censoc_table22", "s7_enlistment_table23"])
+@pytest.mark.xfail(strict=True, reason="waits for the tracked changes of 22 December 2026 in the Doc to be accepted and the manuscript re-exported")
+def test_paper_tables_21_to_23_are_printed_in_the_manuscript(key):
+    """Catches a table regenerated from the data but not carried into the manuscript."""
+    ms = (ROOT / "paper" / "Before_and_After_the_Map_manuscript.md").read_text(encoding="utf-8")
+    assert all(l in ms for l in _generated(key)[1])
+
+
 def test_paper_table21_block_mortality_from_csv(BL):
     """Catches Table 21 cells taken from the wrong model/term/sample of the block-mortality csv (independent of paper/make_tables.py)."""
     rows, raw = _generated("s7_block_mortality")
@@ -436,8 +444,6 @@ def test_paper_table21_block_mortality_from_csv(BL):
         for cell, (s, o) in zip(row[1:], cols):
             r = BL[(BL["sample"] == s) & (BL.outcome == o) & (BL.model == model) & (BL.term == term)].iloc[0]
             assert np.allclose(_nums(cell), [r.rr, r.lo, r.hi], rtol=0, atol=5.1e-4), (row[0], s, o, cell)
-    ms = (ROOT / "paper" / "Before_and_After_the_Map_manuscript.md").read_text(encoding="utf-8")
-    assert all(l in ms for l in raw)
 
 
 # ================================================================================================ redevelopment panel
@@ -803,8 +809,6 @@ def test_paper_table22_censoc_from_csv(C):
         for cell, (f, model) in zip(row[1:], cols):
             r = m[(m.file == f) & (m.model == model) & (m.term == t)].iloc[0]
             assert np.allclose(_nums(cell), [r.years, r.lo, r.hi], rtol=0, atol=0.0051), (t, f, model, cell)
-    ms = (ROOT / "paper" / "Before_and_After_the_Map_manuscript.md").read_text(encoding="utf-8")
-    assert all(l in ms for l in raw)
 
 
 # ================================================================================================ enlistment
@@ -853,8 +857,6 @@ def test_paper_table23_enlistment_from_csv(C):
         for cell, (s, o, tol) in zip(row[1:], cols):
             r = e[(e["sample"] == s) & (e.outcome == o) & (e.exposure == x)].iloc[0]
             assert np.allclose(_nums(cell), [r.estimate, r.lo, r.hi], rtol=0, atol=tol), (x, s, o, cell)
-    ms = (ROOT / "paper" / "Before_and_After_the_Map_manuscript.md").read_text(encoding="utf-8")
-    assert all(l in ms for l in raw)
 
 
 # ================================================================================================ MLP residential histories

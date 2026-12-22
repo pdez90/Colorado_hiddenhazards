@@ -1,25 +1,25 @@
 rule,rule_label,sites,n_sites,n_hidden,pct_hidden
-wider,Looser: every radius doubled (at most 250 m),F&E hazardous-sector sites (headline),4790,1069,22.3
-wider,Looser: every radius doubled (at most 250 m),All hazardous-sector sites (F&E + extended),5126,1174,22.9
-wider,Looser: every radius doubled (at most 250 m),"F&E sites, high confidence",4172,838,20.1
-wider,Looser: every radius doubled (at most 250 m),F&E sites in the City and County of Denver,1255,129,10.3
-published,"Published rule (name, address, boundary, or any record within the tier radius)",F&E hazardous-sector sites (headline),4790,1712,35.7
-published,"Published rule (name, address, boundary, or any record within the tier radius)",All hazardous-sector sites (F&E + extended),5126,1857,36.2
-published,"Published rule (name, address, boundary, or any record within the tier radius)","F&E sites, high confidence",4172,1388,33.3
-published,"Published rule (name, address, boundary, or any record within the tier radius)",F&E sites in the City and County of Denver,1255,315,25.1
-cleanup_tri_prox,Proximity counts only for cleanup and TRI records,F&E hazardous-sector sites (headline),4790,2543,53.1
-cleanup_tri_prox,Proximity counts only for cleanup and TRI records,All hazardous-sector sites (F&E + extended),5126,2744,53.5
-cleanup_tri_prox,Proximity counts only for cleanup and TRI records,"F&E sites, high confidence",4172,2110,50.6
-cleanup_tri_prox,Proximity counts only for cleanup and TRI records,F&E sites in the City and County of Denver,1255,540,43
-prox25,Proximity counts only within 25 m,F&E hazardous-sector sites (headline),4790,2276,47.5
-prox25,Proximity counts only within 25 m,All hazardous-sector sites (F&E + extended),5126,2456,47.9
-prox25,Proximity counts only within 25 m,"F&E sites, high confidence",4172,1896,45.4
-prox25,Proximity counts only within 25 m,F&E sites in the City and County of Denver,1255,523,41.7
-prox10,Proximity counts only within 10 m,F&E hazardous-sector sites (headline),4790,2840,59.3
-prox10,Proximity counts only within 10 m,All hazardous-sector sites (F&E + extended),5126,3062,59.7
-prox10,Proximity counts only within 10 m,"F&E sites, high confidence",4172,2386,57.2
-prox10,Proximity counts only within 10 m,F&E sites in the City and County of Denver,1255,695,55.4
-strict,"Strict: a record with the same name or at the same address, or inside a cleanup boundary",F&E hazardous-sector sites (headline),4790,2931,61.2
-strict,"Strict: a record with the same name or at the same address, or inside a cleanup boundary",All hazardous-sector sites (F&E + extended),5126,3156,61.6
-strict,"Strict: a record with the same name or at the same address, or inside a cleanup boundary","F&E sites, high confidence",4172,2458,58.9
-strict,"Strict: a record with the same name or at the same address, or inside a cleanup boundary",F&E sites in the City and County of Denver,1255,718,57.2
+wider,Looser: every radius doubled (at most 250 m),F&E hazardous-sector sites (headline),4882,1059,21.7
+wider,Looser: every radius doubled (at most 250 m),All hazardous-sector sites (F&E + extended),5215,1161,22.3
+wider,Looser: every radius doubled (at most 250 m),"F&E sites, high confidence",4257,832,19.5
+wider,Looser: every radius doubled (at most 250 m),F&E sites in the City and County of Denver,1277,128,10
+published,"Published rule (name, address, boundary, or any record within the tier radius)",F&E hazardous-sector sites (headline),4882,1689,34.6
+published,"Published rule (name, address, boundary, or any record within the tier radius)",All hazardous-sector sites (F&E + extended),5215,1830,35.1
+published,"Published rule (name, address, boundary, or any record within the tier radius)","F&E sites, high confidence",4257,1372,32.2
+published,"Published rule (name, address, boundary, or any record within the tier radius)",F&E sites in the City and County of Denver,1277,317,24.8
+cleanup_tri_prox,Proximity counts only for cleanup and TRI records,F&E hazardous-sector sites (headline),4882,2434,49.9
+cleanup_tri_prox,Proximity counts only for cleanup and TRI records,All hazardous-sector sites (F&E + extended),5215,2629,50.4
+cleanup_tri_prox,Proximity counts only for cleanup and TRI records,"F&E sites, high confidence",4257,2011,47.2
+cleanup_tri_prox,Proximity counts only for cleanup and TRI records,F&E sites in the City and County of Denver,1277,521,40.8
+prox25,Proximity counts only within 25 m,F&E hazardous-sector sites (headline),4882,2202,45.1
+prox25,Proximity counts only within 25 m,All hazardous-sector sites (F&E + extended),5215,2377,45.6
+prox25,Proximity counts only within 25 m,"F&E sites, high confidence",4257,1834,43.1
+prox25,Proximity counts only within 25 m,F&E sites in the City and County of Denver,1277,508,39.8
+prox10,Proximity counts only within 10 m,F&E hazardous-sector sites (headline),4882,2709,55.5
+prox10,Proximity counts only within 10 m,All hazardous-sector sites (F&E + extended),5215,2924,56.1
+prox10,Proximity counts only within 10 m,"F&E sites, high confidence",4257,2268,53.3
+prox10,Proximity counts only within 10 m,F&E sites in the City and County of Denver,1277,657,51.4
+strict,"Strict: a record with the same name or at the same address, or inside a cleanup boundary",F&E hazardous-sector sites (headline),4882,2782,57
+strict,"Strict: a record with the same name or at the same address, or inside a cleanup boundary",All hazardous-sector sites (F&E + extended),5215,3000,57.5
+strict,"Strict: a record with the same name or at the same address, or inside a cleanup boundary","F&E sites, high confidence",4257,2323,54.6
+strict,"Strict: a record with the same name or at the same address, or inside a cleanup boundary",F&E sites in the City and County of Denver,1277,675,52.9

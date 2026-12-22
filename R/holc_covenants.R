@@ -165,7 +165,10 @@ if (!is.null(ZS_H)) { ZG <- ZS_H[grade %in% c("A", "B", "C", "D"), { on <- !is.n
 # A. industry by grade and period (street-level hazardous trades 1891-1956; hazardous-sector manufacturers of the complete editions in the windows 1965-1980 and 1981-1992), per km2 of each grade
 PER <- list(c(1891, 1905), c(1906, 1920), c(1921, 1937), c(1938, 1956), c(1965, 1980), c(1981, 1992))   # the manufacturers' directory enters through its complete editions in two windows to 1992 (the 1993-2002 editions are not in this table)
 sp <- pt(sites[sites$fe_hazard %in% c(TRUE, "True"), ]); sp$site_id <- sites$site_id[!is.na(sites$lat) & sites$fe_hazard %in% c(TRUE, "True")]; sp$first_year <- sites$first_year[!is.na(sites$lat) & sites$fe_hazard %in% c(TRUE, "True")]; sp$last_year <- sites$last_year[!is.na(sites$lat) & sites$fe_hazard %in% c(TRUE, "True")]
-firms_in <- function(a, b) { src <- if (a >= 1960) sp else hp; src[src$first_year <= b & src$last_year >= a, ] }
+# a site of the manufacturers' directory counts in a period when it has a hazardous-sector LISTING in it (as in the tract tables); a pre-1960
+# firm-location, whose editions are sparse, when the span of its listings overlaps the period
+SY <- unique(fread("data/results/CO_directory_listings_1961-2002.csv", select = c("site_id", "year", "fe_hazard"))[fe_hazard == TRUE & !is.na(site_id) & site_id != "", .(site_id, year)])
+firms_in <- function(a, b) if (a >= 1960) sp[sp$site_id %in% SY[year >= a & year <= b]$site_id, ] else hp[hp$first_year <= b & hp$last_year >= a, ]
 IND <- rbindlist(lapply(PER, function(pr) { f <- firms_in(pr[1], pr[2]); f$grade <- side_of(f); f$band <- in_band(f, 400)
   g <- as.data.table(st_drop_geometry(GR))[, .(km2 = as.numeric(sum(st_area(GR[GR$grade == .BY$grade, ]))) / 1e6), by = grade]
   d <- merge(g, as.data.table(st_drop_geometry(f))[!is.na(grade), .(firms = .N, firms_band = sum(band)), by = grade], by = "grade", all.x = TRUE)
@@ -176,7 +179,6 @@ IND[, source := ifelse(start >= 1960, "Directory of Colorado Manufacturers (haza
 # switch is not interpretable as a change in siting.
 ED_OK <- as.integer(jsonlite::fromJSON("config/editions.json")$complete_editions)   # complete directory editions
 ed_years <- function(a, b) if (a >= 1960) intersect(ED_OK, a:b) else sort(unique(as.integer(unlist(strsplit(as.character(hist$years), "[^0-9]+")))))[sort(unique(as.integer(unlist(strsplit(as.character(hist$years), "[^0-9]+"))))) %in% a:b]
-SY <- fread("app/data/site_years.csv")
 in_ed <- function(a, b) rbindlist(lapply(ed_years(a, b), function(y) { if (a >= 1960) { f <- sp[sp$site_id %in% SY[year == y]$site_id, ] } else { yy <- strsplit(as.character(hp$years), "[^0-9]+"); f <- hp[vapply(yy, function(z) as.character(y) %in% z, TRUE), ] }
   if (!nrow(f)) return(NULL); data.table(edition = y, grade = side_of(f)) }))
 PE <- rbindlist(lapply(PER, function(pr) { x <- in_ed(pr[1], pr[2]); if (!nrow(x)) return(NULL); ne <- uniqueN(x$edition)

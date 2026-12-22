@@ -1,13 +1,13 @@
 land_use_1977,land_use_1997,N,pct_of_1977_group
-Commercial,Commercial,694,97.3
+Commercial,Commercial,705,97.4
 Commercial,Open land,6,0.8
 Commercial,Industrial,4,0.6
 Commercial,Transportation,4,0.6
 Commercial,"Residential, multifamily",4,0.6
 Commercial,"Residential, single family",1,0.1
-Industrial,Industrial,572,95.5
-Industrial,Commercial,16,2.7
-Industrial,Open land,7,1.2
+Industrial,Industrial,585,95.6
+Industrial,Commercial,16,2.6
+Industrial,Open land,7,1.1
 Industrial,Transportation,4,0.7
 Institutional,Institutional,20,66.7
 Institutional,Open land,4,13.3
@@ -20,15 +20,15 @@ Open land,"Residential, single family",4,2.3
 Open land,Institutional,1,0.6
 Open land,Waste and extraction,1,0.6
 Open land,Transportation,1,0.6
-"Residential, multifamily","Residential, multifamily",19,90.5
-"Residential, multifamily",Commercial,2,9.5
-"Residential, single family","Residential, single family",147,83.5
-"Residential, single family",Commercial,14,8
-"Residential, single family",Industrial,13,7.4
+"Residential, multifamily","Residential, multifamily",20,90.9
+"Residential, multifamily",Commercial,2,9.1
+"Residential, single family","Residential, single family",149,83.2
+"Residential, single family",Commercial,15,8.4
+"Residential, single family",Industrial,13,7.3
 "Residential, single family","Residential, multifamily",2,1.1
-Transportation,Transportation,78,97.5
-Transportation,Commercial,1,1.2
-Transportation,Open land,1,1.2
+Transportation,Transportation,76,97.4
+Transportation,Commercial,1,1.3
+Transportation,Open land,1,1.3
 Waste and extraction,Open land,1,33.3
 Waste and extraction,Commercial,1,33.3
 Waste and extraction,Industrial,1,33.3

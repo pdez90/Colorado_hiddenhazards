@@ -19,11 +19,13 @@ args <- commandArgs(trailingOnly = TRUE)
 sites_f <- if (length(args) >= 1) args[1] else "app/data/sites.csv"
 recs_f <- if (length(args) >= 2) args[2] else "data/results/CO_directory_listings_1961-2002.csv"
 S0 <- fread(sites_f); S <- S0[fe_hazard == TRUE]
-L <- suppressWarnings(fread(recs_f, colClasses = list(character = "sic")))   # SIC as text: "0291" must not read as 291
+L <- suppressWarnings(fread(recs_f, colClasses = list(character = c("sic", "naics"))))   # SIC as text: "0291" must not read as 291
 hz_ids <- S0$site_id
 nh <- L[geo_level == "address" & !(fe_hazard | ext_hazard) & !(site_id %in% hz_ids)]
 # placebo: manufacturers (SIC 20-39) outside the hazardous sectors, as in R/mortality_block.R; listings with no SIC or a non-manufacturing SIC are left out
-if ("sic" %in% names(nh)) nh <- nh[suppressWarnings(as.integer(substr(as.character(sic), 1, 2))) %between% c(20L, 39L)]
+# (NAICS 31-33 where the listing has no SIC: the 1999 and 2002 editions print NAICS codes)
+nv <- if ("naics" %in% names(nh)) as.character(nh$naics) else rep("", nrow(nh))
+if ("sic" %in% names(nh)) nh <- nh[suppressWarnings(as.integer(substr(as.character(sic), 1, 2))) %between% c(20L, 39L) | (sic %in% c("", NA) & grepl("^3[123]", nv))]
 nh <- nh[!duplicated(paste0(sprintf("%.4f", lat), sprintf("%.4f", lon)))]
 Pn <- xy(as.data.frame(nh)); Hx <- xy(as.data.frame(S))
 dmin <- apply(Pn, 1, function(p) sqrt(min((Hx[, 1] - p[1])^2 + (Hx[, 2] - p[2])^2)))

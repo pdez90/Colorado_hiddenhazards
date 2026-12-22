@@ -58,7 +58,7 @@ L <- L[!is.na(GEOID)]
 ind <- rbindlist(lapply(names(MATCH), function(y) { yr <- MATCH[[y]]
   act <- L[year == yr, .(active = uniqueN(estab_id), active_haz = uniqueN(estab_id[haz])), by = GEOID]
   leg <- L[year < yr, .(estab_id, GEOID, haz)]; leg <- leg[!estab_id %in% L[year == yr]$estab_id]
-  leg <- unique(leg)[, .(legacy = .N, legacy_haz = sum(haz)), by = GEOID]
+  leg <- leg[, .(haz = any(haz)), by = .(estab_id, GEOID)][, .(legacy = .N, legacy_haz = sum(haz)), by = GEOID]
   merge(act, leg, by = "GEOID", all = TRUE)[, census := as.integer(y)] }), fill = TRUE)
 cen_late <- cen[census %in% LATE]; cen <- cen[census %in% as.integer(names(MATCH))]
 # 2000-2020: cross-section of each outcome on the density of hazardous establishments listed in a window of editions (used at the end of the script)

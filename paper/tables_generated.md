@@ -5,39 +5,39 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1880 | with hazardous firms | 10 | 21,071 | 3.15 | 26.0 | 0.45 | 6.6 | — | 30.5 |
 | 1880 | without | 7 | 14,561 | 2.11 | 22.3 | 0.17 | 5.0 | — | 17.3 |
-| 1900 | with hazardous firms | 19 | 17,505 | 2.91 | 27.2 | 0.44 | 10.5 | 12.4 | 39.4 |
-| 1900 | without | 109 | 115,973 | 2.83 | 18.9 | 0.24 | 6.6 | 31.5 | 12.6 |
-| 1910 | with hazardous firms | 14 | 20,603 | 3.68 | 25.4 | 0.69 | 13.4 | 15.8 | 34.2 |
-| 1910 | without | 144 | 191,893 | 2.42 | 18.0 | 0.30 | 6.6 | 37.5 | 15.5 |
-| 1920 | with hazardous firms | 38 | 56,665 | 1.33 | 24.4 | 2.64 | 11.2 | 12.9 | 49.1 |
-| 1920 | without | 271 | 200,652 | 2.69 | 15.0 | 0.62 | 4.4 | 42.5 | 10.9 |
+| 1900 | with hazardous firms | 18 | 15,986 | 3.46 | 26.2 | 0.38 | 11.4 | 13.4 | 39.4 |
+| 1900 | without | 110 | 117,492 | 2.76 | 19.1 | 0.25 | 6.5 | 31.1 | 13.0 |
+| 1910 | with hazardous firms | 13 | 19,380 | 3.34 | 24.0 | 0.69 | 13.2 | 16.7 | 33.3 |
+| 1910 | without | 145 | 193,116 | 2.46 | 18.2 | 0.31 | 6.6 | 37.3 | 15.7 |
+| 1920 | with hazardous firms | 40 | 58,646 | 2.03 | 24.3 | 2.68 | 11.3 | 13.8 | 48.3 |
+| 1920 | without | 269 | 198,671 | 2.50 | 14.9 | 0.59 | 4.3 | 42.5 | 10.8 |
 | 1930 | with hazardous firms | 32 | 32,062 | 0.95 | 15.0 | 4.77 | 10.5 | 25.8 | 20.5 |
-| 1930 | without | 196 | 252,761 | 2.71 | 11.1 | 0.95 | 5.2 | 47.9 | 8.7 |
-| 1940 | with hazardous firms | 38 | 40,460 | 0.93 | 10.4 | 13.17 | 6.8 | 21.7 | 10.6 |
-| 1940 | without | 292 | 277,203 | 2.68 | 7.5 | 3.31 | 2.8 | 42.4 | 6.9 |
+| 1930 | without | 195 | 252,488 | 2.71 | 11.1 | 0.95 | 5.2 | 47.9 | 8.6 |
+| 1940 | with hazardous firms | 38 | 40,892 | 0.99 | 10.4 | 14.40 | 7.0 | 20.3 | 10.4 |
+| 1940 | without | 291 | 276,637 | 2.67 | 7.5 | 3.11 | 2.8 | 42.6 | 6.9 |
 
 <!-- table: s3_ed_gradients ; source: data/results/denver_eds/ed_distance_models.csv -->
 | outcome (percentage points per log m) | 1880 | 1900 | 1910 | 1920 | 1930 | 1940 | pooled | pooled, downtown controlled |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| % White | +2.53\* | +1.66\*\*\* | +1.57\*\* | +0.56\* | +0.67\*\* | +0.26 | +0.81\*\*\* | +0.22 |
-| % Black | −1.62 | −1.30\*\* | −1.11\*\* | −0.28 | −0.43 | 0.00 | −0.50\*\*\* | +0.01 |
-| % Hispanic | −0.11 | −0.08 | −0.15\* | −0.75\*\*\* | −1.19\*\* | −3.44\*\*\* | −1.31\*\*\* | −1.07\*\*\* |
-| % foreign born | −0.94 | −3.25\*\*\* | −2.86\*\*\* | −4.09\*\*\* | −1.41\*\*\* | −1.07\*\* | −2.43\*\*\* | −2.27\*\*\* |
-| % laborers | +0.71 | −1.10\* | −2.60\*\*\* | −2.78\*\*\* | −1.80\*\*\* | −1.78\*\*\* | −2.04\*\*\* | −1.85\*\*\* |
-| % owner households | — | +11.01\*\*\* | +19.70\*\*\* | +17.39\*\*\* | +17.17\*\*\* | +18.42\*\*\* | +17.17\*\*\* | +7.54\*\*\* |
-| mean SEI | −1.20 | — | +3.86\*\*\* | +5.15\*\*\* | +3.89\*\*\* | +5.81\*\*\* | +4.65\*\*\* | +5.22\*\*\* |
-| % boarders and lodgers | −13.64\*\* | −10.76\*\*\* | −10.10\*\*\* | −15.74\*\*\* | −6.45\*\*\* | −2.64\*\* | −9.12\*\*\* | −1.12 |
-| % in hazardous industries (workers) | +0.63 | — | −0.11 | +0.35 | −0.76\*\* | −0.53\*\* | −0.24\* | −1.31\*\*\* |
+| % White | +2.53\* | +1.85\*\*\* | +1.56\*\* | +0.58\* | +0.64\* | +0.25 | +0.82\*\*\* | +0.23 |
+| % Black | −1.62 | −1.47\*\*\* | −1.10\*\* | −0.29 | −0.40 | −0.01 | −0.52\*\*\* | −0.01 |
+| % Hispanic | −0.11 | −0.09 | −0.14\* | −0.75\*\*\* | −1.15\*\* | −3.55\*\*\* | −1.31\*\*\* | −1.05\*\*\* |
+| % foreign born | −0.94 | −3.49\*\*\* | −2.85\*\*\* | −4.16\*\*\* | −1.36\*\* | −1.02\*\* | −2.45\*\*\* | −2.25\*\*\* |
+| % laborers | +0.71 | −1.39\*\* | −2.60\*\*\* | −2.76\*\*\* | −1.77\*\*\* | −1.74\*\*\* | −2.05\*\*\* | −1.79\*\*\* |
+| % owner households | — | +10.88\*\*\* | +19.69\*\*\* | +17.34\*\*\* | +16.76\*\*\* | +18.74\*\*\* | +17.12\*\*\* | +7.47\*\*\* |
+| mean SEI | −1.20 | — | +3.87\*\*\* | +5.14\*\*\* | +3.73\*\*\* | +5.91\*\*\* | +4.62\*\*\* | +5.10\*\*\* |
+| % boarders and lodgers | −13.64\*\* | −11.08\*\*\* | −10.12\*\*\* | −15.70\*\*\* | −6.49\*\*\* | −2.46\*\*\* | −9.17\*\*\* | −1.13 |
+| % in hazardous industries (workers) | +0.63 | — | −0.12 | +0.36 | −0.78\*\* | −0.51\*\* | −0.24\* | −1.29\*\*\* |
 
 <!-- table: s3_segregation ; source: data/results/denver_eds/ed_dissimilarity_fixed_grid.csv -->
-| census | EDs | dissimilarity on that census's EDs | fixed grid, 1880 city (53 cells) | fixed grid, 1900 city (310 cells) |
+| census | EDs | dissimilarity on that census's EDs | fixed grid, 1880 city (53 cells) | fixed grid, 1900 city (313 cells) |
 | --- | --- | --- | --- | --- |
 | 1880 | 17 | 0.41 | 0.35 | — |
-| 1900 | 128 | 0.51 | 0.40 | 0.45 |
-| 1910 | 158 | 0.53 | 0.41 | 0.49 |
+| 1900 | 128 | 0.51 | 0.39 | 0.45 |
+| 1910 | 158 | 0.53 | 0.41 | 0.50 |
 | 1920 | 309 | 0.65 | 0.53 | 0.61 |
-| 1930 | 228 | 0.77 | 0.66 | 0.75 |
-| 1940 | 330 | 0.82 | 0.70 | 0.80 |
+| 1930 | 227 | 0.77 | 0.67 | 0.75 |
+| 1940 | 329 | 0.82 | 0.71 | 0.80 |
 
 <!-- table: s4_density_by_grade ; source: data/results/holc/holc_industry_periods.csv -->
 | period | source | editions | A | B | C | D | D/C |
@@ -46,8 +46,8 @@
 | 1906–1920 | business directory | 9 | 0 | 0 | 0.011 | 0.119 | 11.0 |
 | 1921–1937 | business directory | 5 | 0 | 0 | 0.029 | 0.169 | 5.8 |
 | 1938–1956 | business directory | 5 | 0 | 0.060 | 0.068 | 0.258 | 3.8 |
-| 1965–1980 | manufacturers' directory | 12 | 0 | 0.156 | 0.289 | 4.089 | 14.1 |
-| 1981–1992 | manufacturers' directory | 7 | 0 | 0.096 | 0.204 | 3.959 | 19.4 |
+| 1965–1980 | manufacturers' directory | 12 | 0 | 0.156 | 0.289 | 4.144 | 14.3 |
+| 1981–1992 | manufacturers' directory | 7 | 0 | 0.096 | 0.208 | 3.975 | 19.1 |
 
 <!-- table: s4_zoning_by_grade ; source: data/results/holc/holc_zoning_by_grade.csv -->
 | HOLC grade (1938) | areas | on the 1929 sheet | km² on the sheet | % zoned industrial, 1929 | % zoned commercial, 1929 |
@@ -60,15 +60,15 @@
 <!-- table: s4_boundary ; source: data/results/holc/holc_boundary.csv -->
 | pair | outcome | 1900 | 1910 | 1920 | 1930 | 1940 (districts) | 1940 (tracts) | 1950 | 1960 | 1970 | 1980 | 1990 | 2000 | 2010 | 2020 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| D–C | % Black | −1.0 | +0.3 | +1.2 | +4.2 | +5.9\* | +6.7 | +10.3 | +17.6 | +14.4 | +8.2 | +6.0 | +2.1 | +0.5 | −0.4 |
-| D–C, rail-adjusted | % Black | −0.3 | +0.3 | +1.7\* | +5.6\* | +7.2\* | +11.9\* | +16.9 | +27.6 | +23.7 | +16.6 | +12.8 | +7.1 | +3.4 | +1.4 |
-| D–C, rail- and zoning-adjusted | % Black | −0.2 | +0.5 | +2.0\* | +5.7\* | +7.7\* | +12.1\* | +17.2 | +27.3 | +22.8 | +14.9 | +10.9 | +5.9 | +2.6 | +0.8 |
-| D–C, Conley p | % Black | 0.16 | 0.58 | 0.28 | 0.18 | 0.17 | 0.25 | 0.25 | 0.20 | 0.23 | 0.38 | 0.45 | 0.69 | 0.89 | 0.88 |
-| D–C | % Hispanic | +0.1 | −0.1 | 0.0 | +0.1 | +1.1\*\* | +3.5\*\* | — | +10.9\*\* | +15.4\* | +14.8 | +13.5 | +17.0 | +12.0 | +5.1 |
-| D–C, rail- and zoning-adjusted | % Hispanic | +0.1 | −0.1 | 0.0 | +0.1 | +1.1\*\* | +3.4\*\* | — | +8.1 | +7.2 | +5.9 | +4.6 | +7.6 | +5.5 | +3.5 |
-| D–C, Conley p | % Hispanic | 0.35 | 0.41 | 0.92 | 0.22 | <0.001 | <0.001 | — | 0.005 | 0.064 | 0.10 | 0.13 | 0.022 | 0.031 | 0.15 |
-| C–B | % Black | +0.3 | −0.6 | +0.2 | +0.1 | 0.0 | −0.2 | 0.0 | −0.2 | +0.7\*\* | +3.7\*\* | +4.4\*\* | +4.3\* | +3.2 | +2.8 |
-| C–B, rail- and zoning-adjusted | % Black | −0.1 | −0.4 | +0.2 | +0.2 | 0.0 | −0.1 | +0.1 | −0.1 | +0.8\*\* | +4.3\* | +5.2\* | +4.9 | +3.7 | +3.3 |
+| D–C | % Black | −0.9 | +0.2 | +1.2 | +4.8\* | +5.9\* | +6.7 | +10.3 | +17.6 | +14.4 | +8.2 | +6.0 | +2.1 | +0.5 | −0.4 |
+| D–C, rail-adjusted | % Black | −0.3 | +0.4 | +1.6\* | +6.6\* | +7.2\* | +11.9\* | +16.9 | +27.6 | +23.7 | +16.6 | +12.8 | +7.1 | +3.4 | +1.4 |
+| D–C, rail- and zoning-adjusted | % Black | −0.1 | +0.5 | +1.9\* | +6.7\* | +7.5\* | +12.1\* | +17.2 | +27.3 | +22.8 | +14.9 | +10.9 | +5.9 | +2.6 | +0.8 |
+| D–C, Conley p | % Black | 0.27 | 0.75 | 0.29 | 0.19 | 0.17 | 0.25 | 0.25 | 0.20 | 0.23 | 0.38 | 0.45 | 0.69 | 0.89 | 0.88 |
+| D–C | % Hispanic | −0.1 | −0.1 | 0.0 | +0.1 | +1.1\*\* | +3.5\*\* | — | +10.9\*\* | +15.4\* | +14.8 | +13.5 | +17.0 | +12.0 | +5.1 |
+| D–C, rail- and zoning-adjusted | % Hispanic | 0.0 | −0.1 | 0.0 | 0.0 | +1.1\*\* | +3.4\*\* | — | +8.1 | +7.2 | +5.9 | +4.6 | +7.6 | +5.5 | +3.5 |
+| D–C, Conley p | % Hispanic | 0.17 | 0.36 | 0.91 | 0.31 | <0.001 | <0.001 | — | 0.005 | 0.064 | 0.10 | 0.13 | 0.022 | 0.031 | 0.15 |
+| C–B | % Black | — | −0.6 | +0.5 | +0.1 | 0.0 | −0.2 | 0.0 | −0.2 | +0.7\*\* | +3.7\*\* | +4.4\*\* | +4.3\* | +3.2 | +2.8 |
+| C–B, rail- and zoning-adjusted | % Black | — | −0.3 | +0.6 | +0.1 | +0.1 | −0.1 | +0.1 | −0.1 | +0.8\*\* | +4.3\* | +5.2\* | +4.9 | +3.7 | +3.3 |
 
 <!-- table: s4_xu_change_by_grade ; source: data/results/holc/holc_tract_models.csv -->
 | change relative to A tracts | period | B | C | D |
@@ -85,31 +85,31 @@
 <!-- table: s4_grid_lq ; source: data/results/descriptive/grid_location_quotients_1900_1940.csv -->
 | future class or 1929 zoning | cells | Black LQ 1900 | 1910 | 1920 | 1930 | 1940 | Hispanic LQ 1900 | 1910 | 1920 | 1930 | 1940 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| future A | 6 | 0.53 | 0.80 | 0.98 | 0.43 | 0.60 | 0.29 | 0.19 | 0.23 | 0.12 | 0.06 |
-| future B | 38 | 0.33 | 0.32 | 0.19 | 0.16 | 0.09 | 0.62 | 0.71 | 0.17 | 0.14 | 0.08 |
-| future C | 130 | 0.51 | 0.36 | 0.27 | 0.18 | 0.21 | 0.89 | 0.83 | 0.21 | 0.20 | 0.11 |
-| future D | 78 | 1.07 | 1.62 | 2.27 | 3.13 | 3.08 | 0.97 | 0.81 | 0.75 | 1.10 | 2.06 |
-| future ungraded industrial | 44 | 0.89 | 0.93 | 0.68 | 0.32 | 0.29 | 1.17 | 1.58 | 3.27 | 4.90 | 3.54 |
-| zoned industrial in 1929 | 72 | 1.43 | 1.28 | 0.96 | 0.44 | 0.27 | 1.14 | 1.46 | 3.29 | 4.70 | 3.32 |
-| not zoned industrial in 1929 | 238 | 0.88 | 0.93 | 1.01 | 1.08 | 1.11 | 0.96 | 0.88 | 0.62 | 0.48 | 0.65 |
+| future A | 5 | 0.60 | 0.71 | 0.83 | 0.37 | 0.56 | 0.04 | 0.12 | 0.25 | 0.12 | 0.08 |
+| future B | 35 | 0.30 | 0.33 | 0.16 | 0.15 | 0.09 | 0.27 | 0.64 | 0.14 | 0.12 | 0.08 |
+| future C | 128 | 0.54 | 0.38 | 0.30 | 0.18 | 0.15 | 0.93 | 0.85 | 0.22 | 0.21 | 0.10 |
+| future D | 83 | 0.79 | 1.38 | 2.07 | 2.99 | 3.06 | 0.84 | 0.73 | 0.63 | 0.95 | 1.87 |
+| future ungraded industrial | 42 | 0.92 | 0.89 | 0.66 | 0.33 | 0.32 | 1.22 | 1.57 | 3.17 | 5.03 | 3.68 |
+| zoned industrial in 1929 | 78 | 1.28 | 1.21 | 0.96 | 0.44 | 0.30 | 1.10 | 1.34 | 3.15 | 4.32 | 3.27 |
+| not zoned industrial in 1929 | 235 | 0.91 | 0.94 | 1.01 | 1.09 | 1.11 | 0.97 | 0.91 | 0.60 | 0.47 | 0.63 |
 
 <!-- table: s4_zoning_within_class ; source: data/results/descriptive/grid_zoning_1920_1940.csv -->
 | 1929 zoning within the future class | cells | % Black 1920 | 1930 | 1940 | % Hispanic 1920 | 1930 | 1940 | population change 1920–40 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| future D, not zoned industrial | 58 | 6.39 | 10.25 | 10.51 | 0.84 | 1.48 | 10.18 | −4% |
-| future D, zoned industrial | 20 | 0.92 | 0.50 | 0.21 | 0.91 | 3.08 | 14.70 | +31% |
-| future ungraded industrial, zoned industrial | 42 | 1.90 | 0.99 | 0.91 | 3.67 | 7.48 | 19.15 | −13% |
-| future C, not zoned industrial | 125 | 0.70 | 0.54 | 0.65 | 0.23 | 0.31 | 0.60 | +33% |
+| future D, not zoned industrial | 59 | 5.86 | 10.29 | 10.67 | 0.48 | 0.99 | 8.06 | +2% |
+| future D, zoned industrial | 24 | 2.33 | 1.26 | 0.75 | 1.88 | 3.58 | 18.13 | +10% |
+| future ungraded industrial, zoned industrial | 40 | 1.85 | 1.02 | 0.97 | 3.51 | 7.54 | 19.82 | −13% |
+| future C, not zoned industrial | 120 | 0.79 | 0.54 | 0.45 | 0.24 | 0.31 | 0.55 | +39% |
 
 <!-- table: s4_first_arrival ; source: data/results/descriptive/grid_first_arrival_1900_1940.csv; data/results/descriptive/tract_first_arrival_1965_1992.csv -->
 | places | decade | places (n) | % Black at start | % foreign born at start | % owner-occupied at start | change in % Black | change in % Hispanic | change in % owner-occupied |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| grid cells, first trade arrives | 1910–1920 | 16 | 5.89 | 22.1 | 17.2 | −0.90 | +2.03 | −0.42 |
-| grid cells, no trade | 1910–1920 | 273 | 2.20 | 17.4 | 38.9 | +0.36 | +0.28 | +1.63 |
-| grid cells, first trade arrives | 1930–1940 | 13 | 1.69 | 13.0 | 27.0 | −0.72 | +5.27 | −6.43 |
-| grid cells, no trade | 1930–1940 | 253 | 3.43 | 11.0 | 47.2 | +0.17 | +2.74 | −8.09 |
+| grid cells, first trade arrives | 1910–1920 | 14 | 6.33 | 22.4 | 17.1 | −1.27 | +2.00 | −0.06 |
+| grid cells, no trade | 1910–1920 | 279 | 2.30 | 17.4 | 38.6 | +0.34 | +0.34 | +1.74 |
+| grid cells, first trade arrives | 1930–1940 | 14 | 1.26 | 13.8 | 30.3 | −0.63 | +6.28 | −6.86 |
+| grid cells, no trade | 1930–1940 | 256 | 3.48 | 10.9 | 46.8 | +0.12 | +2.95 | −8.11 |
 | tracts, first hazardous manufacturer listed 1971–80 | 1970–1990 | 32 | 4.66 | — | 58.0 | +1.92 | +9.54 | −4.97 |
-| tracts, none listed 1965–2002 | 1970–1990 | 20 | 13.58 | — | 53.8 | +2.56 | +4.25 | −4.36 |
+| tracts, none listed 1965–2002 | 1970–1990 | 18 | 14.82 | — | 55.5 | +2.55 | +4.32 | −4.38 |
 | tracts, listed 1965–70 | 1970–1990 | 75 | 7.63 | — | 53.2 | +0.55 | +8.33 | −4.15 |
 
 <!-- table: s4_tract_lq ; source: data/results/descriptive/tract_location_quotients_1940_2020.csv -->
@@ -126,38 +126,38 @@
 <!-- table: s5_tract_gradients ; source: data/results/denver_tracts/denver_tracts_models.csv -->
 | change per log m of distance from the nearest hazardous firm | 1950 | 1960 | 1970 | 1980 | 1990 | 2000 | 2010 | 2020 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| % Hispanic | — | −7.0\*\*\* | −10.7\*\*\* | −8.0\*\*\* | −10.3\*\*\* | −8.9\*\*\* | −5.9\* | −3.5 |
-| % Hispanic, downtown controlled | — | −4.4\*\* | −8.2\*\*\* | −4.8\* | −7.6\*\*\* | −7.8\*\* | −7.3\*\* | −5.9\* |
-| % White | +1.5 | +2.6 | +0.1 | +5.6 | +7.2\*\* | +5.5\*\* | +3.5\* | +2.9 |
-| % White, downtown controlled | −0.1 | −1.6 | −1.5 | +4.1 | +4.3 | +4.4\* | +4.1\* | +4.9\*\* |
-| % Black | −0.5 | −2.2 | +0.2 | −1.0 | −1.1 | −0.3 | −0.7 | −0.5 |
-| % foreign born | −0.4 | −0.9\*\*\* | −0.3 | −1.3\*\* | −1.8\*\* | −4.2\*\*\* | −2.0 | −1.1 |
-| % below poverty | — | — | −7.5\*\*\* | −5.6\*\*\* | −6.9\*\*\* | −3.8\*\*\* | −4.4\*\*\* | −1.6\* |
-| % below poverty, downtown controlled | — | — | −4.6\*\*\* | −2.7\*\* | −4.1\*\*\* | −2.6\*\*\* | −4.3\*\*\* | −1.3 |
-| % owner-occupied | +14.1\*\*\* | +13.5\*\*\* | +12.3\*\*\* | +7.0\*\* | +5.6\*\* | +4.0\* | +4.9\*\* | +7.6\*\*\* |
-| % owner-occupied, downtown controlled | +2.6 | −1.4 | +5.4\*\*\* | +1.4 | +0.8 | +1.3 | +2.6 | +4.5\*\* |
+| % Hispanic | — | −7.0\*\*\* | −10.7\*\*\* | −8.0\*\*\* | −10.3\*\*\* | −9.3\*\*\* | −6.5\* | −4.0 |
+| % Hispanic, downtown controlled | — | −4.4\*\* | −8.2\*\*\* | −4.8\* | −7.6\*\*\* | −8.2\*\* | −7.8\*\* | −6.3\*\* |
+| % White | +1.5 | +2.6 | +0.1 | +5.5 | +7.2\*\* | +5.5\*\* | +3.7\* | +3.3 |
+| % White, downtown controlled | −0.1 | −1.6 | −1.5 | +4.0 | +4.3 | +4.4\* | +4.3\* | +5.2\*\* |
+| % Black | −0.5 | −2.2 | +0.2 | −0.9 | −1.1 | −0.2 | −0.6 | −0.5 |
+| % foreign born | −0.4 | −0.9\*\*\* | −0.3 | −1.3\*\* | −1.8\*\* | −4.2\*\*\* | −2.1 | −1.3 |
+| % below poverty | — | — | −7.4\*\*\* | −5.5\*\*\* | −6.9\*\*\* | −3.8\*\*\* | −4.4\*\*\* | −1.6\* |
+| % below poverty, downtown controlled | — | — | −4.6\*\*\* | −2.7\*\* | −4.1\*\*\* | −2.6\*\*\* | −4.2\*\*\* | −1.3 |
+| % owner-occupied | +14.1\*\*\* | +13.5\*\*\* | +12.3\*\*\* | +7.1\*\* | +5.6\*\* | +3.8 | +4.8\*\* | +7.3\*\*\* |
+| % owner-occupied, downtown controlled | +2.6 | −1.4 | +5.4\*\*\* | +1.6 | +0.8 | +1.1 | +2.7 | +4.3\*\* |
 | log median home value | +0.18\*\*\* | +0.18\*\*\* | +0.17\*\*\* | +0.09\*\* | +0.13\*\*\* | +0.12\*\*\* | +0.14\* | +0.07\* |
 
 <!-- table: s5_quartile_shares ; source: data/results/denver_tracts/denver_tracts_shares.csv -->
 | measure | 1950 | 1960 | 1970 | 1980 | 1990 | 2000 | 2010 | 2020 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| % Hispanic | — | 52.4 | 68.8 | 49.7 | 50.6 | 34.6 | 39.0 | 56.7 |
-| % below poverty | — | — | 60.6 | 50.1 | 57.1 | 57.2 | 60.3 | 51.6 |
-| % Black | 36.3 | 50.0 | 49.4 | 35.2 | 25.5 | 20.5 | 35.6 | 30.4 |
-| % foreign born | 37.9 | 35.7 | 33.0 | 41.8 | 45.6 | 32.7 | 32.0 | 44.9 |
-| % White | 9.7 | 7.1 | 15.9 | 6.1 | 7.5 | 6.4 | 3.8 | 3.4 |
-| % owner-occupied | 2.4 | 4.8 | 10.9 | 11.2 | 15.8 | 18.3 | 12.7 | 14.2 |
+| % Hispanic | — | 52.4 | 69.0 | 49.8 | 50.6 | 34.6 | 39.1 | 57.0 |
+| % below poverty | — | — | 60.7 | 50.2 | 57.2 | 57.2 | 60.3 | 51.8 |
+| % Black | 36.3 | 50.0 | 49.5 | 35.1 | 25.6 | 20.5 | 35.6 | 30.3 |
+| % foreign born | 37.9 | 35.7 | 32.7 | 41.7 | 45.6 | 32.7 | 31.9 | 45.1 |
+| % White | 9.7 | 7.1 | 15.7 | 6.1 | 7.5 | 6.4 | 3.8 | 3.4 |
+| % owner-occupied | 2.4 | 4.8 | 10.7 | 11.1 | 15.8 | 18.3 | 12.7 | 14.3 |
 
 <!-- table: s5_panel ; source: data/results/ej_panel_models.csv; data/results/ej_panel_legacy_sites.csv; data/results/ej_panel_reverse.csv -->
 | outcome | within tracts | between tracts | between, spatial-error | legacy firms (gone before the census), between | 2000 | 2010 | 2020 | reverse: composition → change in hazardous firms |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| % Hispanic | −1.16 | +16.92\*\*\* | +7.83\*\*\* | −2.43 | +12.70\*\*\* | +11.67\*\*\* | +8.54\*\*\* | +0.042\*\*\* |
-| % White | −0.07 | −6.88 | −4.86 | −1.97 | −7.54\*\*\* | −6.49\*\*\* | −7.60\*\*\* | −0.004 |
-| % Black | −0.37 | −2.33 | −0.18 | +2.11 | −0.44 | +0.38 | +0.84 | +0.004 |
-| % foreign born | +0.53 | +1.00 | +1.17\* | −0.12 | +5.50\*\*\* | +4.22\*\*\* | +3.46\*\*\* | −0.098 |
-| % below poverty | +0.45 | +3.99\*\* | +3.17\* | +4.19\*\* | +4.28\*\*\* | +6.26\*\*\* | +3.65\*\*\* | +0.051 |
-| % owner-occupied | −1.18 | +4.02 | −0.18 | −7.15\* | −3.82\* | −5.89\*\*\* | −7.16\*\*\* | +0.007 |
-| log median home value | −0.03 | −0.22\*\*\* | −0.14\*\* | +0.02 | −0.20\*\*\* | −0.22\*\*\* | −0.15\*\*\* | −2.28\*\* |
+| % Hispanic | −1.08 | +17.01\*\*\* | +7.46\*\*\* | −2.70 | +12.77\*\*\* | +11.78\*\*\* | +8.66\*\*\* | +0.042\*\*\* |
+| % White | −0.84 | −8.12\* | −5.09 | −0.62 | −7.55\*\*\* | −6.51\*\*\* | −7.67\*\*\* | −0.002 |
+| % Black | +0.04 | −1.01 | +0.36 | +0.79 | −0.47 | +0.35 | +0.82 | +0.004 |
+| % foreign born | +0.40 | +0.90 | +1.08 | −0.04 | +5.52\*\*\* | +4.24\*\*\* | +3.50\*\*\* | −0.105 |
+| % below poverty | +0.48 | +4.43\*\*\* | +3.46\*\* | +3.67\* | +4.28\*\*\* | +6.25\*\*\* | +3.65\*\*\* | +0.057 |
+| % owner-occupied | −1.32 | +4.39 | 0.00 | −7.46\* | −3.79\* | −5.88\*\*\* | −7.11\*\*\* | +0.008 |
+| log median home value | −0.03 | −0.23\*\*\* | −0.13\*\* | +0.03 | −0.20\*\*\* | −0.22\*\*\* | −0.15\*\*\* | −2.34\*\* |
 
 <!-- table: s5_landuse_freeways ; source: data/results/landuse/landuse_by_holc_grade.csv; data/results/highways/highways_by_holc_grade.csv -->
 |  | A | B | C | D |
@@ -169,35 +169,35 @@
 | land within 250 m of such a freeway (%) | 0.0 | 1.8 | 4.7 | 17.2 |
 
 <!-- table: s6_parcel_use ; source: data/results/site_fate/site_fate_denver.csv; data/results/site_fate/site_fate_denver_pre1960.csv -->
-| current parcel use | manufacturers' directory sites 1965–2002 (n = 1,255 matched) | business-directory hazardous trades 1891–1956 (n = 380 matched) |
+| current parcel use | manufacturers' directory sites 1965–2002 (n = 1,277 matched) | business-directory hazardous trades 1891–1956 (n = 380 matched) |
 | --- | --- | --- |
-| Industrial / utility | 54.3% | 9.5% |
-| Commercial / office | 25.9% | 61.1% |
-| Residential | 13.5% | 20.3% |
-| Vacant | 3.7% | 4.5% |
-| Civic / school / health | 1.8% | 2.1% |
+| Industrial / utility | 54.1% | 9.5% |
+| Commercial / office | 26.2% | 61.1% |
+| Residential | 13.4% | 20.3% |
+| Vacant | 3.5% | 4.5% |
+| Civic / school / health | 1.9% | 2.1% |
 | Park / open space | 0.9% | 2.4% |
-| Still zoned industrial (current zone district) | 58.1% | 14.5% |
-| Building newer than last listing | 10.0% | 43.9% |
+| Still zoned industrial (current zone district) | 58.2% | 14.5% |
+| Building newer than last listing | 9.9% | 43.9% |
 | Median year built of present building | 1963 | 1954 |
 
 <!-- table: s6_fate_by_decade ; source: data/results/site_fate/site_fate_summary.csv -->
 | decade of last listing | sites | industrial / utility | commercial / office | residential | vacant | civic, school, park |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1960s | 57 | 19.3% | 36.8% | 28.1% | 12.3% | 3.5% |
-| 1970s | 181 | 29.8% | 32.6% | 26.5% | 6.6% | 4.4% |
-| 1980s | 226 | 48.2% | 28.8% | 16.4% | 2.7% | 4.0% |
-| 1990s (last listed 1990, 1992, 1993 or 1999) | 360 | 58.1% | 26.1% | 11.1% | 3.1% | 1.7% |
-| still listed in 2002 | 431 | 69.1% | 20.0% | 6.5% | 2.3% | 2.1% |
+| 1960s | 56 | 19.6% | 35.7% | 28.6% | 12.5% | 3.6% |
+| 1970s | 183 | 30.1% | 32.8% | 26.2% | 6.6% | 4.4% |
+| 1980s | 226 | 48.7% | 28.8% | 15.9% | 2.7% | 4.0% |
+| 1990s (last listed 1990, 1992, 1993 or 1999) | 371 | 57.1% | 27.5% | 11.1% | 2.7% | 1.6% |
+| still listed in 2002 | 441 | 68.7% | 20.0% | 6.8% | 2.3% | 2.3% |
 
 <!-- table: s6_zoning_2023 ; source: data/results/zoning_2023/zoning_1929_to_2023.csv; data/results/zoning_2023/sites_by_zoning_2023.csv -->
-| 2023 zoning | 1929 Industrial A land (24.8 km²) | 1929 Industrial B land (3.8 km²) | 1965–2002 sites, Denver County (n = 1,255) | 1965–2002 sites, suburban study tracts (n = 542) | pre-1960 trades, Denver County (n = 378) |
+| 2023 zoning | 1929 Industrial A land (24.8 km²) | 1929 Industrial B land (3.8 km²) | 1965–2002 sites, Denver County (n = 1,277) | 1965–2002 sites, suburban study tracts (n = 546) | pre-1960 trades, Denver County (n = 378) |
 | --- | --- | --- | --- | --- | --- |
-| Industrial, housing not allowed | 51.2% | 61.0% | 43.1% | 66.8% | 4.8% |
+| Industrial, housing not allowed | 51.2% | 61.0% | 43.0% | 66.7% | 4.8% |
 | Industrial mixed use, housing allowed (Denver I-MX) | 12.1% | 2.2% | 15.3% | 0.0% | 8.7% |
-| Other mixed use with housing | 21.7% | 1.8% | 30.0% | 14.9% | 73.3% |
-| Residential | 6.0% | 11.5% | 8.0% | 10.7% | 5.6% |
-| Commercial | 0.1% | 0.0% | 0.3% | 6.5% | 0.3% |
+| Other mixed use with housing | 21.7% | 1.8% | 30.1% | 15.2% | 73.3% |
+| Residential | 6.0% | 11.5% | 8.0% | 10.6% | 5.6% |
+| Commercial | 0.1% | 0.0% | 0.3% | 6.4% | 0.3% |
 | Open space, civic, other | 8.9% | 23.5% | 3.3% | 1.1% | 7.4% |
 
 <!-- table: s6_zoning_over_time ; source: data/results/zoning_over_time/zoning_land_by_year.csv; data/results/zoning_over_time/zoning_by_holc_grade_years.csv; data/results/zoning_over_time/zoning_sites_by_year.csv -->
@@ -206,7 +206,7 @@
 | land mapped in 1929 and 1944 (203 km²) | 14.0% | 13.8% | 16.1% | 10.5% | 10.3% |
 | HOLC D land (25.4 km²) | 16.2% | 16.0% | 21.3% | 12.4% | 12.3% |
 | HOLC A, B and C land (54.1 km²) | 0.3–1.8% | 0.3–1.8% | 0–0.1% | 0% | 0% |
-| hazardous-sector sites 1965–2002 (n = 1,131) | 45.7% | 44.5% | 59.3% | 39.1% | 38.6% |
+| hazardous-sector sites 1965–2002 (n = 1,152) | 45.7% | 44.4% | 59.2% | 39.0% | 38.5% |
 | hazardous trades before 1960 (n = 378) | 19.3% | 18.8% | 46.8% | 4.8% | 4.8% |
 
 <!-- table: s6_rezoned_tracts ; source: data/results/zoning_over_time/zoning_tract_paths.csv -->
@@ -225,31 +225,31 @@
 <!-- table: s7_block_mortality ; source: data/results/health/mortality_block_models.csv -->
 | site exposure (per SD of kernel density) | Colorado, natural causes | Colorado, all causes | Denver study area, natural causes |
 | --- | --- | --- | --- |
-| known historical sites | 1.053 (1.016–1.092) | 1.057 (1.021–1.094) | 1.051 (0.976–1.131) |
-| known historical sites, placebo also in the model | 1.051 (1.013–1.091) | 1.055 (1.018–1.093) | 1.045 (0.967–1.130) |
-| hidden sites | 1.022 (0.991–1.053) | 1.023 (0.994–1.054) | 1.019 (0.967–1.074) |
-| hidden sites, high-confidence only | 1.008 (0.980–1.038) | 1.012 (0.984–1.040) | 1.015 (0.967–1.066) |
-| pre-1960 hazardous trades | 0.958 (0.925–0.992) | 0.969 (0.938–1.000) | 0.978 (0.907–1.055) |
-| placebo: non-hazardous manufacturers, alone | 1.035 (1.000–1.072) | 1.039 (1.005–1.074) | 1.059 (0.985–1.139) |
+| known historical sites | 1.053 (1.014–1.094) | 1.056 (1.019–1.096) | 1.050 (0.975–1.131) |
+| known historical sites, placebo also in the model | 1.052 (1.012–1.093) | 1.054 (1.016–1.094) | 1.046 (0.968–1.130) |
+| hidden sites | 1.022 (0.991–1.055) | 1.025 (0.995–1.056) | 1.018 (0.966–1.073) |
+| hidden sites, high-confidence only | 1.010 (0.980–1.040) | 1.014 (0.985–1.043) | 1.015 (0.967–1.066) |
+| pre-1960 hazardous trades | 0.957 (0.925–0.991) | 0.968 (0.938–1.000) | 0.979 (0.908–1.055) |
+| placebo: non-hazardous manufacturers, alone | 1.036 (1.001–1.071) | 1.040 (1.007–1.075) | 1.048 (0.975–1.126) |
 
 <!-- table: s7_censoc_table22 ; source: data/results/censoc/censoc_models.csv -->
 | exposure at the 1940 address | men, deaths 1975–2020: birth year only | men, deaths 1975–2020: with 1940 controls | men and women, deaths 1988–2005: birth year and sex only | men and women, deaths 1988–2005: with 1940 controls |
 | --- | --- | --- | --- | --- |
-| 1929 industrial district (vs residence or commercial) | −1.29 (−2.14 to −0.43) | −0.72 (−1.56 to 0.12) | −0.07 (−0.48 to 0.35) | 0.09 (−0.33 to 0.51) |
-| industrial land within 250 m, 1937 (per 10 points) | −0.38 (−0.54 to −0.21) | −0.23 (−0.39 to −0.08) | −0.06 (−0.14 to 0.03) | −0.01 (−0.10 to 0.08) |
-| hazardous trade listed by 1940 within 500 m | −0.61 (−1.16 to −0.07) | −0.21 (−0.75 to 0.34) | −0.14 (−0.37 to 0.08) | −0.03 (−0.27 to 0.20) |
-| hazardous trades listed by 1940, kernel (per SD) | −0.03 (−0.31 to 0.26) | 0.16 (−0.11 to 0.43) | −0.06 (−0.20 to 0.09) | −0.01 (−0.14 to 0.13) |
-| placebo: commercial land within 250 m, 1937 (per 10 points) | −0.01 (−0.11 to 0.09) | 0.09 (−0.02 to 0.19) | −0.02 (−0.06 to 0.02) | 0.00 (−0.04 to 0.04) |
-| HOLC grade D (vs A or B) | −1.29 (−2.01 to −0.58) | −0.16 (−1.14 to 0.82) | −0.46 (−0.75 to −0.17) | −0.26 (−0.64 to 0.11) |
-| 1965–2002 sites on no inventory, kernel (per SD) | −0.29 (−0.64 to 0.05) | 0.01 (−0.36 to 0.39) | −0.12 (−0.22 to −0.02) | −0.05 (−0.16 to 0.06) |
-| 1965–2002 sites on an inventory, kernel (per SD) | −0.49 (−0.81 to −0.17) | −0.19 (−0.57 to 0.20) | −0.10 (−0.20 to −0.01) | 0.00 (−0.12 to 0.12) |
+| 1929 industrial district (vs residence or commercial) | −1.22 (−2.11 to −0.34) | −0.62 (−1.49 to 0.25) | −0.14 (−0.57 to 0.29) | 0.02 (−0.43 to 0.47) |
+| industrial land within 250 m, 1937 (per 10 points) | −0.37 (−0.54 to −0.20) | −0.23 (−0.39 to −0.07) | −0.06 (−0.14 to 0.02) | −0.01 (−0.10 to 0.07) |
+| hazardous trade listed by 1940 within 500 m | −0.61 (−1.16 to −0.06) | −0.21 (−0.76 to 0.34) | −0.11 (−0.33 to 0.11) | 0.00 (−0.23 to 0.23) |
+| hazardous trades listed by 1940, kernel (per SD) | −0.03 (−0.31 to 0.26) | 0.16 (−0.11 to 0.43) | −0.05 (−0.20 to 0.10) | 0.00 (−0.13 to 0.13) |
+| placebo: commercial land within 250 m, 1937 (per 10 points) | −0.01 (−0.11 to 0.09) | 0.08 (−0.03 to 0.18) | −0.01 (−0.06 to 0.03) | 0.01 (−0.03 to 0.05) |
+| HOLC grade D (vs A or B) | −1.34 (−2.08 to −0.59) | −0.22 (−1.23 to 0.80) | −0.42 (−0.71 to −0.14) | −0.21 (−0.57 to 0.16) |
+| 1965–2002 sites on no inventory, kernel (per SD) | −0.29 (−0.63 to 0.04) | 0.02 (−0.35 to 0.38) | −0.12 (−0.23 to −0.02) | −0.05 (−0.16 to 0.06) |
+| 1965–2002 sites on an inventory, kernel (per SD) | −0.50 (−0.82 to −0.18) | −0.20 (−0.58 to 0.18) | −0.10 (−0.20 to −0.01) | 0.00 (−0.11 to 0.12) |
 
 <!-- table: s7_enlistment_table23 ; source: data/results/censoc/enlistment_models.csv -->
 | exposure at the 1940 address | years of schooling | height (inches) | weight (pounds) | years of schooling, boys aged 13–17 in 1940 |
 | --- | --- | --- | --- | --- |
-| 1929 industrial district | −0.45 (−0.74 to −0.16) | −0.31 (−0.99 to 0.37) | −0.6 (−5.7 to 4.6) | −0.51 (−0.84 to −0.17) |
-| industrial land within 250 m, 1937 (per 10 points) | −0.10 (−0.14 to −0.06) | −0.01 (−0.14 to 0.13) | −0.1 (−1.0 to 0.9) | −0.12 (−0.19 to −0.06) |
-| hazardous trade listed by 1940 within 500 m | −0.28 (−0.43 to −0.14) | −0.05 (−0.37 to 0.26) | −2.2 (−4.5 to 0.2) | −0.22 (−0.42 to −0.02) |
-| HOLC grade D (vs A or B) | −0.49 (−0.76 to −0.22) | −0.49 (−1.09 to 0.11) | −6.8 (−11.0 to −2.6) | −0.36 (−0.62 to −0.10) |
-| major road open in 1940 within 100 m | −0.36 (−0.78 to 0.06) | −0.30 (−1.09 to 0.49) | −2.2 (−7.6 to 3.2) | −0.94 (−1.47 to −0.41) |
-| placebo: commercial land within 250 m (per 10 points) | −0.01 (−0.04 to 0.02) | −0.06 (−0.12 to 0.01) | −0.7 (−1.1 to −0.2) | −0.03 (−0.07 to 0.01) |
+| 1929 industrial district | −0.54 (−0.82 to −0.27) | −0.52 (−1.17 to 0.12) | −0.8 (−5.4 to 3.7) | −0.55 (−0.89 to −0.21) |
+| industrial land within 250 m, 1937 (per 10 points) | −0.10 (−0.14 to −0.06) | −0.01 (−0.15 to 0.12) | −0.1 (−1.0 to 0.8) | −0.12 (−0.18 to −0.06) |
+| hazardous trade listed by 1940 within 500 m | −0.28 (−0.42 to −0.13) | −0.04 (−0.36 to 0.28) | −2.1 (−4.5 to 0.3) | −0.22 (−0.42 to −0.01) |
+| HOLC grade D (vs A or B) | −0.51 (−0.78 to −0.25) | −0.68 (−1.24 to −0.11) | −6.7 (−10.8 to −2.7) | −0.39 (−0.65 to −0.14) |
+| major road open in 1940 within 100 m | −0.35 (−0.68 to −0.02) | −0.27 (−1.01 to 0.47) | 0.0 (−5.7 to 5.7) | −0.56 (−1.08 to −0.03) |
+| placebo: commercial land within 250 m (per 10 points) | −0.01 (−0.04 to 0.03) | −0.06 (−0.12 to 0.00) | −0.7 (−1.1 to −0.2) | −0.03 (−0.07 to 0.02) |

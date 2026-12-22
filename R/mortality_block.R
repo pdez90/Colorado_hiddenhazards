@@ -69,10 +69,11 @@ D[, study_area := tract %in% den_tr$GEOID]
 pts <- function(d) { d <- d[!is.na(lat) & !is.na(lon)]; st_coordinates(st_transform(st_as_sf(d, coords = c("lon", "lat"), crs = 4326), UTM)) }
 S0 <- fread("app/data/sites.csv"); S <- S0[fe_hazard %in% c(TRUE, "True") & geo_level %in% c("address", "address_approx")]
 H <- fread("app/data/historical_sites.csv")[fe_hazard %in% c(TRUE, "True") & precision != "town"]
-L <- fread("data/results/CO_directory_listings_1961-2002.csv", select = c("lat", "lon", "geo_level", "fe_hazard", "ext_hazard", "site_id", "sic"), colClasses = list(character = "sic"))
+L <- fread("data/results/CO_directory_listings_1961-2002.csv", select = c("lat", "lon", "geo_level", "fe_hazard", "ext_hazard", "site_id", "sic", "naics"), colClasses = list(character = c("sic", "naics")))
 # placebo: manufacturers (SIC 20-39) outside the hazardous sectors; listings with no SIC or a non-manufacturing SIC are left out
 nh <- L[geo_level == "address" & !(fe_hazard %in% c(TRUE, "True") | ext_hazard %in% c(TRUE, "True")) & !(site_id %in% S0$site_id) &
-        as.integer(substr(sic, 1, 2)) %between% c(20L, 39L)][!duplicated(paste(round(lat, 4), round(lon, 4)))]
+        # (NAICS 31-33 where the listing has no SIC: the 1999 and 2002 editions print NAICS codes)
+        (as.integer(substr(sic, 1, 2)) %between% c(20L, 39L) | (sic %in% c("", NA) & grepl("^3[123]", naics)))][!duplicated(paste(round(lat, 4), round(lon, 4)))]
 SX <- pts(S); NX <- pts(nh); far <- vapply(seq_len(nrow(NX)), function(i) min(sqrt((SX[, 1] - NX[i, 1])^2 + (SX[, 2] - NX[i, 2])^2)) > 100, TRUE); NX <- NX[far, , drop = FALSE]
 groups <- list(hidden = pts(S[radar == "Not on any list"]), hidden_hiconf = pts(S[radar == "Not on any list" & confidence == "high"]), known_hist = pts(S[radar != "Not on any list"]),
                pre1960 = pts(H), tri = pts(fread("app/data/tri_facilities.csv")), cleanup = pts(fread("app/data/cleanup_sites.csv")), placebo = NX)

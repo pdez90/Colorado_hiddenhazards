@@ -1,9 +1,9 @@
 layer,A,B,C,D,Industrial,Commercial,total,share_A,share_B,share_C,share_D,share_Industrial,share_Commercial
 Land area of HOLC areas,5.73938207155757,13.3585931999222,41.2358143674139,27.1685616629592,12.6654248648878,4.43032332478898,104.59809949153,5.5,12.8,39.4,26,12.1,4.2
-Population 1940,8712,31754,118892,77990,17651,23991,278990,3.1,11.4,42.6,28,6.3,8.6
+Population 1940,8954,31240,119404,78359,18017,22791,278765,3.2,11.2,42.8,28.1,6.5,8.2
 Hazardous trades before the map (1871-1937),0,0,7,27,37,171,242,0,0,2.9,11.2,15.3,70.7
 Hazardous trades after the map (1938-1956),0,4,12,28,30,79,153,0,2.6,7.8,18.3,19.6,51.6
-Hazardous-sector manufacturers 1965-2002 (complete editions),1,13,68,381,192,145,800,0.1,1.6,8.5,47.6,24,18.1
-Hazardous-sector sites with no match in searched inventories (1965-2002),0,7,39,92,24,33,195,0,3.6,20,47.2,12.3,16.9
+Hazardous-sector manufacturers 1965-2002 (complete editions),2,13,71,385,196,147,814,0.2,1.6,8.7,47.3,24.1,18.1
+Hazardous-sector sites with no match in searched inventories (1965-2002),1,7,41,94,25,34,202,0.5,3.5,20.3,46.5,12.4,16.8
 EPA TRI facilities (today),0,0,6,18,18,4,46,0,0,13,39.1,39.1,8.7
 Cleanup / contamination sites (today),1,35,108,184,258,100,686,0.1,5.1,15.7,26.8,37.6,14.6

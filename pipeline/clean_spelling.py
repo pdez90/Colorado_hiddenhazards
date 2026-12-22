@@ -5,14 +5,18 @@ read five times, and the misreadings differ ('ESKIMO RADIATOK HFG Co', 'ESKIMO R
 readings can be voted on: word by word, and letter by letter inside words of equal length. A listing's name is replaced by the
 consensus only when it is already a near match to it (similarity >= 80), so a renamed firm keeps its new name. Street names are
 voted on the same way, but only among readings whose digits are identical: a house or street number is never changed here.
-The text as read stays in name_as_read / street_as_read. Establishments listed once are left as read.
+The text as read stays in name_as_read / street_as_read. Establishments listed once are left as read. A name or street that the scan
+review read from the page image (name_reviewed / street_reviewed) votes but is never respelled. Where a street is respelled, its
+address key (street_n, geo_key) is rebuilt, so that the geocoder and the site clustering see the corrected street (22 Dec 2026).
 
   python pipeline/clean_spelling.py        # rewrites work/inv/records_linked.pkl in place
 """
 import re
 from collections import Counter
+import os, sys
 import pandas as pd
 from rapidfuzz import fuzz
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 def _norm(s):
     return re.sub(r'\s+', ' ', re.sub(r'[»«©@§_*|~`^=]+', ' ', str(s))).strip(' .,;:').upper()
@@ -56,6 +60,18 @@ def clean_group(names, years=None, digits_must_match=False):
             if new[i] != N[i] and (not digits_must_match or dig(' '.join(new[i])) == dig(J[i])): out[i] = ' '.join(new[i])
     return out
 
+def rebuild_keys(df, rows, zc):
+    """street_n, zip5, addr_kind and geo_key of the given rows from their (respelled) street, by the rules of geo_prep.py.
+    zc: Colorado ZIP -> town. The town and any ZIP already set are kept."""
+    from consolidate import norm_street
+    from geo_prep import zip_from_street, kind
+    zips = set(zc)
+    for i in rows:
+        s, z = zip_from_street(dict(street_n=norm_street(df.at[i, 'street']), zip=df.at[i, 'zip']), zips)
+        df.at[i, 'street_n'] = s; df.at[i, 'zip'] = z; df.at[i, 'zip5'] = str(z or '')[:5]; df.at[i, 'addr_kind'] = kind(s)
+        df.at[i, 'geo_key'] = f"{s}|{df.at[i, 'city_g'] or ''}|{df.at[i, 'zip5']}"
+    return df
+
 def main():
     df = pd.read_pickle('work/inv/records_linked.pkl')
     if 'name_as_read' in df.columns: df['name'] = df.name_as_read; df['street'] = df.street_as_read      # rerun: start from the text as read
@@ -82,9 +98,15 @@ def main():
         for k, v in zip(ks, clean_group([names[k] for k in ks], [years[k] for k in ks])): nm[k] = v
         ss = [k for k in ks if streets[k]]
         for k, v in zip(ss, clean_group([streets[k] for k in ss], [years[k] for k in ss], digits_must_match=True)): st[k] = v
+    for flag, new, col in (('name_reviewed', nm, 'name_as_read'), ('street_reviewed', st, 'street_as_read')):
+        if flag in df: new[:] = [old if fixed else v for v, old, fixed in zip(new, df[col], df[flag])]
     df['name'] = nm; df['street'] = st
+    rows = df.index[df.street != df.street_as_read]; before = df.geo_key.copy()
+    zc = pd.read_csv('work/inv/zip_city.csv', dtype=str).set_index('z')['CITY_NAME'].to_dict()
+    rebuild_keys(df, rows, zc); print('address keys rebuilt from a respelled street:', int((df.geo_key != before).sum()), 'of', len(rows))
     a = (df['name'] != df.name_as_read).sum(); b = (df.street != df.street_as_read).sum()
     print(f'spelling consensus: {a} of {len(df)} names and {b} street names respelled from other editions of the same establishment')
     df.to_pickle('work/inv/records_linked.pkl')
+    from link import write_csv; write_csv(df)
 
 if __name__ == '__main__': main()

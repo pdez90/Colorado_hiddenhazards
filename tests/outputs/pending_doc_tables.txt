@@ -1,0 +1,21 @@
+# Manuscript tables whose changed rows are open suggestions in the author's Doc (rebuild of 22 December 2026).
+# The row and header tests of these tables are strict expected failures until the author accepts the suggestions and
+# the manuscript is exported again; then they pass, the strict marker fails, and the name must be removed from here.
+t01_composition rows
+t02_ed_gradients rows
+t03_segregation rows header
+t04_density_by_grade rows
+t06_boundary rows
+t08_grid_lq rows
+t09_zoning_within_class rows
+t10_first_arrival rows
+t12_tract_gradients rows
+t13_quartile_shares rows
+t14_panel rows
+t16_parcel_use rows header
+t17_fate_by_decade rows
+t18_zoning_2023 rows header
+t19_zoning_over_time rows
+t21_block_mortality rows
+t22_censoc rows
+t23_enlistment rows

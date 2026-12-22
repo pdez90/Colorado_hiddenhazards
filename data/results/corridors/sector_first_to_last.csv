@@ -1,161 +1,157 @@
 first,last,N
-Printing,,248
-Food,,161
-,,125
-Printing,Printing,103
-Machinery,,99
+Printing,,250
+Food,,164
+,,121
+Printing,Printing,101
+Machinery,,100
 Fabricated metals,,98
-Fabricated metals,Fabricated metals,87
-Lumber & wood,,77
-Food,Food,66
+Fabricated metals,Fabricated metals,88
+Lumber & wood,,78
+Food,Food,65
 "Stone, clay & glass",,63
-Electronics,,62
-Instruments,,59
+Electronics,,63
+Instruments,,60
 Machinery,Machinery,58
-Misc. manufacturing,,56
-Lumber & wood,Lumber & wood,52
-Furniture,,47
-Rubber & plastics,,46
+Misc. manufacturing,,57
+Lumber & wood,Lumber & wood,50
+Furniture,,48
+Rubber & plastics,,47
 Misc. manufacturing,Misc. manufacturing,40
 "Stone, clay & glass","Stone, clay & glass",37
+Machinery,Fabricated metals,34
 Chemicals,,33
-Machinery,Fabricated metals,33
-Apparel,,32
-Transportation eq.,,30
+Transportation eq.,,31
+Apparel,,31
 Paper,,25
 Electronics,Electronics,24
+Printing,Machinery,22
 Food,Fabricated metals,21
-Printing,Machinery,20
 Rubber & plastics,Rubber & plastics,18
-Printing,Fabricated metals,16
-Transportation eq.,Transportation eq.,15
+Printing,Fabricated metals,17
+Transportation eq.,Transportation eq.,16
+Chemicals,Chemicals,15
+Printing,Transportation eq.,14
 Food,Printing,14
 ,Fabricated metals,14
-Chemicals,Chemicals,14
 Instruments,Instruments,13
-Apparel,Apparel,13
 Lumber & wood,Fabricated metals,13
-Leather,,13
-Printing,Transportation eq.,12
+Apparel,Apparel,12
+"Stone, clay & glass",Fabricated metals,12
 ,Printing,12
 Furniture,Fabricated metals,12
 ,Machinery,12
-"Stone, clay & glass",Fabricated metals,11
 Misc. manufacturing,Fabricated metals,11
-Machinery,Electronics,10
+Leather,,11
 Fabricated metals,Machinery,10
+Printing,Rubber & plastics,10
 Electronics,Fabricated metals,10
 Petroleum,Petroleum,9
 Food,Machinery,9
 Transportation eq.,Fabricated metals,9
-Misc. manufacturing,Printing,9
-Printing,Rubber & plastics,9
+Machinery,Electronics,9
+,Chemicals,9
 Instruments,Printing,8
 Food,Chemicals,8
-Printing,Food,8
-,Chemicals,8
-Printing,"Stone, clay & glass",7
-Misc. manufacturing,Machinery,7
+Misc. manufacturing,Printing,8
+Machinery,Rubber & plastics,8
+Furniture,Furniture,8
 Petroleum,,7
 Printing,Lumber & wood,7
-Machinery,Rubber & plastics,7
-Printing,Electronics,7
-Furniture,Furniture,7
 Furniture,Lumber & wood,7
-Machinery,Printing,7
+Apparel,Printing,7
 Printing,Apparel,7
-Printing,Misc. manufacturing,7
 "Stone, clay & glass",Printing,7
 Misc. manufacturing,Electronics,6
+Food,Transportation eq.,6
 Food,Rubber & plastics,6
 ,Food,6
-Fabricated metals,Transportation eq.,6
-Printing,Furniture,6
-Apparel,Printing,6
+Printing,"Stone, clay & glass",6
+Misc. manufacturing,Machinery,6
+Printing,Food,6
+Printing,Electronics,6
 Fabricated metals,Misc. manufacturing,6
-"Stone, clay & glass",Electronics,5
-Food,Transportation eq.,5
+Machinery,Printing,6
+Printing,Misc. manufacturing,6
+,Misc. manufacturing,5
 Machinery,Chemicals,5
 Food,Misc. manufacturing,5
 Machinery,Misc. manufacturing,5
 Primary metals,Fabricated metals,5
-Apparel,Food,5
+Chemicals,Fabricated metals,5
 Lumber & wood,Furniture,5
+Fabricated metals,Transportation eq.,5
+Printing,Furniture,5
+Textiles,,5
 ,Rubber & plastics,5
 Misc. manufacturing,Lumber & wood,5
-Food,Electronics,5
+"Stone, clay & glass",Machinery,5
 Lumber & wood,Machinery,5
 Leather,Leather,5
 Apparel,Fabricated metals,5
 Machinery,Lumber & wood,4
+Printing,Chemicals,4
 Machinery,Transportation eq.,4
 Paper,Printing,4
 Fabricated metals,Rubber & plastics,4
 Rubber & plastics,Fabricated metals,4
-,Misc. manufacturing,4
 Misc. manufacturing,Apparel,4
 Furniture,Printing,4
-Chemicals,Fabricated metals,4
+Apparel,Food,4
+Electronics,Machinery,4
 Fabricated metals,Electronics,4
 "Stone, clay & glass",Primary metals,4
-Textiles,,4
 Instruments,Fabricated metals,4
-Lumber & wood,Printing,4
 ,Electronics,4
 Transportation eq.,Chemicals,4
 Chemicals,Machinery,4
 ,"Stone, clay & glass",4
+Food,Electronics,4
 Machinery,Furniture,4
 Food,Lumber & wood,4
-"Stone, clay & glass",Machinery,4
 "Stone, clay & glass",Instruments,4
+"Stone, clay & glass",Electronics,3
 Chemicals,Rubber & plastics,3
 Food,Furniture,3
 Chemicals,Transportation eq.,3
 Electronics,Rubber & plastics,3
 Misc. manufacturing,Food,3
+Fabricated metals,Petroleum,3
+Instruments,Machinery,3
 ,Petroleum,3
 Electronics,Printing,3
-"Stone, clay & glass",Lumber & wood,3
 Paper,Chemicals,3
 Food,Apparel,3
 ,Transportation eq.,3
-Electronics,Machinery,3
 Printing,Petroleum,3
 Transportation eq.,Machinery,3
 Printing,Paper,3
 Rubber & plastics,Electronics,3
 Primary metals,Primary metals,3
+Apparel,Textiles,3
 Primary metals,,3
 Chemicals,"Stone, clay & glass",3
+Lumber & wood,Printing,3
 Fabricated metals,Chemicals,3
 Furniture,Machinery,3
-Electronics,Instruments,3
 Misc. manufacturing,Transportation eq.,3
 Lumber & wood,Food,3
 ,Apparel,3
 Paper,Paper,3
 "Stone, clay & glass",Rubber & plastics,3
-Printing,Instruments,2
 Machinery,Primary metals,2
 Lumber & wood,Chemicals,2
 Instruments,Chemicals,2
 Misc. manufacturing,Furniture,2
 Food,Textiles,2
 Furniture,Food,2
-Food,Petroleum,2
 Rubber & plastics,Printing,2
 Apparel,Paper,2
 Misc. manufacturing,"Stone, clay & glass",2
-Instruments,Machinery,2
 Furniture,Electronics,2
-Fabricated metals,Petroleum,2
 Fabricated metals,Printing,2
 Machinery,Apparel,2
 Furniture,Rubber & plastics,2
-Lumber & wood,Electronics,2
 Transportation eq.,Printing,2
-Printing,Chemicals,2
 Fabricated metals,Primary metals,2
 Food,Instruments,2
 Fabricated metals,Furniture,2
@@ -163,26 +159,25 @@ Chemicals,Printing,2
 Electronics,Misc. manufacturing,2
 Apparel,Misc. manufacturing,2
 Rubber & plastics,Transportation eq.,2
-Textiles,Apparel,2
 Leather,Fabricated metals,2
 Paper,Food,2
 "Stone, clay & glass",Chemicals,2
 Food,"Stone, clay & glass",2
+"Stone, clay & glass",Lumber & wood,2
 Lumber & wood,Leather,2
 Machinery,"Stone, clay & glass",2
 Fabricated metals,Food,2
 Lumber & wood,"Stone, clay & glass",2
-Chemicals,Food,2
 "Stone, clay & glass",Furniture,2
 "Stone, clay & glass",Apparel,2
 Electronics,Chemicals,2
 Machinery,Instruments,2
 ,Instruments,2
+Electronics,Instruments,2
 Electronics,Transportation eq.,2
 Paper,Fabricated metals,2
 Misc. manufacturing,Rubber & plastics,2
 Apparel,Chemicals,2
-Apparel,Textiles,2
 Rubber & plastics,"Stone, clay & glass",1
 Paper,Machinery,1
 Instruments,Petroleum,1
@@ -190,7 +185,6 @@ Instruments,Petroleum,1
 Misc. manufacturing,Petroleum,1
 Instruments,Apparel,1
 Rubber & plastics,Food,1
-Food,Leather,1
 Instruments,Misc. manufacturing,1
 Transportation eq.,Misc. manufacturing,1
 ,Paper,1
@@ -200,41 +194,47 @@ Instruments,Transportation eq.,1
 Leather,Transportation eq.,1
 Chemicals,Petroleum,1
 Furniture,Transportation eq.,1
+Printing,Instruments,1
 Transportation eq.,Rubber & plastics,1
 Paper,Misc. manufacturing,1
 Misc. manufacturing,Leather,1
 Fabricated metals,"Stone, clay & glass",1
+Lumber & wood,Primary metals,1
 Rubber & plastics,Lumber & wood,1
 Fabricated metals,Leather,1
 Paper,Furniture,1
 Paper,Electronics,1
 Fabricated metals,Instruments,1
+Textiles,Furniture,1
 Fabricated metals,Lumber & wood,1
 Primary metals,Machinery,1
 Food,Primary metals,1
 "Stone, clay & glass",Misc. manufacturing,1
 Fabricated metals,Apparel,1
+Apparel,Transportation eq.,1
 "Stone, clay & glass",Transportation eq.,1
+Chemicals,Food,1
 "Stone, clay & glass",Food,1
 Textiles,"Stone, clay & glass",1
 Leather,Food,1
 Primary metals,Furniture,1
 Transportation eq.,Lumber & wood,1
-Instruments,Textiles,1
+Lumber & wood,Electronics,1
 Primary metals,Rubber & plastics,1
+Textiles,Apparel,1
 Instruments,Food,1
 Machinery,Leather,1
 Lumber & wood,Misc. manufacturing,1
 Textiles,Textiles,1
 Leather,Chemicals,1
 Apparel,Lumber & wood,1
-Rubber & plastics,Machinery,1
 Misc. manufacturing,Paper,1
 Furniture,Misc. manufacturing,1
 "Stone, clay & glass",Paper,1
 Rubber & plastics,Instruments,1
 Instruments,Rubber & plastics,1
 Apparel,Machinery,1
+Lumber & wood,Transportation eq.,1
 Rubber & plastics,Leather,1
 Transportation eq.,Electronics,1
 Misc. manufacturing,Textiles,1
@@ -244,6 +244,7 @@ Printing,Leather,1
 Instruments,"Stone, clay & glass",1
 Primary metals,Food,1
 Misc. manufacturing,Instruments,1
+Food,Petroleum,1
 Electronics,Paper,1
 Chemicals,Apparel,1
 Furniture,Primary metals,1

@@ -246,3 +246,12 @@ def test_strip_quotes_removes_ocr_quote_noise():
     assert out.street.tolist()[0] == '500 GRANT' and pd.isna(out.street.tolist()[1])
     assert out.sic_desc.tolist() == [['SHEET METAL WORK'], []]
     assert out.n.tolist() == [1, 2]
+
+
+def test_printed_naics_outranks_the_classifier(monkeypatch):
+    """1999 (22 Dec 2026): '332321' printed for a door maker was read and then replaced by the classifier's guess from the product line."""
+    monkeypatch.setattr(C, 'predict', lambda texts: [('2431', 0.9, 'millwork') for _ in texts])
+    df = frame([dict(name='ANKMAR DOOR', year=1999, naics=['332321'], sic_desc=['Garage doors']),
+                dict(name='A PRINTER', year=1999, naics=['323110'], sic_desc=['Doors'])])
+    C.assign_sic(df)
+    assert list(df.sic) == [['3400'], ['2431']] and list(df.sic_source) == ['naics', 'predicted']      # a NAICS code with no SIC still leaves the guess

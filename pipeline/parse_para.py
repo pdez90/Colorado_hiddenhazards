@@ -57,7 +57,10 @@ def parse_text_record(name, text, year, vol, page, col):
     if ms: r['size']=ms.group(1).replace(' ','')
     mo=re.search(r"(Private corporation|Public corporation|Sole proprietorship|Proprietorship|Partnership|Cooperative|Subsidiary|Division)",t)
     if mo: r['org']=mo.group(1)
-    for c,d in re.findall(r"(?<!Began )(?<!in )\b(\d{4})\s*(?:\((?:[a-z]+)\)\s*)?([a-z][^\.]{2,80})",t):
+    # the scope printed after the code ('3728 (foreign) aircraft ...') is often misread with a capital or a broken bracket ('Goreign)',
+    # 'Gocal)', '{county)'); after a scope word the description may start with a capital or a digit (22 Dec 2026: such codes were lost)
+    for c,d1,d2 in re.findall(r"(?<!Began )(?<!in )\b(\d{4})\s*(?:(?:\([a-z]+\)|[\(\{\[]?[A-Za-z]{3,10}[\)\}\]])\s*([A-Za-z0-9][^\.]{2,80})|([a-z][^\.]{2,80}))",t):
+        d=d1 or d2
         # a 'mining' code 1000-1499 followed by street words is a house number ('1145 ithaca Dr, Boulder'), not an ore mill
         if 1000<=int(c)<=1499 and street_like(d): continue
         # the firm's own house number followed by a lower-case street ('3000 ist Ave' = 3000 1st Ave) or the employee count

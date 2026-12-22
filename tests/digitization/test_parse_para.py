@@ -31,3 +31,12 @@ def test_real_codes_and_fields_still_parsed():
             'Private corporation. 3599 (region) machine shop. 3444 sheet metal work.')
     assert r['sic'] == ['3599', '3444'] and r['est'] == 1946 and r['size'] == '20-49' and r['org'] == 'Private corporation'
     assert r['city_ctx'] == 'DENVER' and r['county_ctx'] == 'DENVER'
+
+
+def test_code_survives_a_misread_scope_word():
+    """22 Dec 2026: '3728 (foreign) aircraft ...' read as 'Goreign)' lost its code."""
+    import parse_para as P
+    f = lambda t: P.parse_text_record('X CO', '1 Main St, Aurora 80011. Adams County. Began in 1950. 9 Employees. 4500 Sq Ft. ' + t, 1992, 'v', 1, 0)['sic']
+    assert f('3728 Goreign) aircraft ground support.') == ['3728'] and f('3469 Joca) parts. 3599 Gocal) job shop.') == ['3469', '3599']
+    assert f('2261 {county) screen printing.') == ['2261'] and f('3961 (region) Costume jewelry.') == ['3961']
+    assert f('2000 Employees. Private Corporation.') == []

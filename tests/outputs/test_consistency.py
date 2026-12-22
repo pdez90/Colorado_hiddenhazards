@@ -195,7 +195,7 @@ def test_full_inventory_internally_consistent():
     bad = [sid for sid, (mn, mx) in yrs.items() if sid in m.index and (int(m.at[sid, "first_year"]), int(m.at[sid, "last_year"])) != (mn, mx)]
     assert not bad, bad[:5]
     assert not ((s.fe_hazard == "FALSE") & (s.ext_hazard == "FALSE")).any()
-    assert len(L) == 91131   # all 25 editions after the 16 December 2026 rebuild (nine editions rescanned in full; 2002 read in four columns) and their scan review (98 not listings dropped)
+    assert len(L) == 91161   # all 25 editions after the 16 December 2026 rebuild (nine editions rescanned in full; 2002 read in four columns) and their scan review (98 not listings dropped)
     by = sorted((fi / "by_year").glob("*.csv"))
     assert len(by) == 25
 
@@ -731,3 +731,14 @@ def test_appendix_headline_counts_match_the_inventory():
     want = (f"{len(fe):,} hazardous-sector sites, {hid.sum():,} ({100 * hid.mean():.1f}%) on no list; "
             f"Denver {den.sum():,} sites, {(hid & den).sum():,} on no list.")
     assert want in txt
+
+
+def test_directory_firms_of_a_decade_are_counted_by_listing():
+    """app/data/tract_panel.csv and holc_industry_periods.csv count a 1965-2002 establishment or site in a period only when it has a
+    hazardous-sector listing in it (22 Dec 2026; they used the span from first to last listing)."""
+    L = pd.read_csv(REPO / 'data/results/CO_directory_listings_1961-2002.csv', usecols=['site_id', 'estab_id', 'year', 'fe_hazard'], dtype={'site_id': str})
+    L = L[(L.fe_hazard.astype(str).str.lower() == 'true') & L.site_id.notna()]
+    P = pd.read_csv(REPO / 'app/data/tract_panel.csv', dtype={'GEOID': str})
+    for y, (a, b) in {1970: (1961, 1970), 1980: (1971, 1980), 1990: (1981, 1990), 2000: (1983, 1992), 2020: (1983, 1992)}.items():
+        n = len(L[L.year.between(a, b)].drop_duplicates(['site_id', 'estab_id'])); got = P[P.census == y].firms_haz.sum()
+        assert 0 <= n - got <= 0.005 * n, (y, n, got)          # a few sites fall outside every tract polygon

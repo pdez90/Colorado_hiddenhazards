@@ -33,28 +33,28 @@ Colorado State Business Directory,1941,narvdir_coloradoBus1941_part1; narvdir_co
 Colorado State Business Directory,1943,narv_dir_coloradoBus1943,152,185,183,14.6,,TRUE,"full volume scanned (CU Boulder Libraries digital collection); only the hazardous trades are extracted, so counts are not all manufacturing"
 Colorado State Business Directory,1950,narv_dir_coloradoBus_1950,260,381,381,23.9,,TRUE,"full volume; this edition uses numeric business codes, mapped directly, so more trades are captured than in the keyword-based editions"
 Colorado State Business Directory,1956,narv_dir_coloradoBus_1956,210,353,336,21.5,,TRUE,"full volume scanned (CU Boulder Libraries digital collection); only the hazardous trades are extracted, so counts are not all manufacturing"
-Directory of Colorado Manufacturers,1961,DCM_1961,56,1966,354,23.9,7.5,FALSE,"geographic section by county, pp. 2-88, with 31 pages missing (6-7, 21-23, 25, 27, 30, 37-49, 53-55, 61, 66-67, 70-71, 80, 87); pp. 37-49 cover Denver and El Paso counties"
-Directory of Colorado Manufacturers,1962,DCM_1962_part1_SIC; DCM_1962_part2,35,1867,407,31.5,12.5,FALSE,two files with 15-16 pages missing each; 7 of Denver County's 15 pages and all of Pueblo County absent
-Directory of Colorado Manufacturers,1965,DCM_1965,51,3127,698,41.5,12.7,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1966,DCM_1966_part1; DCM_1966_part2,54,2908,770,59.1,13,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1967,DCM_1967_part1; DCM_1967_part2,68,2927,937,54,0.9,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1968,DCM_1968_part1,70,3043,1025,56.4,0.7,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1970,DCM_1970_part1; DCM_1970_part2,69,2842,972,59.4,1.8,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1971,DCM_1971,72,2927,1068,67,0.9,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1973,DCM_1973_part1; DCM_1973_part2,79,3223,1215,69.8,0.7,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1974,DCM_1974_part1; DCM_1974_part2,82,3310,1255,66.3,0.5,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1976,DCM_1976,85,3438,1299,77.1,0.2,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1977,DCM_1977_part1; DCM_1977_part2,88,3482,1296,66.9,0.9,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1979,DCM_1979,89,3569,1317,74,0.7,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1980,DCM_1980_part1; DCM_1980_part2,98,3946,1438,70,0.6,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1982,DCM_1982,102,4012,1502,77.3,0.5,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1983,DCM_1983_part1; DCM_1983_part2,111,4381,1641,74.6,0.8,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1984,DCM_1961_copy,69,2326,874,55.9,3.1,FALSE,scan (file named DCM_1961_copy) ends with Denver on p. 73; all cities after Denver (Durango-Yuma) missing
-Directory of Colorado Manufacturers,1985,DCM_1985,118,3848,1196,55.9,5.6,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1986,DCM_1986,120,4695,1634,66.6,2.3,TRUE,"geographic section complete as scanned; scanned as two-page spreads, cut at the fold into single pages (data/raw/spread_pages_DCM_1986.csv)"
-Directory of Colorado Manufacturers,1988,DCM_1988_part1; DCM_1988_part2; DCM_1988_part3; DCM_1988_part4,193,4168,1495,64.7,2.2,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1990,DCM_1990_part1; DCM_1990_part2; DCM_1990_part3,129,4487,1570,77.6,5.5,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1992,DCM_1992_part1; DCM_1992_part2; DCM_1992_part3,132,3874,1228,39.8,13.3,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,1993,DCM_1993,146,6297,1483,70.4,35.4,TRUE,"geographic section complete as scanned; this edition also lists non-manufacturing establishments (business services, engineering and management, codes 7000-8999), which carry no manufacturing code"
-Directory of Colorado Manufacturers,1999,DCM_1999,174,4630,1395,81.3,7.3,TRUE,geographic section complete as scanned
-Directory of Colorado Manufacturers,2002,DCM_2002,86,5838,2031,77.9,0,TRUE,"geographic section complete as scanned; scanned as two-page spreads, cut at the fold into single pages (data/raw/spread_pages_DCM_2002.csv)"
+Directory of Colorado Manufacturers,1961,DCM_1961,56,1966,354,23.7,7.6,FALSE,"geographic section by county, pp. 2-88, with 31 pages missing (6-7, 21-23, 25, 27, 30, 37-49, 53-55, 61, 66-67, 70-71, 80, 87); pp. 37-49 cover Denver and El Paso counties"
+Directory of Colorado Manufacturers,1962,DCM_1962_part1_SIC; DCM_1962_part2,35,1867,406,31.7,12.5,FALSE,two files with 15-16 pages missing each; 7 of Denver County's 15 pages and all of Pueblo County absent
+Directory of Colorado Manufacturers,1965,DCM_1965,51,3127,698,42.9,12.7,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1966,DCM_1966_part1; DCM_1966_part2,54,2908,770,59.7,13,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1967,DCM_1967_part1; DCM_1967_part2,68,2927,937,55.6,0.9,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1968,DCM_1968_part1,70,3043,1025,59.4,0.7,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1970,DCM_1970_part1; DCM_1970_part2,69,2842,972,59.8,1.8,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1971,DCM_1971,72,2927,1068,67.4,0.9,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1973,DCM_1973_part1; DCM_1973_part2,79,3223,1215,70.7,0.7,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1974,DCM_1974_part1; DCM_1974_part2,82,3310,1255,69.2,0.5,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1976,DCM_1976,85,3438,1299,77.3,0.2,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1977,DCM_1977_part1; DCM_1977_part2,88,3482,1296,68.5,0.9,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1979,DCM_1979,89,3569,1317,74.7,0.7,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1980,DCM_1980_part1; DCM_1980_part2,98,3946,1438,71.7,0.6,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1982,DCM_1982,102,4012,1502,77.7,0.5,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1983,DCM_1983_part1; DCM_1983_part2,111,4381,1641,75.1,0.8,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1984,DCM_1961_copy,69,2326,874,57,3.1,FALSE,scan (file named DCM_1961_copy) ends with Denver on p. 73; all cities after Denver (Durango-Yuma) missing
+Directory of Colorado Manufacturers,1985,DCM_1985,118,3848,1196,56.7,5.6,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1986,DCM_1986,120,4717,1649,68.2,2.1,TRUE,"geographic section complete as scanned; scanned as two-page spreads, cut at the fold into single pages (data/raw/spread_pages_DCM_1986.csv)"
+Directory of Colorado Manufacturers,1988,DCM_1988_part1; DCM_1988_part2; DCM_1988_part3; DCM_1988_part4,193,4168,1495,64.9,2.2,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1990,DCM_1990_part1; DCM_1990_part2; DCM_1990_part3,129,4487,1578,77.8,5.3,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1992,DCM_1992_part1; DCM_1992_part2; DCM_1992_part3,132,3883,1289,41.5,9.8,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,1993,DCM_1993,146,6297,1483,70.7,35.4,TRUE,"geographic section complete as scanned; this edition also lists non-manufacturing establishments (business services, engineering and management, codes 7000-8999), which carry no manufacturing code"
+Directory of Colorado Manufacturers,1999,DCM_1999,174,4629,1695,82.1,7.3,TRUE,geographic section complete as scanned
+Directory of Colorado Manufacturers,2002,DCM_2002,86,5838,2031,78.3,0,TRUE,"geographic section complete as scanned; scanned as two-page spreads, cut at the fold into single pages (data/raw/spread_pages_DCM_2002.csv)"

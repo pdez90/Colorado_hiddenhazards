@@ -24,7 +24,7 @@ and 1999 editions for 2000 and every edition of 1965–2002 (historical proximit
 hold; the 2010 and 2020 distance gradients are mostly weaker (SI Tables S13 and S14). "Firms of a decade" are defined in one way throughout: a
 1965–2002 site is a firm of a decade in the tract tables for 1970–2020 only when it has a hazardous-sector listing in that decade
 (read from the listings file, `fe_hazard`; the site's first and last years span every listing at the address, hazardous or not, and
-`app/data/site_years.csv` also holds extended-sector years, so neither is used). One exception: `app/data/tract_panel.csv` (`R/app_census_layers.R`), read by the statewide tract models, the HOLC change models and the app's tract groups, still counts a site from its first to its last year, which gives slightly higher counts. A
+`app/data/site_years.csv` also holds extended-sector years, so neither is used). `app/data/tract_panel.csv` (`R/app_census_layers.R`) and the 1965–80 and 1981–92 columns of the redlining tables (`R/holc_covenants.R`) follow the same rule since 22 December 2026. A
 pre-1960 firm-location, whose editions are sparse, is a firm of every decade between its first and its last listing. To restore the full inventory set `mode` to `"all"` and rerun
 from `build_sites`.
 
@@ -36,7 +36,7 @@ from `build_sites`.
 | `R/` | **R re-implementation** of the geocoder, site building and inventory matching, exposures and health models, checked against the Python results (see `R/README.md`) |
 | `run_all.sh` | Runs the pipeline end to end (`./run_all.sh`), or from saved OCR (`./run_all.sh parse`) |
 | `app/` | R Shiny app (`shiny::runApp("app")`) and its prepared data |
-| `data/by_year/` | **One geocoded CSV per directory edition**: the 22 complete editions (84,972 listings) used throughout; all 25 editions, partial ones included, are in `data/full_inventory/` |
+| `data/by_year/` | **One geocoded CSV per directory edition**: the 22 complete editions (85,002 listings) used throughout; all 25 editions, partial ones included, are in `data/full_inventory/` |
 | `data/geocoder/` | ZIP centroids and ZIP–town table used by the geocoder, and every address key with its geocode (for checking the R geocoder) |
 | `data/results/` | Site workbook (`CO_hazardous_sites_1961-2002.xlsx`), all sites (`.geojson`), all listings, listings that could not be street-located, geocoding validation |
 | `data/historical/` | Pre-1960 layer: hazardous-trade listings (`CO_pre1960_hazardous_listings.csv`) and firm-locations (`CO_pre1960_hazardous_sites.csv`) from the Colorado State Business Directory, 1871–1956; GNIS place gazetteer |
@@ -63,20 +63,20 @@ from `build_sites`.
    heading contradicted by the towns printed in the listings under it is replaced (in 1992 the OCR had dropped the BOULDER heading
    and filed its firms under Black Hawk). The 13 editions then complete went from 44,808 to 45,718 listings and from 24,079 to 22,067
    establishments, and the site ids (`S…`) were renumbered. With the 22 complete editions of December 2026 and their scan and ZIP
-   reviews (see the note under Key results), the complete editions hold 84,972 listings and 35,990 establishments, all 25 editions 91,131 listings and 38,923 establishments.
-2. **Industry.** Printed SIC codes (1965, 1967–1993) or NAICS codes (1999 and 2002, converted to SIC). The parser reads a NAICS code for most 1999 listings, but `consolidate.assign_sic` infers the code from the product line first and uses the NAICS code only where that gives nothing; the hazardous-sector listings of that edition carry the code read from the page in the scan review, its other listings mostly an inferred code (known limitation, found in the review of 22 December 2026: some firms with a printed hazardous-sector code are therefore missed). The 1993 edition also lists non-manufacturing establishments, printed with codes 7000–8999. The 1961, 1962 and 1966 editions print only product
+   reviews (see the note under Key results), the complete editions hold 85,002 listings and 35,950 establishments, all 25 editions 91,161 listings and 38,882 establishments.
+2. **Industry.** Printed SIC codes (1965, 1967–1993) or NAICS codes (1999 and 2002, converted to SIC). A printed NAICS code outranks the code inferred from the product line (until 22 December 2026 the inferred code came first in 1999, which hid printed hazardous-sector codes); where the NAICS code has no SIC equivalent in the crosswalk, the inferred code stands. The 1993 edition also lists non-manufacturing establishments, printed with codes 7000–8999. The 1961, 1962 and 1966 editions print only product
    descriptions; codes are inferred with a nearest-neighbour classifier trained on description–code pairs from the other editions,
    plus keyword rules for smelters, refineries, plating, wood preserving, etc. (`industry_code_source` records which).
    Two checks guard against OCR errors in codes (`pipeline/consolidate.py`): a printed code whose printed description belongs to a
-   code one digit away in another industry is corrected ("2911 MEAT PACKING PLANTS" → 2011; 1,015 codes, logged in `sic_ocr_fix`), and a
+   code one digit away in another industry is corrected ("2911 MEAT PACKING PLANTS" → 2011; 1,023 codes, logged in `sic_ocr_fix`), and a
    hazardous code is removed when it cannot belong to the firm – software houses filed under computer equipment, or a code bled in
    from the neighbouring entry that contradicts the firm's own name or description (a bakery with "paving mixtures", a bottler
-   predicted as a soap maker; 366 listings, logged in `sic_dropped`). Both counts are over all 25 editions.
+   predicted as a soap maker; 361 listings, logged in `sic_dropped`). Both counts are over all 25 editions.
 3. **Hazardous sectors.** Frickel & Elliott's seven: SIC 28 chemicals, 29 petroleum refining, 30 rubber & plastics, 33 primary metals,
    34 fabricated metals, 35 industrial machinery, 37 transportation equipment (NAICS 325, 324, 326, 331, 332, 333, 336).
    An *extended* set adds wood preserving, tanning, electronic components and circuit boards, batteries, photographic chemicals and ore milling.
 4. **Linking.** Listings are linked across editions into establishments (token-sorted fuzzy name ≥ 92 within ZIP or city, or ≥ 80 at the
-   same street address; 84,972 listings → 35,990 establishments in the 22 complete editions, largest 31 listings; 91,131 → 38,923 over all 25 editions).
+   same street address; 85,002 listings → 35,950 establishments in the 22 complete editions, largest 31 listings; 91,161 → 38,882 over all 25 editions).
 5. **Geocoding (fully reproducible, offline).** `pipeline/tiger_geocode.py` interpolates house numbers on US Census TIGER/Line 2023
    ADDRFEAT address ranges, tolerating OCR errors (street-type and direction misreads, unit numbers, trailing junk, fuzzy street names
    ≥ 86 similarity that keep the street's own numbers, neighbouring ZIPs within 12 km). Any loosened match is `address_approx`, never
@@ -90,10 +90,10 @@ from `build_sites`.
    form one **site**, except that numbered addresses on opposite sides of the same street are not joined directly.
 6. **Inventory matching.** Each site is compared with EPA's Facility Registry Service (Colorado state file), EPA TRI, and CDPHE
    Hazardous Materials & Waste Management Division layers. A site is "known" if a record lies within 75 m (cleanup programs),
-   100 m (TRI) or 40 m (RCRA handlers, other permits), shares the firm's name within 250 m, has a record at the same street address within 250 m (street type and unit ignored), or lies inside a
+   100 m (TRI) or 40 m (RCRA handlers, other permits), shares the firm's name within 250 m, has a record at the same street address within 250 m (street type and unit ignored), has a record at the same number, street and ZIP farther away (one of the two points is then misplaced; both must print the same street type, or the firm's name must match and the types not conflict), or lies inside a
    mapped cleanup-site boundary (a point within 40 m of a boundary, measured in metres, counts as a nearby record at that distance);
    every site's radius grows by the spread of its member points (to at most 250 m). A name match needs two
-   shared informative words or a near-identical whole name, against the site's hazardous firms. **"Not on any list"** = none of these:
+   shared informative words or a near-identical whole name, against the site's hazardous firms; for a record without coordinates the whole name must match. Every address at which the site's hazardous firms were listed is searched, not only the published one. **"Not on any list"** = none of these:
    not on the searched EPA and CDPHE HMWMD lists (state petroleum-tank and release registers are reported separately). Each site also
    records its `match_basis`: same entity (name or address), inside a cleanup boundary, or a nearby record only. The October 2026 review
    found that most "known" sites rest on a nearby record only (often an unrelated small-quantity waste notifier within 40 m), so the
@@ -102,49 +102,53 @@ from `build_sites`.
 
 ## Key results (the 22 complete editions, as published in `data/` and the app)
 
-*Note (21 December 2026): every file below was regenerated after the nine editions that had been partial (1971, 1976, 1979, 1982, 1985, 1986, 1993, 1999, 2002) were folded in from full scans, giving 22 complete editions (1961, 1962 and 1984 are still partial and set aside). Every hazardous-sector listing of those nine editions (13,606) was checked against its page image, as the street-located ones of the other 13 editions had been (`data/raw/dcm_scan_review.csv`; about 5,200 listings of those 13 editions that have no street-level point, and so are in no site, were not read; a blind re-check of 150 listings agreed on the verdict for 95% and on the hazardous-sector flag for 99%), and the printed ZIP of every hazardous-sector listing of 1985 and 1986 (3,069) was re-read from the page (`data/raw/dcm_scan_review_zip.csv`; a blind re-read of 100 agreed in all 100). The reviews correct listings the parser found; a listing the parser missed altogether is not recovered. Result: hazardous-sector sites 4,790, 1,255 of them in Denver; 1,712 on no inventory, 1,388 of them high confidence. The analysis windows are kept as published (1965–80 and 1981–92 for the redlining periods, 1983–1992 for the firms of 2000–2020) and now draw on every complete edition inside them; analyses over all sites cover 1965–2002.*
+*Note (22 December 2026): every file below was regenerated in one rebuild that fixed defects found in a review of the whole project. (1) Matching: every address at which a site's hazardous firms were listed is now searched, not only the published one, and a record at the same number, street and ZIP counts when it lies more than 250 m away. (2) A printed NAICS code outranks the code inferred from the product line, which had hidden printed hazardous-sector codes in 1999. (3) The non-hazardous comparison group of the health models takes in manufacturers of 1999 and 2002 that print only a NAICS code. (4) Smaller defects: two 1986 pages with no usable text layer were transcribed (53 listings), listings merged or mis-headed by the parser in 1986, 1990 and 1992 were separated, and firms of a decade are counted by their listings in it, not by the span from first to last listing. The 402 listings that became hazardous-sector candidates were read on their page images (371 hazardous, 30 not, 1 not a listing; a blind re-check of 50 agreed on all 50). Result: hazardous-sector sites 4,790 → 4,882 (1,277 in Denver); on no inventory 1,712 (35.7%) → 1,689 (34.6%), 1,372 of them high confidence.*
+
+*Known shortfall: three of the 22 editions are short of firms, because the text recognition missed part of what their scans print. Of the hazardous-sector establishments listed in both the edition before and the edition after, only 71% are found in 1985, 65% in 1988 and 77% in 1992, against 80–98% in the other editions (77% in 1967). Some of the gap is a firm listed under a name that was not linked; a check of 150 such firms put the listings truly missing at about 24% in 1985 and 1988 and 13% in 1992 (roughly 300–400 hazardous-sector listings in 1985). A firm missed there is still in the inventory if any other edition lists it, but the counts of those three years are too low and some first and last listing years are off. The missing listings were not transcribed.*
+
+*Note (22 December 2026): every file below was regenerated after the nine editions that had been partial (1971, 1976, 1979, 1982, 1985, 1986, 1993, 1999, 2002) were folded in from full scans, giving 22 complete editions (1961, 1962 and 1984 are still partial and set aside). Every hazardous-sector listing of those nine editions (13,948) was checked against its page image, as the street-located ones of the other 13 editions had been (`data/raw/dcm_scan_review.csv`; about 5,000 listings of those 13 editions that have no street-level point, and so are in no site, were not read; a blind re-check of 150 listings agreed on the verdict for 95% and on the hazardous-sector flag for 99%), and the printed ZIP of every hazardous-sector listing of 1985 and 1986 (3,082) was re-read from the page (`data/raw/dcm_scan_review_zip.csv`; a blind re-read of 100 agreed in all 100). The reviews correct listings the parser found; a listing the parser missed altogether is not recovered. Result then: hazardous-sector sites 4,790; 1,712 on no inventory. The analysis windows are kept as published (1965–80 and 1981–92 for the redlining periods, 1983–1992 for the firms of 2000–2020) and now draw on every complete edition inside them; analyses over all sites cover 1965–2002.*
 
 *Note (20 November 2026): every file below was regenerated in the rerun of 19–20 November 2026 (`bash rerun_results.sh`). Since 13 November every hazardous-sector listing of a published site was checked against its page and corrected (10,586 review rows, all applied), misread names and streets were unified across editions, the 1940 rents were converted to monthly dollars, a record at the same street address within 250 m (street type and unit ignored) now makes a site known, and the State address-point check was rerun on the published sites. Result: hazardous-sector sites 3,129 (3,565 before the scan review), 969 of them in Denver; 997 on no inventory (1,284 before), 779 of them high confidence. The app's "Appendix: assumptions" tab lists every assumption and decision.*
 
 *Note (13 November 2026): every file below was regenerated in the full rerun of 13 November 2026, after the fourth review (`bash rerun_results.sh` reruns the result scripts in order). Three things changed since the run of 3 November. (1) The 1961–2002 directory was parsed again (Method 1): hazardous-sector sites 3,487 → 3,565, on no inventory 1,242 → 1,284. (2) The pre-1960 layer had a third hand review, of every entry extracted without a town (`data/historical/notown_review.csv`; see "Before 1960"): 4,822 → 5,977 listings, Denver street-level hazardous-sector firm-locations 266 → 380. (3) Analysis fixes: the legacy tract models align tract areas by GEOID (`R/corridors.R`); a site is a firm of a decade only with a hazardous listing in it, the firms column is the study-area count and the pooled standard errors are clustered by tract (`R/denver_tracts_1950_2020.R`); the districts column is each model's n and the firms column counts firms inside districts (`R/denver_eds_analysis.R`); HOLC densities and the D/C ratio come from unrounded areas (`R/holc_covenants.R`); a site belongs to Denver by its own tract (`R/zoning_2023.R`, `R/zoning_over_time.R`); a zone-map change that falls in a sliver between tract outlines goes to the nearest tract within 60 m (`R/rezoning_denver.R`); the same-side parcel match is limited to parcels fewer than 100 house numbers away, the M-IMX district is recognised as industrial mixed use and dwelling units are counted once per parcel (`R/site_fate.R`); `R/mortality_block.R` accounts for every death; and the health placebo is limited to manufacturers, SIC 20–39. Still in force from the audit of 3 November: a same-address match to an inventory record more than 250 m away is not counted (it was a geocoding error, not the same lot); the pre-1960 parser does not read lodges, union halls and depots as works, keeps 1950 entries that print two addresses at town level, and moves 1956 out-of-town listings to their town; condominium parcels are classed by use; DIA, campus and hospital districts are civic in the 2023 zoning layer; and the rebuilt-site mortality models (`R/mortality_redevelopment.R`) are restricted to the City and County of Denver. The tract health models and the block-group mortality model were rerun the same day in R from the restricted records kept on the analyst's machine (`R/prepare_health_inputs.R` → `R/build_exposures.R` → `R/health_models.R`, `R/mortality_bg.R`; the last step of `rerun_results.sh`).*
 
 
-* 84,972 listings in the 22 complete editions (1965–2002) → 35,990 establishments; **4,790 hazardous-sector sites** located at street level.
-* **1,712 (36%) are on no current federal or state inventory** (1,388 of them high confidence); 814 (17%) are on a cleanup or contamination
-  list; 373 report to TRI; 1,318 are known only as RCRA hazardous-waste handlers; 573 have only other EPA permits or solid-waste records.
-* 1,839 sites hosted two or more hazardous-sector firms over time.
+* 85,002 listings in the 22 complete editions (1965–2002) → 35,950 establishments; **4,882 hazardous-sector sites** located at street level.
+* **1,689 (35%) are on no current federal or state inventory** (1,372 of them high confidence); 834 (17%) are on a cleanup or contamination
+  list; 399 report to TRI; 1,378 are known only as RCRA hazardous-waste handlers; 582 have only other EPA permits or solid-waste records.
+* 1,876 sites hosted two or more hazardous-sector firms over time.
 * **How much "hidden" depends on the matching rule** (`R/known_hidden_sensitivity.R`; `data/results/known_hidden/summary.md`).
-  1,219 of the 3,078 known sites (40%) are known only because a differently named record lies within the tier's radius (or a cleanup
-  boundary within 40 m): for 44% of them the nearest such record is an RCRA hazardous-waste handler and for 36% another EPA permit, and
-  78% lie 10–40 m away. Counting only a record with the same name or at the same address, or a cleanup boundary, 2,931 sites (61%) are on
-  no inventory; counting proximity only within 25 m, 2,276 (48%); counting proximity only to cleanup and TRI records, 2,543 (53%); with
-  every radius doubled, 1,069 (22%). The published 36% sits toward the low end of that range. An address match to a differently named
-  record is counted as the same entity (the contamination belongs to the lot): about 730 sites are known by address only, to a record whose
+  1,093 of the 3,193 known sites (34%) are known only because a differently named record lies within the tier's radius (or a cleanup
+  boundary within 40 m): for 42% of them the nearest such record is an RCRA hazardous-waste handler and for 37% another EPA permit, and
+  78% lie 10–40 m away. Counting only a record with the same name or at the same address, or a cleanup boundary, 2,782 sites (57%) are on
+  no inventory; counting proximity only within 25 m, 2,202 (45%); counting proximity only to cleanup and TRI records, 2,434 (50%); with
+  every radius doubled, 1,059 (22%). The published 35% sits toward the low end of that range. An address match to a differently named
+  record is counted as the same entity (the contamination belongs to the lot): about 890 sites are known by address only, to a record whose
   name shares no informative word with the hazardous firms listed there, but most of them also have a differently named record within the radius; counting
-  the roughly 160 that do not as hidden would raise the published share to about 39%, and counting all 683 hidden would raise the strict rule to about 75%
+  the roughly 190 that do not as hidden would raise the published share to about 39%, and counting as hidden the 836 that rest on such an address match would raise the strict rule to about 74%
   (`python3 pipeline/address_only_name_check.py` → `known_hidden/address_only_name_check.csv`). The tract
   comparison does not depend on the rule: under each of the six rules, 2020 tracts that hold a hidden site have higher EnviroScreen 2.0
-  percentiles (medians 55–58 vs 43 in tracts with no hazardous-sector site), more low-income residents (23.4–23.5% vs 18.3%) and more
+  percentiles (medians 55–58 vs 43 in tracts with no hazardous-sector site), more low-income residents (23.4–23.5% vs 18.2%) and more
   adults without a high-school diploma (5.6–5.7% vs 4.4%), all p < 1e-4, but similar shares of people of color (26–27% vs 27%,
-  p = 0.83–0.88); and they do not differ from tracts with only known sites in EnviroScreen score, low income or people of color (all p > 0.07),
-  while the share without a high-school diploma is higher than in known-only tracts under two of the six rules (p = 0.009 and 0.022) and not under the
+  p = 0.73–0.97); and they do not differ from tracts with only known sites in EnviroScreen score or people of color (all p > 0.09), or in low income
+  under five of the six rules (p = 0.04 under the sixth), while the share without a high-school diploma is higher than in known-only tracts under two of the six rules (p = 0.013 and 0.036) and not under the
   other four (a low-powered
-  comparison on 74–263 known-only tracts).
+  comparison on 81–274 known-only tracts).
 
-## All 25 editions, partial ones included (`data/full_inventory/`, rebuilt 21 December 2026 by `pipeline/build_full_inventory.sh`; kept for reference)
+## All 25 editions, partial ones included (`data/full_inventory/`, rebuilt 22 December 2026 by `pipeline/build_full_inventory.sh`; kept for reference)
 
 `bash pipeline/build_full_inventory.sh` (after `./run_all.sh`) switches `config/editions.json` to `mode: "all"`, reruns the site steps
 (`build_sites` to `app_site_firms`), copies the all-edition listings, sites, firms and per-edition CSVs into `data/full_inventory/`, switches back
 to `"complete"`, reruns the same steps and stops unless the published complete-edition files come back byte-identical.
 
-* 91,131 listings → 38,923 establishments; **4,958 hazardous-sector sites** located at street level.
-* **1,806 (36%) are on no current federal or state inventory** (1,406 of them high confidence); 838 (17%) are on a cleanup or
-  contamination list; 377 report to TRI; 1,341 are known only as RCRA hazardous-waste handlers; 596 have only other EPA permits or
+* 91,161 listings → 38,882 establishments; **5,050 hazardous-sector sites** located at street level.
+* **1,782 (35%) are on no current federal or state inventory** (1,389 of them high confidence); 859 (17%) are on a cleanup or
+  contamination list; 403 report to TRI; 1,403 are known only as RCRA hazardous-waste handlers; 603 have only other EPA permits or
   solid-waste records.
-* 1,890 sites hosted two or more hazardous-sector firms over time.
-* Census tracts containing a potentially unknown site have higher EnviroScreen scores (median percentile 57.5 vs 43.9 for other tracts),
-  more low-income residents (23.3% vs 19.1%) and lower educational attainment (5.7% vs 4.4% without a high-school diploma); all p < 0.001.
-  The difference in people of color is small and not significant (26.6% vs 27.1%). Tracts with unknown sites have EnviroScreen scores similar to those of tracts with only known sites (57.5 vs 53.0, p = 0.62), consistent with Frickel & Elliott's finding that relic
+* 1,926 sites hosted two or more hazardous-sector firms over time.
+* Census tracts containing a potentially unknown site have higher EnviroScreen scores (median percentile 57.5 vs 43.8 for other tracts),
+  more low-income residents (23.4% vs 18.9%) and lower educational attainment (5.7% vs 4.4% without a high-school diploma); all p < 0.001.
+  The difference in people of color is small and not significant (26.7% vs 27.1%). Tracts with unknown sites have EnviroScreen scores similar to those of tracts with only known sites (57.5 vs 54.2, p = 0.50), consistent with Frickel & Elliott's finding that relic
   sites are widespread rather than concentrated where regulators look.
 
 ## Accuracy review (17 October 2026)
@@ -165,7 +169,7 @@ An independent code review and a re-check of every stage changed the following. 
 | An address printed without its direction placed on the plain street when a directional street also holds that number (Denver's 4300 LIPAN → 4300 N Lipan, but the firm was at 4300 S Lipan, 15 km away) | about 1 in 25 "exact" points on the wrong side of town | flagged `dirambig` and left unplaced (ZIP level) unless the printed ZIP or street type settles the side (`_dirzip`, `_dirtype`) |
 | Pre-1960: a trade word from the next listing in an interleaved line ("Goldhammer S, phys, 312 17th. GOODRICH RUBBER CO") | physicians, grocers etc. listed as hazardous trades; addresses of neighbours | 350 entries dropped, 732 streets corrected |
 
-Net effect of the October 2026 fixes on the all-editions run: hazardous-sector sites 4,458 → 4,669, sites on no list 1,842 → 1,770, and high-confidence hidden sites 1,168 → 1,129 (2 November run; these were the counts before the 13 November re-parse, after which the all-editions run had 4,327, 1,553 and 1,033; with the full scans of December 2026 it has 4,958, 1,806 and 1,406). A random check of 50 "not on any list" sites
+Net effect of the October 2026 fixes on the all-editions run: hazardous-sector sites 4,458 → 4,669, sites on no list 1,842 → 1,770, and high-confidence hidden sites 1,168 → 1,129 (2 November run; these were the counts before the 13 November re-parse, after which the all-editions run had 4,327, 1,553 and 1,033; with the full scans of December 2026 it had 4,958, 1,806 and 1,406, and since the rebuild of 22 December 5,050, 1,782 and 1,389). A random check of 50 "not on any list" sites
 against the directory text still found about 1 in 10 with a doubtful industry code (a bookbinder coded as metal stamping, a jeweller
 whose 1984 code was misread as tires): treat each site as a lead to check, not a finding. Town headings are sometimes wrong in the
 1961, 1962 and 1965 editions (e.g. Boulder pages filed under Allenspark); those listings fail the geocoder's 15 km town check and stay
@@ -182,24 +186,24 @@ stated town and measured the distance to our point:
 
 | geocode level | sampled | compared | median | 90th pct | within 100 m | within 250 m | over 1 km |
 |---|---|---|---|---|---|---|---|
-| address | 700 | 469 | 44 m | 181 m | 78% | 94% | 1.7% |
-| address_approx | 300 | 112 | 85 m | 3,191 m | 56% | 72% | 12.5% |
+| address | 700 | 468 | 51 m | 178 m | 78% | 93% | 1.7% |
+| address_approx | 300 | 133 | 101 m | 836 m | 50% | 74% | 9.0% |
 
-(21 further lookups, 12 at address level and 9 approximate, returned several address points that disagree, so they could not be decided;
-our point was within 250 m of the nearest of them in 19 of the 21.)
+(16 further lookups, 12 at address level and 4 approximate, returned several address points that disagree, so they could not be decided;
+our point was within 250 m of the nearest of them in 14 of the 16.)
 
-Eight address-level sites lie more than 1 km from the State's point: 4780 Holly, 335 Santa Fe Dr, 760 Vallejo St and 445 Lincoln St
-in Denver, 915 16th St in Greeley, 335 Pratt Parkway in Longmont, 411 1st St in Kersey and 305 S Rockrimmon Blvd in Colorado Springs.
-Denver addresses printed without a direction can match the State's point for the namesake on the other half of the grid (4780 Holly
-is 17 km from it), so these are unresolved rather than known errors; they stay as placed. An earlier check of 400 sites (17 October 2026) was drawn before the final rebuild
+Eight address-level sites lie more than 1 km from the State's point: 4330 Jason St, 363 Corona St, 655 Canosa Ct and 1590 12th Ave
+in Denver, 1485 Lima in Aurora, 201 3rd Ave in Longmont, 1803 2nd Ave in Greeley and 1110 E Northern Ave in Pueblo.
+Addresses printed without a direction can match the State's point for the namesake on the other half of the grid (4330 Jason
+is 15 km from it), so these are unresolved rather than known errors; they stay as placed. An earlier check of 400 sites (17 October 2026) was drawn before the final rebuild
 and is superseded by this one.
 
-(Run on 21 December 2026 on the final sites; the State's service is not reachable from every network, so
-`validate_addresspoints.py` leaves the saved results in place when it cannot connect.) For 219 of the 700 address-level sites (31%) there is no matching address point today (the building is gone, the street was renumbered or
+(Run on 22 December 2026 on the final sites; the State's service is not reachable from every network, so
+`validate_addresspoints.py` leaves the saved results in place when it cannot connect.) For 220 of the 700 address-level sites (31%) there is no matching address point today (the building is gone, the street was renumbered or
 renamed, or the house number was misread); those could not be checked.
 
 **2. Against EPA Facility Registry coordinates** for identical addresses (`pipeline/validate_geocoding.py`,
-`data/results/geocoding_validation.md`, rerun on the final data): address level n = 2,455, median 52 m, 87% within 250 m, 3.2% over 1 km
+`data/results/geocoding_validation.md`, rerun on the final data): address level n = 2,456, median 52 m, 87% within 250 m, 3.3% over 1 km
 (FRS coordinates carry their own error).
 
 **3. Against the scans.** For 25 randomly chosen sites we compared the parsed address with the printed page: 23 matched, one house
@@ -212,10 +216,10 @@ direction to match, falls back to a direction-free match only as `address_approx
 city. 113 sites moved by more than 1 km. Address-level points over 1 km from the address point fell from 4.7% to 0.9% and from 3.6% to
 2.9% against FRS.
 
-**How to read it.** `address` points are good to about a city block (median ~50 m, 94% within 250 m), with roughly 1–3% badly wrong,
+**How to read it.** `address` points are good to about a city block (median ~50 m, 93% within 250 m), with roughly 1–3% badly wrong,
 mostly because of misread house numbers. `address_approx` points are right to the street or neighbourhood but about 1 in 10 are more
 than 1 km off; check them before field work. Listings placed only at a ZIP or city centroid are in the edition CSVs but not on the map.
-Coverage varies by edition: 30–74% of listings geocode at address level (40–81% including approximate placements) (`data/results/geocoding_coverage_by_year.csv`).
+Coverage varies by edition: 33–75% of listings geocode at address level (42–82% including approximate placements) (`data/results/geocoding_coverage_by_year.csv`).
 
 **Pre-1960 layer.** Most entries (about 87%; 84% of firm-locations) are placed only at the town centre and are drawn as clusters. Street-level placement uses
 today's numbering, which applies to Denver after the 1887 renumbering, but later street renamings are not handled and these points have
@@ -226,7 +230,7 @@ placing 1,846 office listings at their downtown office addresses.
 ## Do hidden hazards matter for health? (first analysis, October 2026)
 
 `R/build_exposures.R` and `R/health_models.R` (R ports of `pipeline/health/build_exposures.py` and `health_models.py`, published by
-`pipeline/health/write_health_tables.py`; rerun 21 December 2026); full results in `data/results/health_models.csv`.
+`pipeline/health/write_health_tables.py`; rerun 22 December 2026); full results in `data/results/health_models.csv`.
 
 *Input not fetched by script:* the EnviroScreen 2.0 block-group layer (`work/health/enviroscreen_v2_blockgroups.geojson`) was downloaded by hand from CDPHE's EnviroScreen download page as a shapefile and converted to GeoJSON, which is why its fields carry shapefile-truncated names (`Prcnt_lw_` = percent low income, `Prc___` = percent people of color, `Pr_____` = percent less than high school, `Prcnt_ln_` = percent linguistically isolated, `Pp__64` = population over 64); `run_all.sh` no longer runs the health step (the published tables are the R versions, run at the end of `rerun_results.sh`), and `R/run_all.R` skips it when the layer is absent.
 
@@ -247,20 +251,20 @@ Coefficients for 1 SD more exposure, spatial error models (standard errors in pa
 
 | Outcome | Hidden sites, M4 (per SD) | Known historical, M4 | Placebo (non-hazardous mfrs), M4+placebo | ΔAIC M3→M4 | LR p (M4 vs M3) |
 |---|---|---|---|---|---|
-| Asthma hospitalization rate (log) | 0.029 (0.038) | 0.067 (0.047) | 0.007 (0.045) | 1.4 | 0.442 |
-| Low birth weight (%) | -0.090 (0.150) | 0.248 (0.190) | -0.004 (0.182) | 1.6 | 0.549 |
-| Life expectancy (years) | -0.096 (0.138) | -0.280 (0.176) | -0.420 (0.169)* | 1.5 | 0.488 |
-| Heart disease (index) | 1.146 (0.861) | -0.918 (1.060) | 3.067 (1.107)** | 0.3 | 0.183 |
-| Cancer (index) | -0.257 (0.824) | 0.170 (1.021) | 0.080 (1.050) | 1.9 | 0.755 |
-| Diabetes (index) | 0.856 (0.784) | 0.113 (0.959) | 1.843 (1.022) | 0.9 | 0.275 |
-| Poor mental health (%) | -0.121 (0.080) | 0.056 (0.101) | 0.016 (0.099) | -0.2 | 0.131 |
+| Asthma hospitalization rate (log) | 0.037 (0.038) | 0.058 (0.047) | -0.006 (0.046) | 1.0 | 0.325 |
+| Low birth weight (%) | -0.069 (0.151) | 0.249 (0.190) | -0.055 (0.182) | 1.7 | 0.649 |
+| Life expectancy (years) | -0.033 (0.139) | -0.329 (0.176) | -0.497 (0.169)** | 2.0 | 0.813 |
+| Heart disease (index) | 1.187 (0.871) | -0.940 (1.063) | 3.595 (1.091)*** | 0.2 | 0.173 |
+| Cancer (index) | -0.746 (0.833) | 0.574 (1.023) | 1.341 (1.038) | 1.2 | 0.371 |
+| Diabetes (index) | 0.851 (0.794) | 0.015 (0.962) | 2.274 (1.004)* | 0.8 | 0.284 |
+| Poor mental health (%) | -0.115 (0.081) | 0.063 (0.101) | -0.010 (0.099) | 0.0 | 0.156 |
 
 **Reading.** Unadjusted, tracts with more hidden sites have more asthma hospitalizations, lower life expectancy and more heart disease
 and diabetes. Most of that goes away with SES and demographics, and the rest goes away once regulated hazards (above all
 cleanup-site density) are in the model: hidden sites add explanatory power for none of the seven outcomes (the smallest likelihood-ratio
-p, for poor mental health, is 0.131, with a protective sign, −0.12 points per SD; for the other six it is 0.18 or more). Known
-historical sites go with slightly lower life expectancy (−0.28 years per SD), but not significantly (p = 0.11), and with no other outcome. The
-placebo is stronger than the hidden sites (life expectancy −0.42 years per SD and heart disease +3.1, both p < 0.05; diabetes +1.8, p = 0.07). So at the
+p, for poor mental health, is 0.156, with a protective sign, −0.11 points per SD; for the other six it is 0.17 or more). Known
+historical sites go with slightly lower life expectancy (−0.33 years per SD), but not significantly (p = 0.06), and with no other outcome. The
+placebo is stronger than the hidden sites (life expectancy −0.50 years per SD, heart disease +3.6 and diabetes +2.3, all p < 0.05). So at the
 tract level, with these outcomes, the association is with industrial land use generally, not specifically with unregulated hazardous sites.
 This does not show hidden hazards are harmless: tract averages and modelled outcomes are blunt, and many cleanup sites are themselves
 former hidden sites (cleanup listing is partly an outcome of the same history).
@@ -278,26 +282,26 @@ Block groups: 3439, natural-cause deaths 2015-2019: 158,758
 |---|---|---|---|---|---|---|
 | natural-cause | M1 SES+age+PM2.5 |  |  |  |  | 30739.0 |
 | natural-cause | M2 +regulated |  |  |  | 1.027 (0.993–1.062) | 30736.1 |
-| natural-cause | M3 +known historical |  | 1.039 (0.996–1.083) |  | 1.010 (0.974–1.048) | 30733.1 |
-| natural-cause | M4 +hidden | 1.046 (1.009–1.084)* | 1.013 (0.968–1.060) |  | 1.003 (0.965–1.041) | 30725.6 |
-| natural-cause | M4 hidden high-confidence only | 1.020 (0.983–1.058) | 1.027 (0.981–1.076) |  | 1.006 (0.969–1.045) | 30733.2 |
-| natural-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.064 (1.022–1.108)* | 0.993 (0.955–1.033) | 30723.5 |
-| natural-cause | M4 +placebo | 1.034 (0.995–1.075) | 1.005 (0.960–1.053) | 1.046 (0.998–1.096) | 0.986 (0.948–1.027) | 30721.2 |
+| natural-cause | M3 +known historical |  | 1.040 (0.997–1.084) |  | 1.010 (0.974–1.048) | 30732.8 |
+| natural-cause | M4 +hidden | 1.046 (1.008–1.085)* | 1.014 (0.968–1.063) |  | 1.002 (0.964–1.040) | 30725.3 |
+| natural-cause | M4 hidden high-confidence only | 1.023 (0.985–1.063) | 1.027 (0.979–1.076) |  | 1.005 (0.968–1.044) | 30732.3 |
+| natural-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.069 (1.028–1.110)* | 0.992 (0.954–1.031) | 30721.3 |
+| natural-cause | M4 +placebo | 1.033 (0.992–1.075) | 1.005 (0.958–1.053) | 1.050 (1.004–1.099)* | 0.985 (0.947–1.025) | 30719.8 |
 | all-cause | M1 SES+age+PM2.5 |  |  |  |  | 31421.9 |
 | all-cause | M2 +regulated |  |  |  | 1.034 (1.002–1.067)* | 31414.3 |
-| all-cause | M3 +known historical |  | 1.046 (1.005–1.089)* |  | 1.014 (0.979–1.049) | 31408.6 |
-| all-cause | M4 +hidden | 1.045 (1.010–1.081)* | 1.021 (0.978–1.066) |  | 1.006 (0.971–1.043) | 31400.8 |
-| all-cause | M4 hidden high-confidence only | 1.021 (0.986–1.057) | 1.034 (0.990–1.080) |  | 1.010 (0.974–1.046) | 31408.4 |
-| all-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.064 (1.025–1.105)* | 1.000 (0.964–1.038) | 31400.6 |
-| all-cause | M4 +placebo | 1.034 (0.996–1.073) | 1.013 (0.970–1.059) | 1.044 (0.998–1.091) | 0.991 (0.954–1.029) | 31396.6 |
+| all-cause | M3 +known historical |  | 1.047 (1.006–1.090)* |  | 1.014 (0.979–1.049) | 31408.4 |
+| all-cause | M4 +hidden | 1.045 (1.009–1.083)* | 1.021 (0.977–1.067) |  | 1.005 (0.970–1.042) | 31400.3 |
+| all-cause | M4 hidden high-confidence only | 1.025 (0.989–1.062) | 1.033 (0.987–1.080) |  | 1.008 (0.973–1.045) | 31407.4 |
+| all-cause | Placebo: M2 +non-hazardous mfrs |  |  | 1.068 (1.030–1.108)* | 0.999 (0.963–1.036) | 31398.4 |
+| all-cause | M4 +placebo | 1.033 (0.994–1.074) | 1.012 (0.968–1.058) | 1.047 (1.003–1.093)* | 0.990 (0.954–1.028) | 31395.1 |
 
 With the regulated hazards and the known historical sites in the model, hidden sites carry a small association with mortality
-(natural causes 1.046 per SD, 95% CI 1.009–1.084, p = 0.014; all causes 1.045, 1.010–1.081, p = 0.012), the
-high-confidence subset carries none (1.020, 0.983–1.058), and known historical sites none (1.013). The non-hazardous-manufacturer
-placebo is larger (1.064, 1.022–1.108), and with it in the model the hidden-site ratio is no longer
-distinguishable from 1 (1.034, 0.995–1.075). The same pattern as the tract analysis: mortality is higher around historical industry
+(natural causes 1.046 per SD, 95% CI 1.008–1.085, p = 0.018; all causes 1.045, 1.009–1.083, p = 0.014), the
+high-confidence subset carries none (1.023, 0.985–1.063), and known historical sites none (1.014). The non-hazardous-manufacturer
+placebo is larger (1.069, 1.028–1.110), and with it in the model the hidden-site ratio is no longer
+distinguishable from 1 (1.033, 0.992–1.075) while the placebo's still is (1.050, 1.004–1.099). The same pattern as the tract analysis: mortality is higher around historical industry
 generally, and these data cannot attribute it to the hidden hazardous sites specifically. Age adjustment is limited to block-group age
-shares (the death file has no age), so residual age confounding is possible. (Models rerun 21 December 2026 in R from the inputs read in
+shares (the death file has no age), so residual age confounding is possible. (Models rerun 22 December 2026 in R from the inputs read in
 place by `R/prepare_health_inputs.R`; the placebo is limited to manufacturers, SIC 20–39.)
 
 **What could detect an effect if there is one:** outcomes that vary below the tract (geocoded birth records, hospital discharges or
@@ -312,11 +316,11 @@ soil and indoor-air vapor intrusion, specific cancers from the Colorado Central 
 * **Formation and persistence.** 500 m grid cells with any located manufacturer in the 22 complete editions 1965–2002, classed as persistent (listed from the
   1960s to the 1990s in ≥ 60% of the editions between), emerging (first listed 1980 or later), former (none after 1980) or intermittent;
   "persistent, sector turnover" when the cell passed through three or more dominant two-digit sectors and ended in a different one from the first. Pre-1960 street-level firms extend a cell's
-  history where they exist (Denver 1891+). Denver metro (25 km of downtown): 2,016 cells, of which 359 persistent (265 with sector
-  turnover), 974 emerging, 193 former (`corridors_summary.md`).
+  history where they exist (Denver 1891+). Denver metro (25 km of downtown): 2,013 cells, of which 358 persistent (267 with sector
+  turnover), 972 emerging, 193 former (`corridors_summary.md`).
 * **Clustering.** Ellison–Glaeser γ per sector and edition on 1 km cells, measured against the distribution of *all* located manufacturers
   that year (so it asks whether a sector is more concentrated than manufacturing in general), with a random-relabelling p-value.
-  Printing (significant in every edition tested), machinery (19 of 22 editions) and petroleum products (14 of the 18 editions tested) cluster beyond general manufacturing (so do fabricated metals, 20 of 22, and food, 19 of 21); chemicals, primary
+  Printing (significant in every edition tested), machinery (19 of 22 editions) and petroleum products (15 of the 18 editions tested) cluster beyond general manufacturing (so do fabricated metals, 20 of 22, and food, 19 of 21); chemicals, primary
   metals and transportation equipment mostly do not, statewide or in the metro. γ is on the Ellison–Glaeser scale with equal plant weights.
 * **Succession.** Transition counts of a cell's dominant sector between successive editions (`sector_transitions.csv`) and from first to
   last listing (`sector_first_to_last.csv`). Machinery ↔ fabricated metals and food ↔ printing are the common exchanges.
@@ -327,7 +331,7 @@ soil and indoor-air vapor intrusion, specific cancers from the Colorado Central 
   controls yet).
 * **Present-day legacy.** Tract spatial error models: a tract's cumulative manufacturing history (firm-years in the complete editions 1965–2002, hazardous-sector
   firm-years, or hidden sites) predicts today's EnviroScreen score, low income and people of color (all p < 0.01; hidden sites
-  for people of color p = 0.005). Associations, with density as the only control. The composite EnviroScreen score counts proximity to hazardous-waste,
+  for people of color p = 0.002). Associations, with density as the only control. The composite EnviroScreen score counts proximity to hazardous-waste,
   Superfund and TRI facilities, many of which are former manufacturing sites, so part of its association with firm-years is the same places
   counted twice; the low-income and people-of-color outcomes do not share that overlap.
 
@@ -351,20 +355,20 @@ The reverse model regresses the net change in a tract's active hazardous establi
 
 | Outcome | Within-tract change in active density | Between-tract active density | Legacy density (1970) | Reverse: composition → net change in establishments |
 |---|---|---|---|---|
-| % Hispanic | −1.2 (SE 1.3, p = 0.36) | **+16.9 (2.9, p < 0.001)** | −2.4 (n.s.) | **+0.042 (0.012, p = 0.0006)** |
-| % Black | −0.4 (n.s.) | −2.3 (n.s.) | +2.1 (n.s.) | +0.004 (n.s.) |
-| % White | −0.1 (n.s.) | −6.9 (3.9, p = 0.081) | −2.0 (n.s.) | −0.004 (n.s.) |
-| % foreign born | +0.5 (n.s.) | +1.0 (n.s.) | −0.1 (n.s.) | −0.098 (0.054, p = 0.069) |
-| % in poverty | +0.4 (n.s.) | **+4.0 (1.5, p = 0.007)** | **+4.2 (1.5, p = 0.007)** | +0.051 (0.041, p = 0.211) |
-| log home value | −0.03 (n.s.) | **−0.22 (0.04, p < 0.001)** | +0.02 (n.s.) | **−2.3 (0.80, p = 0.005)** |
+| % Hispanic | −1.1 (SE 1.2, p = 0.38) | **+17.0 (3.1, p < 0.001)** | −2.7 (n.s.) | **+0.042 (0.012, p = 0.0007)** |
+| % Black | 0.0 (n.s.) | −1.0 (n.s.) | +0.8 (n.s.) | +0.004 (n.s.) |
+| % White | −0.8 (n.s.) | **−8.1 (3.4, p = 0.018)** | −0.6 (n.s.) | −0.002 (n.s.) |
+| % foreign born | +0.4 (n.s.) | +0.9 (n.s.) | 0.0 (n.s.) | −0.105 (0.055, p = 0.055) |
+| % in poverty | +0.5 (n.s.) | **+4.4 (1.3, p = 0.001)** | **+3.7 (1.4, p = 0.011)** | +0.057 (0.042, p = 0.175) |
+| log home value | −0.03 (n.s.) | **−0.23 (0.04, p < 0.001)** | +0.03 (n.s.) | **−2.3 (0.83, p = 0.005)** |
 
 Reading: within a tract, a rise or fall in hazardous-establishment density between 1970 and 1990 was not followed by a change in
 Hispanic share, poverty or any other outcome in the same decade — nothing is significant within tracts. The association is between
-places: tracts with dense industry had larger Hispanic shares, more poverty and lower home values (their smaller White share,
-−6.9 points, is not distinguishable from zero, p = 0.08), and the same places still differ in 2000, 2010 and 2020. Black share is not associated with industry at the tract scale (Denver's Black
+places: tracts with dense industry had larger Hispanic shares, more poverty, lower home values and smaller White shares (−8.1 points,
+p = 0.018; −5.1, p = 0.055, once spatial dependence is modelled), and the same places still differ in 2000, 2010 and 2020. Black share is not associated with industry at the tract scale (Denver's Black
 neighbourhoods, Five Points and Whittier, were shaped by covenants rather than by the industrial Platte corridor). In the reverse
 direction, tracts with higher Hispanic shares and lower home values gained hazardous establishments by the next census; the
-poverty rate (p = 0.21) and the foreign-born share (negative, p = 0.07) do not predict the change. With three censuses the reverse models are indicative; an association between places in
+poverty rate (p = 0.18) and the foreign-born share (negative, p = 0.05) do not predict the change. With three censuses the reverse models are indicative; an association between places in
 both directions is consistent with industry and disadvantaged residents each drawing the other to cheap land rather than with either
 causing the other. The next step is to extend the panel back to 1940–1960 against the business directories.
 
@@ -422,14 +426,14 @@ Boundaries are approximate (a block or so at the edges). The Python and R versio
 come from sf (GEOS ≥ 3.11).
 
 **All fields (IPUMS extract with 43 variables, 64 measures per district; `ed_year_groups.csv`, `ed_distance_models.csv`).** The
-housing market reads the hazard as expected in tenure and in 1940 rents: owner-occupancy rises 11.0 (1900) to 19.7 (1910) points
-per log-metre from the nearest firm in every census 1900–1940 (18.4 in 1940; pooled +17.2, p < 1e-100), mean SEI of employed residents rises 3.9–5.8 points, and
-non-relatives in the household (boarders, lodgers, servants) fall by 2.6–15.7 points; districts with a firm had 12–26% owner households
-against 32–48% elsewhere. The 1940 median rent was lower in the firm districts, $17 against $27 a month, and rises
-with distance (+6.5 dollars per log-metre, p < 0.001; about 3% of 1940 rents are recorded times 100 in the full count and are divided by 100). Recent immigrants (arrived within ten years) concentrate near
-industry 1900–1930; illiteracy is higher there; and in 1940, 79% of residents of the firm districts had moved house since 1935 against
+housing market reads the hazard as expected in tenure and in 1940 rents: owner-occupancy rises 10.9 (1900) to 19.7 (1910) points
+per log-metre from the nearest firm in every census 1900–1940 (18.7 in 1940; pooled +17.1, p < 1e-100), mean SEI of employed residents rises 3.7–5.9 points, and
+non-relatives in the household (boarders, lodgers, servants) fall by 2.5–15.7 points; districts with a firm had 13–26% owner households
+against 31–48% elsewhere. The 1940 median rent was lower in the firm districts, $16 against $27 a month, and rises
+with distance (+6.7 dollars per log-metre, p < 0.001; about 3% of 1940 rents are recorded times 100 in the full count and are divided by 100). Recent immigrants (arrived within ten years) concentrate near
+industry 1900–1930; illiteracy is higher there; and in 1940, 78% of residents of the firm districts had moved house since 1935 against
 72% elsewhere (−4.9 points per log-metre, p < 1e-6) — the industrial districts were the city's high-turnover rental belt. Employment
-in the hazardous industries themselves shows no gradient without a control for distance to downtown (7–12% of workers everywhere); with that control they lived closer to the plants (−1.31 points per log-metre pooled, p < 0.001), so it cannot be said that the people living next to the plants were not, for the most part,
+in the hazardous industries themselves shows no gradient without a control for distance to downtown (7–12% of workers everywhere); with that control they lived closer to the plants (−1.29 points per log-metre pooled, p < 0.001), so it cannot be said that the people living next to the plants were not, for the most part,
 their workforce.
 
 `R/county_panel_1880_1940.R` gives the statewide counterpart: the full count by county on each census's county boundaries (NHGIS
@@ -443,8 +447,8 @@ appraisers' area-description forms and the crosswalk to 2010 tracts) are read ag
 1930/1940 districts and the firms of 1921–40 — and what followed (the 1940–2020 tract panel), together with the 730 located racial
 covenants of 1931–35 from Denver Public Library's Mapping Prejudice pilot (public domain; `data/covenants/`). Results
 (`data/results/holc/`): no A or B area held a hazardous firm in 1921–40; 5 of 16 D areas did (and 4 of 20 C areas), and 8 D-area
-descriptions cite industry, railroads, smoke or odours. In 1930 the future D areas were already 8.3% Black (vs 0.5–1.1% elsewhere),
-1.6% Hispanic and 7.2% laborers; by 1940 their Hispanic share was 9.9% (0.5–0.7% elsewhere). Afterwards the D tracts went to 37%
+descriptions cite industry, railroads, smoke or odours. In 1930 the future D areas were already 8.3% Black (vs 0.4–1.0% elsewhere),
+1.6% Hispanic and 7.2% laborers; by 1940 their Hispanic share was 10.1% (0.5–0.7% elsewhere). Afterwards the D tracts went to 37%
 Hispanic in 1970 and 57% in 2000. In the change models (`holc_tract_models.csv`; A = reference, 1940 baseline, 1940 % Black and
 1931–40 firms controlled; the Hispanic-share models start in 1970, the first census that identifies Hispanic residents comparably),
 the D tracts' Hispanic share rose 4.1 points more than the A tracts' 1970–80 (SE 3.1, HC1 p = 0.19) and 16.2 points more 1980–2010
@@ -458,8 +462,8 @@ narrowly: classical p = 0.020); the Hispanic-share estimate for 1970–2010 reac
 27 of the covenant deeds also bar business or manufacturing use. HOLC also outlined ungraded "Industrial" and "Commercial"
 zones, and that is where the pre-1938 industry sat: 71% of the street-level hazardous trades listed before the map were in
 Commercial zones and 15% in Industrial ones, 11% in D areas and none in A or B (`holc_facility_shares.csv`). Classing the 1930
-districts by the HOLC class that covers them (`ed_holc_classes.csv`): the D districts, 7.3% Black in 1930, held 3.1 hazardous
-firms per 10,000 residents before the map and 53 hazardous-sector sites per 10,000 in 1965–2002, against 6.1 per 10,000 in A–C —
+districts by the HOLC class that covers them (`ed_holc_classes.csv`): the D districts, 7.3% Black in 1930, held 3.3 hazardous
+firms per 10,000 residents before the map and 54 hazardous-sector sites per 10,000 in 1965–2002, against 6.4 per 10,000 in A–C —
 the post-war industrial growth went into the redlined and industrial districts. The app's Redlining tab shows the 1930
 districts by class, covenants, composition and firms before/after the map, and the share of each era's facilities by HOLC class.
 
@@ -467,14 +471,14 @@ districts by class, covenants, composition and firms before/after the map, and t
 D-minus-C gap census by census from 1900 (reconstructed districts area-weighted into the fixed HOLC polygons; no harmonisation needed)
 to 2020 (2010 tracts), both for all C vs all D areas and within a boundary band (district centroids within 400 m, tract centroids within
 800 m, of both a C and a D area), with population-weighted HC1 standard errors (`holc_boundary.csv`, `holc_gaps.csv`); and hazardous
-firms per km² of each grade in six periods from 1891 to 1992 (the site counts below take a site as present from its first to its last listing; the ratios count listings) (`holc_industry_periods.csv`). At the C–D boundaries the Black-share gap
-was nil in 1900–1920, 4 points by 1930 and 6 by 1940 — before the map — then 10–18 points in 1950–1970 before converging after 1980;
+firms per km² of each grade in six periods from 1891 to 1992 (from 1965 a site is counted in a period only when a hazardous-sector listing falls in it; the ratios count listings) (`holc_industry_periods.csv`). At the C–D boundaries the Black-share gap
+was nil in 1900–1920, 5 points by 1930 and 6 by 1940 — before the map — then 10–18 points in 1950–1970 before converging after 1980;
 the Hispanic gap opens only in 1940 and after. Hazardous firms per km² per directory edition in D areas against C areas
 (`holc_industry_periods.csv`): 11.0× in 1906–20 (but on 15 firms in D against 2 in C), 5.8× in 1921–37 (14 against 5 firms) and 3.8×
-in 1938–56 (28 against 12), then 14.1× in 1965–80 (305 against 46) and 19.4× in 1981–92 (274 against 36); the pre-1938 ratios rest on a
-handful of street-level listings, and the fall from 1906–20 to 1921–37 came before the map. Reading: the appraisers ratified a divergence already under way; the step from 3.8× to 14.1× between
+in 1938–56 (28 against 12), then 14.3× in 1965–80 (273 against 40) and 19.1× in 1981–92 (213 against 26); the pre-1938 ratios rest on a
+handful of street-level listings, and the fall from 1906–20 to 1921–37 came before the map. Reading: the appraisers ratified a divergence already under way; the step from 3.8× to 14.3× between
 1938–56 and 1965–80 is a change of source (business directory to manufacturers' directory), not a measured acceleration, and within
-the manufacturers' directory the ratio rose from 14.1× to 19.4×. Railways and the 1925 zoning
+the manufacturers' directory the ratio rose from 14.3× to 19.1×. Railways and the 1925 zoning
 ordinance are not controlled, and Fishback, Rose, Snowden & Storrs (2024) show that FHA practice, not the HOLC map, governed lending,
 so what followed 1938 cannot be attributed to the map alone. Two controls address this: the distance of each unit to the
 nearest rail line (TIGER rails; `gap_rail`), and the share of each unit zoned industrial under Denver's first zoning ordinance
@@ -685,7 +689,7 @@ again → `landuse_1937_1997` → `highways_denver` → `site_fate` → `archiva
 its parcel uses, and before mortality_redevelopment and archival_followup, which read its parcel years); then the health models
 (`R/prepare_health_inputs.R` → `R/build_exposures.R` → `R/health_models.R` → `R/mortality_bg.R` → `pipeline/health/write_health_tables.py`),
 `python3 pipeline/address_only_name_check.py`, `python3 paper/make_tables.py`, `python3 paper/si/make_si.py` and the app manifest. Network
-downloads (`R/fetch_*.R`) are not included; `R/benchmarks.R` is, and uses its cached downloads. The last full rerun was on 21 December 2026. The Supplementary Information Word file is built by `node paper/si/build_si.js` (Node.js; the version is in `paper/si/package.json`; `npm install --prefix paper/si` installs the `docx` package listed in `paper/si/package.json`); `rerun_results.sh` runs it when both are present and says so when they are not. Both shell scripts set a UTF-8 locale, which the scripts need for the dashes and accents in the source files. `tests/run_tests.sh` then
+downloads (`R/fetch_*.R`) are not included; `R/benchmarks.R` is, and uses its cached downloads. The last full rerun was on 22 December 2026. The Supplementary Information Word file is built by `node paper/si/build_si.js` (Node.js; the version is in `paper/si/package.json`; `npm install --prefix paper/si` installs the `docx` package listed in `paper/si/package.json`); `rerun_results.sh` runs it when both are present and says so when they are not. Both shell scripts set a UTF-8 locale, which the scripts need for the dashes and accents in the source files. `tests/run_tests.sh` then
 checks everything against the text.
 The 1944 and 1955 zone-map classifiers (`pipeline/zoning/classify_zoning_1944.py`, `classify_zoning_1955.py`), the 1929 cell
 classification (`data/raw/zoning_1929/zone_cells_1929.csv`, made by a texture classifier kept with the licensed scan; see `R/zoning_1925.R`) and
@@ -694,7 +698,7 @@ only when those change; their outputs are committed.
 
 In R: `Rscript R/run_all.R` reruns geocoding, site building and inventory matching, exposures and the health models from the
 Python hand-off files (see `R/README.md`; comparisons in `data/results/r_vs_python.md`: identical sites and statuses, geocodes identical
-to 0.0 m on all 45,845 address keys (rerun on the 22 complete editions, 21 December 2026); model coefficients equal to 1e-6 when that comparison was last run on all 25 editions).
+to 0.0 m on all 44,224 address keys (rerun on the 22 complete editions, 22 December 2026); model coefficients equal to 1e-6 when that comparison was last run on all 25 editions).
 
 The census chain (NHGIS/IPUMS keys in `~/.Renviron`) runs in this order, because each step reads the previous one's output:
 `Rscript R/fetch_census.R` (NHGIS extracts, tract panel 1940-2020) → `Rscript R/fetch_ipums_fullcount.R` and `Rscript R/grf_eds.R 1900 1910 1920 1930 1940`
@@ -744,8 +748,8 @@ The manufacturers' directory starts in 1961, but Colorado's smelters, foundries,
 4. **Links firms** across editions (fuzzy names within a town) and to the 1961–2002 directory, by name in the same city or by a street
    address within 40 m of a later hazardous site.
 
-Result: 5,977 hazardous-trade listings → 3,689 firm-locations; 584 at a street address; 307 link to the 1961–2002 directory,
-giving 180 later sites (of the 22 complete editions) a documented pre-1960 hazardous precursor. The street-level layer is the weakest
+Result: 5,977 hazardous-trade listings → 3,689 firm-locations; 584 at a street address; 309 link to the 1961–2002 directory,
+giving 181 later sites (of the 22 complete editions) a documented pre-1960 hazardous precursor. The street-level layer is the weakest
 part of the pre-1960 data: the 1900+ volumes' text layers interleave two columns, so an entry often runs into its neighbour's, and a
 random check of 60 of the then 370 Denver street-level hazardous-trade placements (3 November 2026, seed 20261103; `data/historical/placement_check_2026-11-03.csv`) found 29 correct, 11 with a neighbouring listing's address or a garbled one, 11 whose firm is a neighbour's or not a works (sales branches, dealers), 2 from another town's section and 7 doubtful (all 1950, where the trade codes cover dealers as well as works): 24 of 60 clearly wrong (40%, 95% interval 29–53%), 13 of 60 (22%) if only location errors count (a wrong address or another town's section). Every listing the parser extracted was then read by hand against its page, in three reviews applied in that order by `pipeline/historical/geocode_hist.py`. (1) Every street-level placement (667 listings, 465 in Denver; `data/historical/street_review.csv`): 122 dropped as not works, 88 addresses and 58 names corrected, 20 moved to another town, and 41 doubtful kept with `review = doubtful`. (2) Every town-level listing (`data/historical/town_review.csv`, 6,908 listings, applied in `geocode_hist.py` after the street review): 2,320 dropped as not works (offices, dealers, mines, advertisements, neighbours' trades), 1,286 moved to another town, 85 given another hazardous sector, and 163 kept with `review = doubtful`; coal mines and dealers under the 1950 codes, and gas-company offices, advertisements and post-1930 distributors, had already been removed by rule in `run_hist.py` (manufactured gas 550 → 89 listings). (3) Every entry extracted without a town (`data/historical/notown_review.csv`, 2,860 entries, 13 November 2026): 1,371 kept, 62 kept with another hazardous sector and 61 kept as doubtful, each with the town and address read off the page (1,494 kept, 935 of them with a street), and 1,366 dropped as not works. Rows that a correction turned into copies of another listing of the same edition are collapsed. Two independent readers checked the reviews: before the town review a random sample of 120 town-level listings (`data/historical/town_level_check_2026-11-03.csv`) found 53% wrong, and after it, of the 82 sampled listings the review kept, the reader judged 8 differently (9.8%, 95% interval 5.0–18.1%); of a random sample of 120 no-town entries (`data/historical/notown_check_2026-11-13.csv`) the second reader kept all 53 that the review kept, 49 of them in the same town, and dropped none the review kept (the 18 the reader kept and the review dropped are repeated advertisements of firms that have a listing in the edition). Every one of the 10,387 extracted entries is accounted for (`tests/stages/test_stage_C_pre1960.py`): 5,977 published; 83 + 2,320 + 1,366 dropped as not works by the three reviews; 4 + 214 + 258 collapsed as copies; and 104 listings reviewed to vanished camps that cannot be placed. Towns whose name belongs to two places (Alpine, Gold Hill, Independence, Colorado City…) are placed at the right one by `data/historical/town_homonyms.csv`, for the years the entry can mean it, or left unplaced where that place has no point, never at the namesake; and the same printed name in the same town is one firm-location in every edition (`link_hist.py`; the previous run had split 116 names into 388 firm-locations). The radium-cure spas and baths (Placerville Radium Springs; the Hot Springs Hotel & Radium Cave Baths at Idaho Springs), first dropped as not works, are kept on purpose and flagged `RADIUMCURE` in the review notes (5 town-review and 3 no-town-review rows; 7 published listings), because they belong to the radium history below although they are not works. The remaining street layer (380 Denver hazardous-sector firm-locations, 35 of them doubtful) is hand-verified, not estimated. Two limits remain. The 104 unplaced listings (77 that had a town and 27 from the no-town review, in 52 towns, 26 of them from 1900 on) are in vanished camps (Parrot City, Robinson, Mosquito, Dora, Orodelfan…) for which the USGS gazetteer, even its 2021 archive, has no coordinates (`R/fetch_gnis_historical.R` adds what it has; older names of places that survive, such as Animas City and Oro City, are mapped by hand in `data/historical/town_aliases.csv`), so they are left out of the map and the counts. And the reviews checked what the parser extracted, not what it missed: the reviewers again saw classified headings whose firms had not been extracted, so works printed on the pages but never extracted are absent and the layer undercounts. The whole chain (`run_hist.py` → `geocode_hist.py` → `link_hist.py` → `app_hist.py`)
 must be rerun from `run_hist.py` after any parser change: the 31 October run reused a parse from 18 October, which is why its

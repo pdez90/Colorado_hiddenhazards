@@ -123,6 +123,9 @@ P(f"The Directory of Colorado Manufacturers (Business Research Division, Univers
   f"Denver's street grid numbers north and south from Ellsworth Avenue and east and west from Broadway. In an earlier build, 34 Denver listings, 25 of them in the 1965 edition, had been placed by the geocoder's direction-loose pass on the unprefixed north-Denver street of a south-Denver address; "
   f"the geocoder now never places a prefixed address on the unprefixed street across those baselines, and a final check, which sets to unlocated any Denver listing whose point lies on the wrong side of the baseline for the direction in its own address, finds none. "
   f"Table S1 compares each edition with County Business Patterns.")
+# Typed: the shares found and the check of 150 firms (README, "Known shortfall").
+P("Three of the complete editions are short of firms, because the text recognition missed part of what their scans print. Of the hazardous-sector establishments listed in both the edition before and the edition after, 71% are found in 1985, 65% in 1988 and 77% in 1992, against 80–98% in the other editions (77% in 1967). "
+  "Some of the gap is a firm listed under a name that was not linked: a check of 150 such firms put the listings truly missing at about 24% in 1985 and 1988 and 13% in 1992. A firm missed in one of these years is still in the inventory if any other edition lists it, but the counts of the three years are too low, and some first and last years of listing are off. The missing listings were not transcribed. This is a limitation of the inventory.")
 cb = pd.read_csv(R + 'benchmarks/cbp_vs_directory_state.csv').dropna(subset=['dir_haz'])
 rows = [["Year", "Edition", "CBP manufacturing", "Directory manufacturers", "Ratio", "CBP hazardous sectors", "Directory hazardous", "Ratio"]]
 for _, r in cb.iterrows():
@@ -171,7 +174,7 @@ t = rep(t, "clipped to the city.", "clipped to the city. Only the districts of D
 t = rep(t, "Districts with fewer than three geocoded households were merged with their neighbours. 73% of the 1900 population is placed at street level.",
         f"Stray geocodes — farther from the district's person-weighted median centre than the larger of 400 m and 2.5 times the median distance, or with fewer than 30% of their ten nearest neighbours in the same district — are dropped before the tessellation, and districts with fewer than three geocoded households were merged with their neighbours. {geo1900}% of the 1900 addresses are geocoded at street level, and the addresses kept after stray geocodes are dropped hold 60% of the 1900 population (73% in 1940).")
 P(t)
-# Fixed grid: denver_eds/ed_dissimilarity_fixed_grid.csv (53 and 310 cells).
+# Fixed grid: denver_eds/ed_dissimilarity_fixed_grid.csv (53 and 313 cells).
 fg = pd.read_csv(R + 'denver_eds/ed_dissimilarity_fixed_grid.csv'); gx = fg.drop_duplicates('extent').set_index('extent').cells
 chk(len(gx) == 2 and fg.groupby('extent').cells.nunique().eq(1).all() and fg[fg.cells == gx.min()].census.nunique() == 6 and fg[fg.cells == gx.max()].census.min() == 1900, 'grid cells')
 cells_all, cells_1900 = int(gx['area mapped in all six censuses (1880 city)']), int(gx['area mapped in 1900-1940 (1900 city)'])
@@ -398,10 +401,20 @@ def crossings(w, b, p):                                               # estimate
     x = w.pivot(index=['outcome', 'census'], columns='run', values=[b, p]); s0, s1 = x[p]['published'] < .05, x[p]['sensitivity'] < .05
     return x[(s0 != s1) | ((np.sign(x[b]['published']) != np.sign(x[b]['sensitivity'])) & (s0 | s1))].index.tolist()
 c1, c2, c3 = crossings(ws, 'b_per_log_m', 'p'), crossings(ws, 'b_cbd_ctrl', 'p_cbd_ctrl'), crossings(wd, 'b', 'p')
-chk(not [x for x in c1 + c2 + c3 if x[1] == 2000] and not c3, f'window sensitivity: 2000 and the density models keep every conclusion {(c1, c2, c3)}')
-lost = lambda c: listing([f"{nw[o]} in {y}" for o, y in sorted(c, key=lambda z: (list(nw).index(z[0]), z[1]))])
-chk(all(ws[(ws.outcome == o) & (ws.census == y) & (ws.run == 'published')].p.iloc[0] < .05 for o, y in c1) and all(ws[(ws.outcome == o) & (ws.census == y) & (ws.run == 'published')].p_cbd_ctrl.iloc[0] < .05 for o, y in c2), 'every crossing is a loss of significance')
-P(f"With the later editions for 2000 no estimate changes side of p = 0.05. With the full inventory for 2010 and 2020 no significant estimate changes sign, but these are no longer significant: {lost(c1)} without the downtown control, and {lost(c2)} with it. All density associations in Table S14 stay on the same side of p = 0.05. The coefficients of Table S14 are per log unit of a density that is itself higher when more editions are counted, so their size should not be compared across windows.")
+chk(not c3, f'window sensitivity: the density models keep every conclusion {c3}')
+def split(c, col):                                          # estimates that lose and that gain significance with the later editions
+    x = ws.set_index(['outcome', 'census', 'run'])[col]
+    return [k for k in c if x[(*k, 'published')] < .05], [k for k in c if x[(*k, 'published')] >= .05]
+def signs_kept(w, b, p):
+    x = w.pivot(index=['outcome', 'census'], columns='run', values=[b, p]); sig = (x[p]['published'] < .05) | (x[p]['sensitivity'] < .05)
+    return bool((np.sign(x[b]['published']) == np.sign(x[b]['sensitivity']))[sig].all())
+chk(signs_kept(ws, 'b_per_log_m', 'p') and signs_kept(ws, 'b_cbd_ctrl', 'p_cbd_ctrl') and signs_kept(wd, 'b', 'p'), 'no significant estimate changes sign with the window')
+order = lambda c: sorted(c, key=lambda z: (list(nw).index(z[0]), z[1]))
+named = lambda c: listing([f"{nw[o]} in {y}" for o, y in order(c)]) if c else 'none'
+(l1, g1), (l2, g2) = split(c1, 'p'), split(c2, 'p_cbd_ctrl')
+P(f"With the later editions no significant estimate changes sign, but several change side of p = 0.05. Without the downtown control, these are no longer significant: {named(l1)}; and these become significant: {named(g1)}. "
+  f"With the downtown control, these are no longer significant: {named(l2)}; and these become significant: {named(g2)}. "
+  "The gradients in distance to the nearest site therefore depend on the window for these outcomes. All density associations in Table S14 stay on the same side of p = 0.05. The coefficients of Table S14 are per log unit of a density that is itself higher when more editions are counted, so their size should not be compared across windows.")
 s3 = pd.read_csv(R + 'sanborn_1903/persist.csv').set_index('what'); b3 = pd.read_csv(R + 'sanborn_1903/blocks.csv')
 hz, nh = "Blocks with a hazardous trade", "Blocks without a hazardous trade"; near = b3.later_hidden_150 | b3.later_known_150; hb = b3.n_hazardous > 0
 for k, m_ in ((hz, hb), (nh, ~hb)): chk(int(m_.sum()) == s3.n[k] and abs(100 * near[m_].mean() - s3.pct_with_1965_92_site_150m[k]) < 0.051, 'persistence of the 1903 blocks: ' + k)

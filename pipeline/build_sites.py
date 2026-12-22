@@ -24,6 +24,15 @@ def loose_key(street_n):
     num,core,pre,suf=parse_addr(str(street_n or ''))
     return f"{num} {core}" if num is not None and core else ''
 
+def addr_type(street_n):
+    """Street type of a normalised address ('230 YUMA ST STE 4' -> 'ST'), '' when none is printed."""
+    return parse_addr(str(street_n or ''))[3] or ''
+def same_address_far(site_street,reg_street,names,reg_name):
+    """Beyond 250 m a record with the site's number, direction, street name and ZIP is the same address, one of the two points being
+    misplaced, when nothing contradicts it: both print the same street type, or the firm's name matches. ('230 DOVER' could be Dover Dr or
+    Dover Rd: without a printed type or a name in common the record is not taken.) 22 Dec 2026. Same rule in R/build_sites.R."""
+    a,b=addr_type(site_street),addr_type(reg_street)
+    return bool(a and a==b) or (not (a and b and a!=b) and any(name_match(reg_name,n) for n in names))
 def norm_street(s):
     from consolidate import norm_street as _ns   # consolidate -> sic_predict loads work/inv/sic_clf.pkl at import; keep it out of import time
     return _ns(s)
@@ -80,7 +89,13 @@ def agg_site(g):
     ext_secs=sorted({s for x in g.ext_sectors.dropna() for s in str(x).split('; ') if s})
     firms=g.sort_values('year').drop_duplicates('estab_id')
     hz=h.sort_values('year').drop_duplicates('estab_id')
-    best=g.sort_values(['geo_level','year']).iloc[0]
+    # a listing moved to its twin's point (geo_twin) prints a misread street number: its address is used only when there is no other
+    tw=g.geo_twin.astype(bool) if 'geo_twin' in g else pd.Series(False,index=g.index)
+    best=g.assign(_tw=tw).sort_values(['_tw','geo_level','year'],kind='stable').iloc[0]
+    # every address the site is matched on: its published address and each address printed for its hazardous firms (22 Dec 2026)
+    ha=(h if len(h) else g); ha=ha[~tw.loc[ha.index]]
+    addrs=sorted({(str(a or ''),str(z or ''),str(c or '')) for a,z,c in zip(ha.street_n.fillna(''),ha.zip5.fillna(''),ha.city_g.fillna('')) if a}
+                 -{(str(best.street_n or ''),str(best.zip5 or ''),str(best.city_g or ''))})
     la,lo=g.lat.mean(),g.lon.mean()
     spread=spread_m(g.lat,g.lon) if len(g) else 0.0
     return pd.Series(dict(
@@ -96,6 +111,7 @@ def agg_site(g):
         all_firms=' | '.join(f"{r['name']} ({r['year']})" for _,r in firms.iterrows())[:900],
         earliest_est=pd.to_numeric(g.est,errors='coerce').min(),
         max_size=g['size'].dropna().astype(str).max() if g['size'].notna().any() else '',
+        addresses=[(str(best.street_n or ''),str(best.zip5 or ''),str(best.city_g or ''))]+addrs,
         # names for the inventory name match: the hazardous firms' names only (a retailer or office that later shared the address
         # must not make the site 'known' through its own RCRA notification); a site without a hazardous firm keeps all names.
         # Fixed order (a set sliced to 12 varied between runs)
@@ -115,6 +131,9 @@ def name_match(a,b):
     if not a or not b: return False
     if fuzz.token_sort_ratio(a,b)>=88: return True
     return fuzz.token_set_ratio(a,b)>=88 and len(set(a.split())&set(b.split()))>=2
+def whole_name_match(a,b):
+    """The stricter half of name_match (b): the whole names agree. Used where no location supports the name (22 Dec 2026)."""
+    return bool(a) and bool(b) and fuzz.token_sort_ratio(a,b)>=88
 RULES={'cleanup':75,'tri':100,'rcra_handler':40,'other_epa':40,'solid_waste':75}
 BASIS=['same entity (name or address)','inside a cleanup boundary','nearby record only','none']
 def match_basis(b): return BASIS[0] if 'entity' in b else BASIS[1] if 'boundary' in b else BASIS[2] if 'prox' in b else BASIS[3]
@@ -126,7 +145,8 @@ def radar_status(M):
 
 def match_inventory(sites,reg,review_path='data/raw/known_match_review.csv'):
     """One row per site: per-tier hits, nearest record, and match_basis. sites: lat, lon, spread_m, address (normalised street), zip,
-    city, names_n (list of normalised firm names). reg: name, source, tier, lat, lon, address, zip, city, optional geom_wkt."""
+    city, names_n (list of normalised firm names), optional addresses (list of (street, zip, city): every address the site is matched on;
+    without it, the one published address). reg: name, source, tier, lat, lon, address, zip, city, optional geom_wkt."""
     from shapely import wkt as _w
     from shapely.geometry import Point
     from shapely.strtree import STRtree
@@ -171,25 +191,32 @@ def match_inventory(sites,reg,review_path='data/raw/known_match_review.csv'):
         ii,dd=ind[k],dist[k]*6371000.0
         names=[nn(x) for x in s.names_n] if isinstance(s.names_n,list) else []
         rec={}
-        ak=addr_key(s.address)
-        am=list(addr_ix.get((ak, s.zip),[])) if s.zip else []
-        if not am:   # blank ZIP: match on street + city
-            am=list(addr_city_ix.get((ak, str(s.city or '').upper().strip()),[]))
-        # either way, only a record within 250 m (or without a point): the key drops the street type, so '230 DOVER DR' and '230 DOVER RD'
-        # share it, and an undirected Denver address ('450 KALAMATH') would otherwise claim a record on the other half of the grid
-        am=[j for j in am if pd.isna(reg.lat.iat[j]) or hav(s.lat,s.lon,reg.lat.iat[j],reg.lon.iat[j])<=250]
-        lk=loose_key(s.address)
-        if lk: am+= [j for j in loose_ix.get(lk,[]) if j not in am and pd.notna(reg.lat.iat[j]) and hav(s.lat,s.lon,reg.lat.iat[j],reg.lon.iat[j])<=250]
-        # author-reviewed matches (data/raw/known_match_review.csv): the same firm at the same address whose inventory point lies beyond
-        # 250 m of ours, or whose name or address is spelled too differently for the rules; found by a search out to 400 m, 18 Nov 2026
-        am+= [j for j in reviewed.get((ak, str(s.city or '').upper().strip()),[]) if j not in am]
+        A=s['addresses'] if isinstance(s.get('addresses'),list) else [(s.address,s.zip,s.city)]
+        am=[]
+        for ad,az,ac in A:
+            ak=addr_key(ad); ac=str(ac or '').upper().strip(); az=str(az or '')
+            hit=list(addr_ix.get((ak,az),[])) if az else []
+            byzip=bool(hit)
+            if not hit:   # blank ZIP: match on street + city
+                hit=list(addr_city_ix.get((ak,ac),[]))
+            # within 250 m (or without a point) the key is enough. It drops the street type, so '230 DOVER DR' and '230 DOVER RD' share it,
+            # and an undirected Denver address ('450 KALAMATH') would otherwise claim a record on the other half of the grid: further away
+            # the ZIP must agree and the street type or the firm's name must confirm it (same_address_far)
+            am+=[j for j in hit if j not in am and (pd.isna(reg.lat.iat[j]) or hav(s.lat,s.lon,reg.lat.iat[j],reg.lon.iat[j])<=250
+                 or (byzip and same_address_far(ad,reg.street_n.iat[j],names,reg.nn.iat[j])))]
+            lk=loose_key(ad)
+            if lk: am+= [j for j in loose_ix.get(lk,[]) if j not in am and pd.notna(reg.lat.iat[j]) and hav(s.lat,s.lon,reg.lat.iat[j],reg.lon.iat[j])<=250]
+            # author-reviewed matches (data/raw/known_match_review.csv): the same firm at the same address whose inventory point lies beyond
+            # 250 m of ours, or whose name or address is spelled too differently for the rules; found by a search out to 400 m, 18 Nov 2026
+            am+= [j for j in reviewed.get((ak,ac),[]) if j not in am]
         am_t=collections.defaultdict(list)
         for j in am: am_t[reg.iloc[j]['tier']].append(f"{reg.iloc[j]['name']} [{reg.iloc[j]['source'].replace('EPA_','').replace('CDPHE_','CDPHE ')}]")
         npm=set()
         if names:
             for loc in list(nopt_zip.get(s.zip,[]) if s.zip else [])+(list(nopt_city.get(str(s.city or '').upper().strip(),[])) if str(s.city or '').strip() else []):
                 j=_np_pos[loc]
-                if j not in am and any(name_match(reg.nn.iat[j],n) for n in names): npm.add(j)
+                # nothing but the name ties such a record to the site, so the whole names must agree: 'CUSTOM CHROME' is not 'ROCKY MTN CUSTOM CHROME'
+                if j not in am and any(whole_name_match(reg.nn.iat[j],n) for n in names): npm.add(j)
         np_t=collections.defaultdict(list)
         for j in sorted(npm): np_t[reg.iloc[j]['tier']].append(f"{reg.iloc[j]['name']} [{reg.iloc[j]['source'].replace('EPA_','').replace('CDPHE_','CDPHE ')}]")
         inpoly=[]; nearpoly=[]   # (label, distance m) for boundaries within NEAR_BOUNDARY_M but not containing the point
@@ -296,7 +323,7 @@ def main():
     sites=df[df.site_id.notna()].groupby('site_id').apply(agg_site).reset_index()
     reg=pd.read_pickle('work/inv/reg.pkl')
     M=match_inventory(sites,reg)
-    sites=pd.concat([sites.reset_index(drop=True),M.reset_index(drop=True)],axis=1)
+    sites=pd.concat([sites.drop(columns='addresses').reset_index(drop=True),M.reset_index(drop=True)],axis=1)
     df.to_pickle('work/inv/records_final.pkl'); sites.to_pickle('work/inv/sites.pkl')
     H=sites[sites.fe_hazard]
     print('located records',df.located.sum(),'of',len(df)); print('sites',len(sites),'F&E hazardous sites',len(H),'extended-only',int((sites.ext_hazard&~sites.fe_hazard).sum()))

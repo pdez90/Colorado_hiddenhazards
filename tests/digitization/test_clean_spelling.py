@@ -40,3 +40,11 @@ def test_a_different_word_is_not_a_misreading():
 def test_street_directions_are_not_voted():
     got = clean_group(['3516 W TEJON', '3516 N TEJON', '3516 N TEJON', '3516 N TEJCN'], digits_must_match=True)
     assert got == ['3516 W TEJON', '3516 N TEJON', '3516 N TEJON', '3516 N TEJON']
+
+def test_respelled_street_rebuilds_the_address_key():
+    """22 Dec 2026: '5400 MCNRCE' was published as '5400 MONROE' but still geocoded under the misread street."""
+    import pandas as pd
+    from clean_spelling import rebuild_keys
+    d = pd.DataFrame(dict(street=['5400 Monroe Street', '12 OAK AV 0202'], street_n=['5400 MCNRCE', 'x'], zip=['', ''], zip5=['', ''], city_g=['DENVER'] * 2, geo_key=['5400 MCNRCE|DENVER|', 'x'], addr_kind='street'))
+    rebuild_keys(d, [0, 1], {'80202': 'DENVER'})
+    assert list(d.geo_key) == ['5400 MONROE ST|DENVER|', '12 OAK AVE|DENVER|80202']

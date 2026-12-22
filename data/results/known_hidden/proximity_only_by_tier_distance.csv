@@ -1,22 +1,22 @@
 tier,band,N,pct_of_proximity_only
-cleanup,0-10 m,21,1.7
-cleanup,10-25 m,50,4.1
-cleanup,25-40 m,36,3
-cleanup,40-75 m,42,3.4
-cleanup,over 75 m,9,0.7
-other_epa,0-10 m,28,2.3
-other_epa,10-25 m,225,18.5
-other_epa,25-40 m,156,12.8
-other_epa,40-75 m,34,2.8
-rcra_handler,0-10 m,42,3.4
-rcra_handler,10-25 m,277,22.7
-rcra_handler,25-40 m,180,14.8
-rcra_handler,40-75 m,32,2.6
-rcra_handler,over 75 m,2,0.2
-solid_waste,25-40 m,3,0.2
+cleanup,0-10 m,17,1.6
+cleanup,10-25 m,47,4.3
+cleanup,25-40 m,35,3.2
+cleanup,40-75 m,40,3.7
+cleanup,over 75 m,9,0.8
+other_epa,0-10 m,23,2.1
+other_epa,10-25 m,210,19.2
+other_epa,25-40 m,141,12.9
+other_epa,40-75 m,30,2.7
+rcra_handler,0-10 m,33,3
+rcra_handler,10-25 m,241,22
+rcra_handler,25-40 m,160,14.6
+rcra_handler,40-75 m,25,2.3
+rcra_handler,over 75 m,1,0.1
+solid_waste,25-40 m,3,0.3
 solid_waste,40-75 m,7,0.6
 solid_waste,over 75 m,1,0.1
-tri,10-25 m,12,1
-tri,25-40 m,9,0.7
-tri,40-75 m,29,2.4
-tri,over 75 m,24,2
+tri,10-25 m,9,0.8
+tri,25-40 m,9,0.8
+tri,40-75 m,27,2.5
+tri,over 75 m,25,2.3

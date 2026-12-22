@@ -17662,15 +17662,28 @@ year,vol,page,name,street,verdict,name_fix,street_fix,city_fix,sic_printed,hazar
 1986,DCM_1986,37,"THE TIMKEN CO, ROCK SIT DIV",333 FILLMORE,fix,"THE TIMKEN CO, ROCK BIT DIV",333 E FILLMORE,,3532,yes,"THE TIMKEN CO, ROCK BIT DIV 333 E FILLMORE; rock drilling tools"
 1986,DCM_1986,37,TITUS WELDING INC,285 DELTA OR,fix,,2844 DELTA DR,,3462;3441;3446;3599,yes,TITUS WELDING INC 2844 DELTA DR; printed 3462;3441;3446;3599
 1986,DCM_1986,37,TRANSIT MIX CONCRETE CO,44 COSTILLA 80903 444 E COSTILLA COLO SPGS CO,fix,,444 E COSTILLA,,3273;3449;3281,yes,TRANSIT MIX CONCRETE CO 444 E COSTILLA; 3449 fabr. hollow metal frames
-1986,DCM_1986,38,A715 nonTEREY 20 195,,fix,U.S. MAP CORPORATION,1715 MONTEREY RD 198,,2741,no,Junk name is address '1715 MONTEREY RD 198' of U.S. MAP CORPORATION; only 2741 RECREATION MAPS printed (3850;3333 not in entry)
-1986,DCM_1986,38,SSERICAN ENGR,,fix,AMERICAN ENGRAVING,4885 MONACO BLVD,,2753,no,"SSERICAN ENGR = AMERICAN ENGRAVING 4885 MONACO BLVD (Commerce City list, spread across p38/p39 tiles); only 2753 engraved stationery; row codes came from other entries"
-1986,DCM_1986,38,WOODFORD MFG. co,2121 WAYNOKA RO,ok,,,,3432;3448,yes,WOODFORD MFG. CO 2121 WAYNOKA RD
-1986,DCM_1986,38,DELL BEARD,3920 N WEBER,fix,X L INDUSTRIES,,,2542;3496;3499,yes,Row name 'DELL BEARD' wrong; 3920 N WEBER and codes 2542;3496;3499 are X L INDUSTRIES
-1986,DCM_1986,38,RELIABLE SLING co,8120 ROSEMARY ST,ok,,,,3496,yes,RELIABLE SLING CO 8120 ROSEMARY ST under COLUMBINE VALLEY heading; wire products
-1986,DCM_1986,39,ETAL PRODUCTS CO,ie,fix,ARROW SHEET METAL PRODUCTS CO,2890 W 62ND AVE,,3444,yes,ARROW SHEET METAL PRODUCTS CO 2890 W 62ND AVE 80221; 3444 precision sheet metal work
-1986,DCM_1986,39,ACE 0022 289-5951,,fix,BEARD METAL INC,7050 E 54TH PLACE,,3444,yes,Junk 'ACE 0022 289-5951' = BEARD METAL INC 7050 E 54TH PLACE 80022 289-6951; 3444 fabricated sheet metal; city COLUMBINE wrong (left empty per 1986 rule)
-1986,DCM_1986,39,ZING,,fix,BOYLES GALVANIZING,4400E 61ST AVE,,3479,yes,ZING = BOYLES GALVANIZING 4400E 61ST AVE 80022; 3479 metal coating
-1986,DCM_1986,39,G + FABRICATION coRP,st,fix,C D M MACHINING + FABRICATION CORP,3570 VALENTIA ST,,3564;3559,yes,"C D M MACHINING + FABRICATION CORP 3570 VALENTIA ST; 3564 air filtration, 3559 cryogenic hardware"
+1986,DCM_1986,38,TRI-GON PRECISION INC,820 SAHWATCH,ok,,,,3599,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,TRIPLE 'S' ENGINEERING CORP,1042 ELKTON DR,ok,,,,3679;3825;2821,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,UNITOOL MACHINE CORP,55 MOUNT VIEW LN,ok,,,,3599;3544,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,VERTEC TOOL,670 ELKTON DR,ok,,,,3599,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,WEISS INDUSTRIES INC,908 GARNER ST,ok,,,,3469;3599,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,WESTERN FORGE CORP,4607 FORGE ROAD,ok,,,,3423,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,WESTERN MFG + DISTRIBUTING,3333 N EL PASO,ok,,,,3792;3442,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,WESTERN TOOL + DIE INCORP,1140 GARD. OF T GODS,ok,,,,3544,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,WESTONE LABS INC,320 S EL PASO,ok,,,,3079,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,WHITE AUTOMOTIVE CORP,4401 MARK DABLING,ok,,,,3714,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,WOODFORD MFG. CO,2121 WAYNOKA RD,ok,,,,3432;3448,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,X L INDUSTRIES,3920 N WEBER,ok,,,,2542;3496;3499,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,38,RELIABLE SLING CO,8120 ROSEMARY ST,ok,,,,3496,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,39,ALLIED MACHINE SHOP,6800 E 53RD PLACE,ok,,,,3599,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,39,ANDERSON INDUSTRIES INC,4540 EAST 60TH AVE,ok,,,,3272;3441,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,39,ARROW SHEET METAL PRODUCTS CO,2890 W 62ND AVE,ok,,,,3444,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,39,ASAMERA OIL INC,5800 BRIGHTON BLVD,ok,,,,2911,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,39,B + D BRAKE SUPPLY CO INC,5355 DAHLIA,ok,,,,3714,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,39,BEARD METAL INC,7050 E 54TH PLACE,ok,,,,3444,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,39,BERKELEY PUMP CO-PUMPTRON DIVISION,5301 QUEBEC,ok,,,,3561;3589,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,39,BOYLES GALVANIZING,4400 E 61ST AVE,ok,,,,3479,yes,transcribed from the page image (spread p020 had been cut through a column)
+1986,DCM_1986,39,C D M MACHINING + FABRICATION CORP,8570 VALENTIA ST,ok,,,,3564;3559,yes,transcribed from the page image (spread p020 had been cut through a column)
 1986,DCM_1986,39,CASE-COTTER INC,6625 & 49TH,fix,,6625 E 49TH,,3589,yes,CASE-COTTER INC 6625 E 49TH; water pollution control
 1986,DCM_1986,39,conoco INC,5801 SRISHTON BLVD,fix,CONOCO INC,5801 BRIGHTON BLVD,,2911,yes,"CONOCO INC 5801 BRIGHTON BLVD; gasoline, jet fuel"
 1986,DCM_1986,39,DAYTON SUPERIOR CORP,4975 PONTIAC,ok,,,,3449;3496,yes,DAYTON SUPERIOR CORP 4975 PONTIAC; printed 3449 (parsed 3459);3496
@@ -24191,3 +24204,405 @@ year,vol,page,name,street,verdict,name_fix,street_fix,city_fix,sic_printed,hazar
 2002,DCM_2002,88,‘SIMPLOT SOILBUILDERS,35427 US Hwy 385,ok,,,,325311,yes,SIMPLOT SOILBUILDERS (325311) 35427 US Hwy 385 80758
 2002,DCM_2002,88,AGRIINJECT,5500 US Hwy 34,ok,,,,333911,yes,AGRI-INJECT (333911) 5500 US Hwy 34 80759
 2002,DCM_2002,88,‘THE METAL SURGEON,37813 State Hwy 59,ok,,,,332710,yes,THE METAL SURGEON (332710) 37813 State Hwy 59 80759
+1990,DCM_1990_part1,20,EXABYTE CORPORATION,1745 38TH St,ok,,,,3577,yes,8mm cartridge tape subsystem
+1990,DCM_1990_part1,20,FEATHER INDUSTRIES INC,2300 Central Ave,ok,,,,3484,yes,22 + 99mm rifle + accessories
+1990,DCM_1990_part1,26,BESTOP INC,,fix,,2100 W MIDWAY BLVD,,3714,yes,"street was empty; printed 2100 W Midway Blvd, Broomfield 80038; 4 x 4 soft tops"
+1990,DCM_1990_part1,38,RAMTRON CORPORATION,1873 Austin Bluffs Pkwy,ok,,,,3714,yes,"3714 (foreign) FRAM products, as printed"
+1990,DCM_1990_part2,9,COLORADO COMPOSITE CO,500 S Eaton St,ok,,,,3296;3299;3714,yes,"3714 1935 chevy sedan delv body, tank, tub"
+1990,DCM_1990_part2,17,"HOOVER UNIVERSAL INC, BEVERAGE",4990 Ironton St,ok,,,,3089,yes,plastic + pet bottles
+1990,DCM_1990_part2,25,PAUL'S CUSTOM GRINDING SERVICE,3601 Brighton Bivd,ok,,,,3519,yes,diesel + gas eng bldg + machining
+1990,DCM_1990_part3,20,C JHALVERSON'S,10230 West 26th Ste 2,fix,C J HALVERSON'S,,,3429;3161,yes,"name spacing; 43 inch circle mat cutter, oval attache cases"
+1990,DCM_1990_part3,33,POOLE CHEM CO OF COLORADO,,ok,,,,2819,yes,"prints only a mailing address, not recorded; listing placed by its town"
+1992,DCM_1992_part1,8,AANIMARK INC.,,fix,ANIMARK INC,794 VENTURA ST,,2834,yes,"printed ANIMARK INC, 794 Ventura St, Aurora 80011; animal pregnancy + ovulation detectors"
+1992,DCM_1992_part1,10,MICROTECH MEDICAL SYSTEMS INC,40 Laredo St Unit,fix,,"401 LAREDO ST, UNIT I",,2835,yes,"printed 401 Laredo St, Unit I; antibiotic susceptibility test products"
+1992,DCM_1992_part1,11,STANLEY AVIATION CORP,250 Dallas,fix,,2501 DALLAS,,3721;3728;3724,yes,"printed 2501 Dallas, Aurora 80010; aircraft fittings, ground support equipment"
+1992,DCM_1992_part1,14,BINKS RESEARCH + DEVELOPMENT CORP,,fix,,1791 RANGE ST,,3561;3563;3599,yes,"street was empty; printed 1791 Range St, Boulder 80301; pumps + paint spraying equipment"
+1992,DCM_1992_part1,16,COLORADO ROLLER + WHEEL,5763 P Arapahoe,ok,,,,3499,yes,industrial metal + rubber rollers
+1992,DCM_1992_part1,18,EXABYTE CORPORATION,1745 38TH St,ok,,,,3577,yes,8mm cartridge tape subsystem
+1992,DCM_1992_part1,18,HARMONY DESIGN INC,,fix,,6317 ARAPAHOE,,3253;3496;3965,yes,"street was empty; printed 6317 Arapahoe, Boulder 80303; ceramic tiles, key chains, belt buckles"
+1992,DCM_1992_part1,19,E2TRICH TECHNOLOGY INTL INC,4700 Storing Dr,fix,HERTRICH TECHNOLOGY INTL INC,4700 STERLING DR,,3577;3699,yes,"printed HERTRICH TECHNOLOGY INTL INC, 4700 Sterling Dr; td50 tape drive tester"
+1992,DCM_1992_part1,21,NAPRO,4884 Sterling Dr,ok,,,,2833,yes,taxol-natural products (2833 printed twice)
+1992,DCM_1992_part1,24,TURTLE ISLAND HERBS INC,,fix,,SALINA STAR RT,,2833,yes,"street was empty; printed Salina Star Rt, Boulder 80302; herbal extracts, oils, salves"
+1992,DCM_1992_part1,26,BESTOP INC,2100 W Midway Bivd,ok,,,,3714,yes,4 x 4 soft tops + accessories
+1992,DCM_1992_part1,30,LAKEWOOD METAL STAMPING INC,,fix,,RR 1 1853-2445 DR,,3469,yes,"printed Rr 1 1853-2445 Dr, Cedaredge 81413; 2445 is part of the address, not a code; metal stamping"
+1992,DCM_1992_part1,32,BROWN DISC PRODUCTS,,fix,,1120 B ELKTON DR,,3572,yes,street was empty; printed 1120 B Elkton Dr 80907; flexible magnetic media
+1992,DCM_1992_part1,33,COLORADO SINTERED METALS INC,835 Emory Circle,ok,,,,3599,yes,powdered metal parts
+1992,DCM_1992_part1,33,CONDOR ENGINEERING INC,,fix,,2207 E ST VRAIN ST,,3089;3441;3451,yes,street was empty; printed 2207 E St Vrain St 80909; machined plastic + metal parts
+1992,DCM_1992_part1,36,KAST-MARBLE INC,115 E Mountview Lane,ok,,,,3089;3842,yes,marble vanities; second code reads 3842 whirlpool bath systems
+1992,DCM_1992_part1,36,LASER MAGNETIC STORAGE INT,,fix,,4425 ARROWS WEST DR,,3577,yes,street was empty; printed 4425 Arrows West Dr 80907; computer peripherals
+1992,DCM_1992_part1,38,JEFF ROWLAND DESIGN GROUP INC,2911 N Prospect,ok,,,,3651,no,"printed 3651 twice (audio power amplifiers, audio preamplifiers), not 3451; no hazardous code"
+1992,DCM_1992_part1,41,CARTS OF COLORADO INC,,fix,,5750 HOLLY ST,COMMERCE CITY,2599;3411,yes,"under COMMERCE CITY heading: 5750 Holly St, Commerce City 80022; food vending carts, food service pans + lids"
+1992,DCM_1992_part1,46,ADEZY ENTERPRISES INC,1554 W Alomeda Ave,fix,,1554 W ALAMEDA AVE,,3369;3499;3961;3965,yes,"printed 1554 W Alameda Ave; contract casting, novelties, buckles"
+1992,DCM_1992_part1,46,ALEX MANUFACTURING:,4256 Bat,fix,ALEX MANUFACTURING,4256 ELATI,,3599,yes,"printed 4256 Elati, Denver 80216; machine shop, prototypes"
+1992,DCM_1992_part2,2,AMERICAN MACHINE,1653 Centra St,fix,,1653 CENTRAL ST,,3469,yes,"printed 1653 Central St, Denver 80211; machined parts"
+1992,DCM_1992_part2,3,ARICRAFT SIGN + FRONT RANGE SIGN CO,17175 Acoma,fix,ARTCRAFT SIGN + FRONT RANGE SIGN CO,1717 S ACOMA,,3953;3993;3999;3479,yes,"printed ARTCRAFT, 1717 S Acoma; metal name plates, electrical signage, engraving"
+1992,DCM_1992_part2,3,ASARCH PRINTING,,fix,,2295 S DELAWARE,,2761;2759;3953,no,"printed 2295 S Delaware 80223; office supplies, commercial printing, rubber stamps; no hazardous code (ASARCO INC, 3339, is the next entry)"
+1992,DCM_1992_part2,9,DSM MANUFACTURING CO,,fix,,2065 S CHEROKEE ST,,3444;3599,yes,"street was empty; printed 2065 S Cherokee St 80223; precision sheet metal, machine shop"
+1992,DCM_1992_part2,13,G+K MACHINE CO,,fix,,4370 JASON,,3599,yes,"street was empty; printed 4370 Jason, Denver 80211; machine shop"
+1992,DCM_1992_part2,18,MA.ESTIC MANAGEMENT INC,,fix,MAJESTIC MANAGEMENT INC,1387 S INCA ST,,3315,yes,"printed MAJESTIC MANAGEMENT INC, 1387 S Inca St 80223; telecommunications data cables"
+1992,DCM_1992_part2,18,MAESTIC METALS INC,1400 E 66TH Ave,fix,MAJESTIC METALS INC,,,3444;3679,yes,printed MAJESTIC METALS INC; precision sheet metal fabrication
+1992,DCM_1992_part2,21,OPTIKEM INTERNATIONAL,2172 Jason,fix,,2172 S JASON,,2834,yes,printed 2172 S Jason; contact lens solutions + hand soap
+1992,DCM_1992_part2,23,RM! PLASTICS:,,fix,RMI PLASTICS,1051 W 46TH AVE,,2449;2599;3089;3944,yes,"printed RMI PLASTICS, 1051 W 46th Ave 80211; plastic sheet, plastic fabrication"
+1992,DCM_1992_part2,28,THE PERSONAL TOUCH,2163 S Sheridan Bivd,ok,,,,2796;3089,yes,"engraving, plastic engraved signs, plaques"
+1992,DCM_1992_part2,28,THERMO TECH INC,6701 Stapleton Dr North,ok,,,,3498,yes,only 3498 printed: exp joints flexible connectors
+1992,DCM_1992_part2,32,DURANGO MARKING EQUIPMENT,5091 8 Ave,fix,,509 E 8 AVE,,3953;2499;3499,yes,"printed 509 E 8 Ave; rubber stamps, engraved signs, trophies & awards"
+1992,DCM_1992_part2,33,OPTIMUM ART GLASS,36471 Wer 33 Rt2,fix,,36471 WCR 33 RT 2,,3211;3559;3961,yes,"printed 36471 Wcr 33 Rt 2; textured sheet glass, ceramic molds for bending glass"
+1992,DCM_1992_part2,36,FORUM ENGRAVING INC,1496 W Tufts Ave,ok,,,,2796;3479;3953,yes,"engraving, engraved nameplates, embossing dies"
+1992,DCM_1992_part2,36,GEIGER ENTERPRISES INC,2622 Zuni St,fix,,2622 S ZUNI ST,,3086;2441,yes,"printed 2622 S Zuni St; packaging & shipping supplies, wood crates"
+1992,DCM_1992_part2,38,MOUNTAIN STATES AUTOMATION INC,2740 Vallejo,fix,,2740 S VALLEJO,,3545;3599,yes,"printed 2740 S Vallejo; precision machining, special machines"
+1992,DCM_1992_part2,38,PELSUECO.,,fix,PELSUE CO,2500 S TEJON ST,,3585;2394;3842;3715,yes,"printed PELSUE CO, 2500 S Tejon St 80110; heaters & ventilators, mobile power trailers"
+1992,DCM_1992_part2,40,WALDEIN MANUFACTURING INC,3069 S Umatiia,fix,,3069 S UMATILLA,,3599,yes,printed 3069 S Umatilla; prototype machinery job shop
+1992,DCM_1992_part2,44,MOE SYSTEMS INC,2330 E Prospect St,ok,,,,3479,yes,"ion beam etching, deposition"
+1992,DCM_1992_part3,5,MID-AMERICA ENGINEERING + FAB,,fix,,7171 WELD CTY RD 13,,3089,yes,"street was empty; printed 7171 Weld Cty Rd 13, Frederick 80530; plastic tanks"
+1992,DCM_1992_part3,5,IRRIGATION SYS OF WEST COLO,2096 Hwy 6 & 50,fix,,2098 HWY 6 & 50,,3523;3272,yes,"printed 2098 Hwy 6 & 50; irrigation trash cleaner, collapsible irrigation pipe"
+1992,DCM_1992_part3,6,THE PRO SHOP,51241 Us Hwy 6 #7,ok,,,,3499;3089,yes,"trophies plaques engraving, plastic engraved signs"
+1992,DCM_1992_part3,9,DRIVE LINE SERVICECO,2460 E Main,fix,DRIVE LINE SERVICE CO,,,3714,yes,name spacing; drive shafts
+1992,DCM_1992_part3,13,PLASTIC ART PRODUCTS LID,1226 E 18TH St,fix,PLASTIC ART PRODUCTS LTD,,,3089;3544,yes,"printed LTD; thermoformed trays, pattern design & mold making"
+1992,DCM_1992_part3,17,WILDERNEST CORPORATION.,1255 Distel Dr,ok,,,,3799,yes,wildernest pickup campers
+1992,DCM_1992_part3,17,A+W ENTERPRISES INC,1440 W 3d Ave,ok,,,,3086,yes,vacuum formed plastic fabrication
+1992,DCM_1992_part3,19,UMITED PUBLICATION,,fix,LIMITED PUBLICATION,"10230 WEST 26TH, STE 2",,3429;2499,yes,"printed LIMITED PUBLICATION, 10230 West 26th, Ste 2, Lakewood 80215; mat cutter, picture frames"
+1992,DCM_1992_part3,20,HOLNAM INC,4629 Overland Troll,fix,,4629 N OVERLAND TRAIL,,2891,yes,"street printed ""4629 N Overland Trail""; ""2891 (region) 100% cement product"""
+1992,DCM_1992_part3,20,CUFF CARROLLS FORGE & TOOL,245 W Peny Park Ave,fix,CLIFF CARROLLS FORGE & TOOL,245 W PERRY PARK AVE,,3462;3423,yes,"printed ""CLIFF CARROLLS FORGE & TOOL"", 245 W Perry Park Ave; farrier anvil, hammers"
+1992,DCM_1992_part3,24,CENCORP,3037725933 FAX303-776-1883 Boulder County. PO Box 1532,fix,,1198 BOSTON AVE,,3542;3679,yes,"plant address ""1198 Boston Ave, Longmont 80501""; parsed street was phone/fax and PO Box; printed plant ZIP 80501"
+1992,DCM_1992_part3,24,CRYSTAL DESIGN & MFG.,,fix,,1131 DELAWARE #3,,3751,yes,"printed ""1131 Delaware #3, Longmont 80501""; 3751 chain ring guard, quick grip bar ends"
+1992,DCM_1992_part3,25,FOUO PRODUCTS,,fix,FOLIO PRODUCTS,1811 LEFTHAND CIR SUITE C,,3842;3088,yes,"printed ""FOLIO PRODUCTS"", 1811 Lefthand Cir Suite C, Longmont 80501; 3088 shower aide"
+1992,DCM_1992_part3,26,OWL TECHNICAL ASSOCIATES INC,1111 Delaware Ave,ok,,,,3569;3572;3829,yes,entry runs over to next column; 3572 optical document storage sys also printed
+1992,DCM_1992_part3,28,SUPERIOR METAL PRODUCTS INC,303 791-7550 FAX303-791-3172 Douglas County. Drawer C,fix,,8124 N CORA RD,LOUVIERS,3542;3724,yes,"printed under LOUVIERS heading: ""8124 N Cora Rd, Louviers 80131""; Drawer C, Sedalia 80135 is the mailing address; first code is 3542, not 3642"
+1992,DCM_1992_part3,30,ROCKY MIN MANUFACTURING.,1321 Milner Ave,fix,ROCKY MTN MANUFACTURING,,,2899;3199;3841,yes,"printed ""ROCKY MTN MANUFACTURING""; 2899 gelatin capsules"
+1992,DCM_1992_part3,30,HORIZON PRECISION TOOLING:,415 Main St,ok,,,,3089;3545,yes,"""3089 (county) plastic injection molds. 3545 general precision machining"""
+1992,DCM_1992_part3,31,PIKES PEAK JOURNAL,2711 719-685- newspaper SMISCHNYS JR Smrischny LEATHER Owner. 954 GIFT Manitou SHOP Ave,fix,,22 RUXTON AVE,,2711,no,"own entry: ""22 Ruxton Ave ... 2711 newspapers""; parsed street and codes came from the two entries below (Smischny's Leather, Stafford Bud)"
+1992,DCM_1992_part3,33,LAKEWOOD MANUFACTURING CO,,fix,,3000 SOUTH ROONEY,,3714;3463,yes,"printed ""3000 South Rooney, Morrison 80465""; 3714 roll bars, race car chassis; 3463 dynomotor"
+1992,DCM_1992_part3,35,S&W TROPHIES,223 Grand,ok,,,,3993;3499,yes,"""3993 plastic signage. 3499 (state) awards"""
+1992,DCM_1992_part3,35,COLORADO WIRE PRODUCTS,9432 Motsenbocker Rd,ok,,,,3496,yes,"""3496 (region) wire baskets rings + misc products"""
+1992,DCM_1992_part3,39,COZNCO ING,100 W Lead St,fix,COZINCO INC,,,2819,yes,"printed ""COZINCO INC""; entry runs over to next column, ""2819 (foreign) zinc sulfate monohydrate"""
+1992,DCM_1992_part3,40,PIONEER MACHINE & TOOL,0972 County Rd #266,fix,,,SILT,3499,yes,town heading and entry print SILT; 3499 fabrication of metal products
+1992,DCM_1992_part3,41,KNOT LID,30254 W US 40,fix,KNOT LTD,,,3341,yes,"printed ""KNOT LTD""; ""3341 (foreign) aluminum frame for display"""
+1999,DCM_1999,3,ALPINE RESEARCH OPTIC CORP,2810 Wilderness PI Ste B,fix,,2810 WILDERNESS PL STE B,,333314,yes,"street printed ""Wilderness Pl"" (parsed PI)"
+1999,DCM_1999,3,AMERICAN EDUCATIONAL PRODUCTS INC,6550 Gunpark Dr,ok,,,,336991;45411,yes,"336991 educational products, games-toys & children's vehicles; 45411 mail-order"
+1999,DCM_1999,3,ANALYTICAL SPECTRAL DEVICES INC,5335 Sterling Dr,ok,,,,334519;333314;334516;334513,yes,333314 portable spectrometers
+1999,DCM_1999,4,BALL AEROSPACE & TECHNOLOGIES CORP,1600 Commerce St,ok,,,,334516;513322;333319;334519,yes,513322 satellites also printed; 333319 antenna systems
+1999,DCM_1999,4,BOULDER DOOR & MILLWORK CO,6655 Arapahoe Rd,ok,,,,321911;332321;321999,yes,332321 non-operating window packages
+1999,DCM_1999,5,CARE ELECTRONICS & TRACKING PRODUCTS,4700 Sterling Dr,ok,,,,333319;334516,yes,333319 electrical equipment & supplies
+1999,DCM_1999,6,ERBTEC ENGINEERING INC,2760 29TH St,ok,,,,31611;333999;333319;339112,yes,339112 surgical & medical instruments also printed
+1999,DCM_1999,7,GENERAL AIR SVC & SUPPLY CO,3750 Walnut St,ok,,,,333992;333518;333512;333912,yes,333992 welding & soldering equipment
+1999,DCM_1999,8,HARMONY DESIGN INC,6317 Arapahoe Rd,ok,,,,327112;327122;332618;339993,yes,332618 key chains
+1999,DCM_1999,8,HYPERFINE INC,4946 63RD St,ok,,,,333314,yes,code printed 333314 (parsed 33314): optical instrument & lens
+1999,DCM_1999,9,LARSON ENGINEERING,1006 Lee Hill Dr,ok,,,,334519;332117;332114,yes,332117 fabricated metal products
+1999,DCM_1999,9,LEES OPTICAL INSTRUMENT CO INC,6595 Odell Pl Ste J,ok,,,,333314,yes,333314 optical instruments
+1999,DCM_1999,9,LENOX-MACLAREN,3134 4TH St,ok,,,,336322,yes,336322 electronic ignition system
+1999,DCM_1999,10,NIWOT NETWORKS INC,1880 S Flatiron Ct Ste M,ok,,,,33429;51121;336999,yes,51121 software publishers also printed; 336999 transportation equipment
+1999,DCM_1999,11,PRODUCTS UNIQUE CO,4176 15TH St,ok,,,,326199,yes,"326199 plastic ice cream saver, plates"
+1999,DCM_1999,11,THE PROTECTOR CORP,66871 Arapahoe Rd,fix,,6681 ARAPAHOE RD,,326121;314911;313111,yes,"street printed ""6681 Arapahoe Rd""; 326121 soft sided carrying cases"
+1999,DCM_1999,12,ROCHE COLORADO CORP,2075 55TH St,ok,,,,325411;32511,yes,"325411 medicinals, bulk pharmaceuticals; 32511 organic synthesis"
+1999,DCM_1999,13,STAR ENTERPRISES INC,5763 Arapahoe Ave Ste B,ok,,,,334111;541511;333319,yes,333319 electronic components
+1999,DCM_1999,15,AMERICAN VARISEAL CORP,510 Burbank St,ok,,,,339991;332612,yes,332612 spring-energized seals
+1999,DCM_1999,17,PERRY TOOL & DIE CO INC,11606 Reed Ct,ok,,,,33992;332439;333511;332117,yes,332439 gun clips and 333511 tool dies also printed
+1999,DCM_1999,17,PROVAN INDUSTRIES,3801 Industrial Ln,ok,,,,336213;336214,yes,336213 motor homes
+1999,DCM_1999,17,SHIRCO PRODUCTS,965 Coral St,ok,,,,339943;332812;326191,yes,332812 pre-inked stamps; 326191 seals
+1999,DCM_1999,18,U-FRAME-IT INC,7735 W 92ND Ave,ok,,,,32192;325998;327211,yes,325998 mats; 327211 glass also printed
+1999,DCM_1999,19,DESIGN FABRICATORS INC,555 Aspen Ridge Dr,ok,,,,337127;33636,yes,"""33636:Furniture fixtures"" as printed"
+1999,DCM_1999,20,CENTURY PLASTICS & ENGINEERING INC,1224 Sherman Dr,ok,,,,325991;326121,yes,325991 custom compounding of purchased resins; 326121 molded parts
+1999,DCM_1999,20,CODAR TECHNOLOGY INC,655 Weaver Park Rd,fix,,2405 TRADE CENTER AVE,,334113;334111;334112,no,"own entry: ""2405 Trade Center Ave, Longmont CO 80503"", computer terminals, systems, boards; parsed street and 332618 belong to Colorado Coiling Co below"
+1999,DCM_1999,20,COLORADO PRECISION OPTICS INC,,fix,,638 S SUNSET ST,,333314;339115;327215,yes,"printed ""638 S Sunset St, Longmont CO 80501""; 339115 also printed"
+1999,DCM_1999,21,CREATIVE COATINGS INC,10769 Tumer Blvd,fix,,10769 TURNER BLVD,,333314,yes,"street printed ""10769 Turner Blvd""; 333314 optical instruments"
+1999,DCM_1999,22,HIGH PLAINS OPTICS INC,650 Weaver Park Rd Ste D,ok,,,,333314,yes,333314 optical instruments
+1999,DCM_1999,22,INTERMOUNTAIN TOOLING SPECIALISTS,1224 Boston Ave,ok,,,,336991,yes,"""336991:Games, toys, & children's vehicles"""
+1999,DCM_1999,22,JW BREWER TIRE CO,4363 State Highway 66,ok,,,,31611;326211,yes,326211 tires-retreads
+1999,DCM_1999,22,LEFT HAND DESIGN CORP,7901 Oxford Rd,ok,,,,333314;336413;336419,yes,333314 optical instruments; 336413 aircraft part
+1999,DCM_1999,23,MAIL BOXES ETC,700 Florida Ave,ok,,,,332116,yes,"""332116:Postal business & communication services"" as printed; code looks odd for a mail shop"
+1999,DCM_1999,24,ROCKY MOUNTAIN INSTRUMENT CO,,fix,,1501 S SUNSET ST,,339112;334516;334511;333314,yes,"printed ""1501 S Sunset St, Longmont CO 80501""; 333314 optical instruments"
+1999,DCM_1999,24,SHERWOOD ENTERPRISES INC,120 9TH Ave,ok,,,,334417;332116;335931;335999,yes,332116 metal stamping
+1999,DCM_1999,24,STAODYN INC,1225 Florida Ave,ok,,,,334510,no,only code printed is 334510 electromedical apparatus; 332322 and 332999 belong to Star Precision Inc below
+1999,DCM_1999,24,SWEETWATER INC,1140 Boston Ave,ok,,,,31611,no,"only code printed is ""31611:Water filter systems, Foreign"""
+1999,DCM_1999,25,SYNERGETICS INTERNATIONAL INC l,2403 4TH Ave,fix,SYNERGETICS INTERNATIONAL INC,,,334513;333319;334519,yes,stray letter after INC in parsed name; 333319 remote monitoring
+1999,DCM_1999,26,JIT MACHINING INC,1190 Griffith St # 2,ok,,,,31611;33271,yes,33271 machine shop
+1999,DCM_1999,26,WESTECH MACHINE & DEVELOPMENT INC,3036650501 FAX303-665-5007 LA Rochin. 686 S Taylor Ave Ste 101,fix,,686 S TAYLOR AVE STE 101,,334516;333314;334519;33271,yes,"printed ""686 S Taylor Ave Ste 101""; parsed street carried phone and contact"
+1999,DCM_1999,27,ADVANCE MANUFACTURING INC,2826 Janitell Rd,ok,,,,334412;333319;33422;33271,yes,333319 contract assembly; 33271 mechanical assembly
+1999,DCM_1999,27,ANTLERS AUTO ELECTRIC,10 N Spruce St,ok,,,,336322,yes,336322 engine electrical equipment
+1999,DCM_1999,29,COLOR MICRO IMAGING,5078 List Dr,ok,,,,325992;333314,yes,
+1999,DCM_1999,29,COLORADO AGRI-FEED INC,4625 Park Vista Blvd,ok,,,,311119;325311;332212,yes,"parser missed ""325311:Bulk farm fertilizer"""
+1999,DCM_1999,29,COLORADO MANUFACTURING SERVICES LLC,855 Garden Of The Gods Rd Ste C,ok,,,,33271;334412,yes,
+1999,DCM_1999,29,COLORADO SPRINGS TIME RECORDER CO,1018 S Tejon St,ok,,,,333313;322231,yes,
+1999,DCM_1999,30,COMPONENT EQUIPMENT MANUFACTURING INC,615 Conrad St,ok,,,,333319,yes,
+1999,DCM_1999,30,CONCEPTS IN MILLWORK INC,1490 Tuskegee PI,ok,,,,321918;326199,yes,
+1999,DCM_1999,30,CRD,146 Talamine Ct,ok,,,,334418;333319;333295;335314,yes,"parser missed ""333319:Prototypes, all kinds"""
+1999,DCM_1999,30,DESERT GLASS WORKS INC,4175 Sinton Rd,ok,,,,333314,yes,
+1999,DCM_1999,31,EDEMCO DRYERS INC,5675 Parachute Cir,ok,,,,333319,yes,
+1999,DCM_1999,31,ELECTROLUX CORP,,fix,,732 S TEJON ST,COLORADO SPRINGS,335212;33271;333319,yes,"printed ""732 S Tejon St, Colorado Springs CO 80903-4094""; third code 333319 ""Shampooers--floor polishers"""
+1999,DCM_1999,32,ESCUTCHEON MANUFACTURING CO,2436 Waynoka Rd,ok,,,,326191,yes,
+1999,DCM_1999,32,FABRICATION TECHNOLOGIES INC,515 lowa Ave,ok,,,,336212,yes,
+1999,DCM_1999,32,FLEXTEC CORP,1096 Elkton Dr Ste 900,ok,,,,322222,no,"only ""322222:Primary labels, printed packaging""; 33322 belongs to Flexx Systems Inc below"
+1999,DCM_1999,32,FOSS INDUSTRIES INC,1048 Elkton Dr,ok,,,,334412;54138;33271;335312,yes,
+1999,DCM_1999,33,THE HARLOFF CO INC,650 Ford St,ok,,,,314911;332439;333319,yes,
+1999,DCM_1999,34,J&S ASSOC BUSINESS SERVICES,,fix,,2512 GARDEN WAY,COLORADO SPRINGS,32613;316219;51331,yes,"printed ""2512 Garden Way, Colorado Springs CO 80918-4024""; ""32613:Safety & security films"""
+1999,DCM_1999,35,KAMAN INSTRUMENTATION CORP,1500 Garden Of The Gods Rd,ok,,,,336419;334519;54133,yes,
+1999,DCM_1999,35,LITTON DATA SYSTEMS,2460 Waynoka PI,ok,,,,333319,yes,
+1999,DCM_1999,38,PRODUCERS GROUP STUDIOS,2430 W Colorado Ave,ok,,,,333319;51211,yes,"also prints ""51211:Video productions"""
+1999,DCM_1999,39,QUALITY RUBBER STAMPS,2380 E Boulder St,ok,,,,339943;326199,yes,
+1999,DCM_1999,39,QUEEN & CO HEALTH COMM INC,5245 Centennial Blvd,fix,,,COLORADO SPRINGS,51112;51113;325414,yes,"town parsed as COLORADO SPRIR; printed ""Colorado Springs CO 80919-4432""; ""325414:Food supplements"""
+1999,DCM_1999,40,SAFETRAN TRAFFIC SYSTEMS INC,1485 Garden Of The Gods Rd,ok,,,,33429;334119;333319;336999,yes,
+1999,DCM_1999,40,SILI MOUNT,3129 Delta Dr,ok,,,,335999;333295;33271,yes,
+1999,DCM_1999,41,SOLAR WORLD,2807 N Prospect St,ok,,,,333319,yes,
+1999,DCM_1999,41,SPEAR ENGINEERING CO,3107 N Stone Ave,ok,,,,33995;326121;325998,yes,
+1999,DCM_1999,42,TRANSIT MIX CONCRETE CO,444 E Costilla St,ok,,,,32732;327992;332321;332312,yes,
+1999,DCM_1999,42,U-POUR CONCRETE,2620 Cody Dr,ok,,,,33312,yes,
+1999,DCM_1999,42,VAC U CAST PLASTICS INC,,fix,,2319 W CUCHARRAS ST,COLORADO SPRINGS,336991;326121,yes,"printed ""2319 W Cucharras St, Colorado Springs CO 80904-3343""; ""336991:Games, toys & children's vehicles"""
+1999,DCM_1999,43,HARRISON'S INK INC,6430 Southmoor Dr,ok,,,,323114,no,"only ""323114:Printing, County.""; 325314;115112 belong to Hyponex Corp and 326199;325211 to R M B Products below"
+1999,DCM_1999,43,WILDERNESS WOODWORKS,650 W Alabama Ave,ok,,,,337122;32192;337129;33636,yes,
+1999,DCM_1999,43,FIREFLY PRODUCTIONS INC,119 Via Vallecito,ok,,,,336991,yes,
+1999,DCM_1999,46,CREAM OF THE VALLEY PLASTICS,5750 Lamar St,ok,,,,32616,yes,
+1999,DCM_1999,46,DENVER INSTRUMENT CO AINSWORTH,6542 Fig St,ok,,,,334516;333997;334519,yes,"parser missed ""334519:Measuring & controlling devices"""
+1999,DCM_1999,46,ERGO SYSTEMS INC,5553 Gray St,ok,,,,33636,yes,
+1999,DCM_1999,46,GROUND EXPLORATION CO,18610 Highway 72,ok,,,,22131;33271,yes,
+1999,DCM_1999,46,HR KIRKLAND CO INC,4935 Allison St Ste 13,ok,,,,33429;333319,yes,
+1999,DCM_1999,47,NEUHAUS LABORATORIES,6621 W 56TH Ave,ok,,,,325611,yes,
+1999,DCM_1999,48,WESTERN TOOL CO &),7279 W 52ND Ave,fix,WESTERN TOOL CO,,,32791;333512;333511;332213,yes,"heading printed ""WESTERN TOOL CO""; stray characters in parsed name"
+1999,DCM_1999,49,AURORA CUSTOM MILLWORK,912 S Dearborn Way Apt 1,ok,,,,337214;322214;333319;32192,yes,
+1999,DCM_1999,49,AUTOMATION UPHOLSTERY,3291 Peoria St Unit 1,fix,,3291 PEORIA ST UNIT I,,33636,yes,"printed ""3291 Peoria St Unit I"" (letter I, not 1); ""33636:Fabricated textile products"""
+1999,DCM_1999,50,DO WEAVER & CO,565 Nucla Way Ste B,ok,,,,325412,yes,
+1999,DCM_1999,50,HAVIS SHIELDS EQUIPMENT CORP,3596 Moline St Unit 108,ok,,,,336321;335129,yes,
+1999,DCM_1999,50,HUNKY DORY SILK SCREENING Lap,14501 E 35TH Pl,fix,HUNKY DORY SILK SCREENING,60 S HAVANA ST STE 605,,313311;54143,no,"printed ""60 S Havana St Ste 605, Aurora CO 80012-1075""; only 313311 and 54143; parsed street, ZIP 80011 and 333415;321911 belong to Hussmann Corp below"
+1999,DCM_1999,50,JUDKINS CARPET & FLOOR COVERING,15037 E Colfax Ave # A,ok,,,,31411;327122;326192,yes,
+1999,DCM_1999,51,ROCKUSTICS INC,15400 E Batavia Dr,ok,,,,33431;333319,yes,
+1999,DCM_1999,52,UNIVERSAL PACKAGING CORP,3250 Quentin St Ste 104,ok,,,,322211;322223;32614,yes,
+1999,DCM_1999,52,"R, BUSINESS RESEARCH DIVISION",2712 S Havana . St #B,fix,WINNERS CIRCLE,2712 S HAVANA ST # B,,332812;332117;31611;33995,yes,"name parsed from page footer; street, ZIP and codes match the entry headed ""WINNERS CIRCLE""; ""332812:Engraving"""
+1999,DCM_1999,53,EMPAK INC,702 N Santa Fe Dr,ok,,,,326121,yes,
+1999,DCM_1999,54,MASTER MAGNETICS INC,607 S Gilbert St,ok,,,,33251;332214;332117;332212,yes,
+1999,DCM_1999,54,MICRO MEDICAL DEVICES INC,317 Paragon Way,ok,,,,339112;334510;325412,yes,"parser missed ""339112:Surgical & medical instruments"""
+1999,DCM_1999,54,STREETROD MANUFACTURING,4321 E Willow Creek Rd,ok,,,,33634,yes,
+1999,DCM_1999,56,HYDRO GATE CORP,6101 Dexter St,ok,,,,334512;332323;332212;332911,yes,
+1999,DCM_1999,56,JOAQUIN MANUFACTURING CORP,6900 Elm Dr,ok,,,,332311;321992;332439;336212,yes,
+1999,DCM_1999,57,STEWART & STEVENSON POWER INC,584 Dahlia St,fix,,5840 DAHLIA ST,,335312;332212;333921;333414,yes,"printed ""5840 Dahlia St, Commerce City CO 80022-3788""; parsed house number lost its last digit"
+1999,DCM_1999,58,ACCURATE GASKET & STAMPING INC,1851 E 68TH Ave,ok,,,,339991;326299;326121,yes,
+1999,DCM_1999,59,AIR LIQUIDE AMERICA CORP,1450 5TH St,ok,,,,32512,yes,
+1999,DCM_1999,59,ALLIED BUILDING PRODUCTS CORP,5252 Sherman St,ok,,,,324122,yes,
+1999,DCM_1999,60,AMERICAN GARAGE DOOR SERVICE & REPAIR,6191 E 38TH Ave,ok,,,,321911;332618;332114;332321,yes,
+1999,DCM_1999,60,AMERICAN PENNANT MANUFACTURING CO INC,3198 N Speer Blvd,ok,,,,315211;314999;332117,yes,also prints 315211 School uniforms
+1999,DCM_1999,60,ANKMAR DOOR INC,4005 Grape St,ok,,,,321911;332321,yes,
+1999,DCM_1999,61,ARCTURUS SKYLIGHTS INC,1111 W Exposition Ave,ok,,,,332323,yes,
+1999,DCM_1999,61,ARGUS STEEL CORP,5343 Cook St,ok,,,,332312;332722;332117,yes,
+1999,DCM_1999,62,BERRIDGE MANUFACTURING CO ge),7777 E 40TH Ave,fix,BERRIDGE MANUFACTURING CO,,,324122;332322,yes,"heading reads BERRIDGE MANUFACTURING CO, no trailing ""ge)"""
+1999,DCM_1999,62,BEVCO 2 INDUSTRIES CORP |,881 E 57TH Ave,ok,,,,32512;312111;333319;31193,yes,
+1999,DCM_1999,63,BOLD DESIGNS,635 Santa Fe Dr,ok,,,,561439;332813;331111;33995,yes,
+1999,DCM_1999,63,BRITE-LINE INDUSTRIES,10660 E 51ST Ave,ok,,,,31332;325991,yes,
+1999,DCM_1999,65,CHIEF EQUIPMENT CORP,4920 Fox St Ste F,ok,,,,334512;333999;332312;42183,yes,
+1999,DCM_1999,65,CLANCY SYSTEMS INTERNATIONAL INC,2250 S Oneida St Ste 308,ok,,,,333319;51121,yes,also prints 51121 Systems software
+1999,DCM_1999,66,COLORADO SILVER STAR,975 E 58TH Ave,ok,,,,316999;331528;331522;314999,yes,
+1999,DCM_1999,67,CONSOLIDATED ELECTRICAL DISTRIBUTOR,,fix,,1001 S PLATTE RIVER DR,,333319;33511;335122;334612,yes,"printed 1001 S Platte River Dr, Denver CO 80223-2853"
+1999,DCM_1999,67,COPELAND ENTERPRISES INC,904 S Lipan s St,fix,,904 S LIPAN ST,,327332;332313;327331,yes,"printed 904 S Lipan St, Denver CO 80223-2717"
+1999,DCM_1999,67,COQUEST,1620 W 74TH Way,ok,,,,323110;323114;324199,yes,also prints 323114 Quick printing
+1999,DCM_1999,67,CORPORATE EXPRESS,1455 S Ple s. River Dr,fix,,1455 S PLATTE RIVER DR,,333319;323112,yes,"printed 1455 S Platte River Dr, Denver CO 80223-3463"
+1999,DCM_1999,67,COSCO COLORADO SCIENTIFIC CO,95 Lincoln St,ok,,,,334516;327213;325131;32616,yes,
+1999,DCM_1999,68,CW ELECTRONICS,800 Lincoln St,ok,,,,333319,yes,
+1999,DCM_1999,68,CYRUS MANUFACTURING CO,6561 W 56TH Ave,ok,,,,333511;33421;326121,yes,"also prints 333511 Die tool, precision tools"
+1999,DCM_1999,68,D MILLER CO INC,4355 Monaco St #B,fix,,2002 W 120TH AVE # A,,33992,no,"D MILLER CO INC prints 2002 W 120th Ave # A, Denver CO 80234-2421, 33992 Sporting & athletic goods only; the row's 4355 Monaco St # B, 80216 and 332812 belong to the next entry, DACS #2192"
+1999,DCM_1999,69,DELTECH INC,750 W 39TH Ave,ok,,,,333994,yes,
+1999,DCM_1999,69,DENPAK BUILDING PRODUCTS INC,6777 Downing St,ok,,,,321213;332311;332117,yes,6777 Downing St entry; also prints 332311 Building components
+1999,DCM_1999,70,DENVER WIRE WORKS INC,745 Vallejo St,ok,,,,332618;332117,yes,
+1999,DCM_1999,70,"R, BUSINESS RESEARCH DIVISION",4935 Pearl St,fix,DIE CUT TECHNOLOGIES,,,339991;333999;335999,yes,parsed name is the page footer; 4935 Pearl St 80216 with 339991;333999;335999 is DIE CUT TECHNOLOGIES
+1999,DCM_1999,70,DMB ENTERPRISES INC,4140 Jackson St,ok,,,,332212;311119,yes,
+1999,DCM_1999,71,DUFFENS OPTICAL INC,2929 W 9TH Ave,ok,,,,339115;333314,yes,
+1999,DCM_1999,71,EARTH 1 WOOD PRODUCTS,2484 W 2n Ave,fix,,2484 W 2ND AVE,,336991;31611,yes,"printed 2484 W 2nd Ave, Denver CO 80223-1007; 336991 Executive games & gifts"
+1999,DCM_1999,71,EGGELHOF INC,6330 Washington St Ste 12,ok,,,,31611;333411;334519;326121,yes,also prints 31611 Liquid filters
+1999,DCM_1999,71,ELECTRO-TEST INC,7100 Broadway Ste 7E,ok,,,,54138;333319;54133,yes,
+1999,DCM_1999,72,ERICKSON MONUMENTS,1245 Quivas St,ok,,,,327991;332323;31611,yes,
+1999,DCM_1999,72,FANTASY IN IRON Ee,1204 W 38TH Ave,fix,FANTASY IN IRON,,,332321;332323,yes,"heading reads FANTASY IN IRON, no trailing ""Ee"""
+1999,DCM_1999,73,FLINT INK CORP,3700 Havana St,ok,,,,32591,yes,
+1999,DCM_1999,73,FLUID INC,1521 Monaco Pkwy,ok,,,,334516;333314,yes,
+1999,DCM_1999,73,FORTNA EQUIPMENT CO INC,2120 S Holly St Ste 205,ok,,,,332813;32791,yes,
+1999,DCM_1999,73,FRAME DE ART Il,2075 S University Blvd,fix,FRAME DE ART II,,,325998,yes,heading reads FRAME DE ART II; 325998 Picture framing
+1999,DCM_1999,74,GENERAL AIR SERVICE & SUPPLY INC,1105 Zuni St,ok,,,,32512;333992;333991;333912,yes,also prints 333991 Cryogenic equipment
+1999,DCM_1999,74,MANUFACTURERS |,8000 E 40TH Ave,fix,GOLDBERG BROTHERS INC,,,333315;333511;33271;332322,yes,parsed name is the page footer; 8000 E 40th Ave 80207 is GOLDBERG BROTHERS INC; also prints 333511 Plastic injection molding
+1999,DCM_1999,75,GOLESH INC,2345 S Delaware St,ok,,,,321911;332439;332321;32192,yes,
+1999,DCM_1999,75,GUMP GLASS CO,1265 S Broadway,ok,,,,327211;332117;327212;327215,yes,
+1999,DCM_1999,75,GUSTERMAN'S SILVERSMITHS,1424 Larimer St Ste D,ok,,,,332211,yes,
+1999,DCM_1999,76,HENSLEY BATTERY & ELECTRICAL CO,2031 Bryant St,ok,,,,335911;336322,yes,also prints 335911 Batteries
+1999,DCM_1999,76,HOBART CORP,1325 E 58TH Ave,ok,,,,333294;333314,yes,
+1999,DCM_1999,77,INDUSTRIAL SUPPLY CO,1346 S Jason St,ok,,,,33271,yes,
+1999,DCM_1999,77,INX INTERNATIONAL INK CO,4945 Moline St,ok,,,,32591,yes,
+1999,DCM_1999,77,J M BUSH CO,2 Lipan St,ok,,,,32613,yes,
+1999,DCM_1999,78,JUNGLETALK INC,,fix,,5941 BROADWAY,,336991,yes,"printed 5941 Broadway, Denver CO, no ZIP; 336991 Games, toys & children's vehicles"
+1999,DCM_1999,78,THE KNOLL GROUP,601 S Broadway Ste P,ok,,,,313111;337121;337125;33636,yes,
+1999,DCM_1999,79,LANGE CONTAINMENT SYSTEMS INC,1365 Rio Ct,ok,,,,314912;326113;326199,yes,
+1999,DCM_1999,79,LAURIENT!I MANUFACTURING CO INC,3037338774 FAX303-73-4006 2240 S Delaware St,fix,LAURIENTI MANUFACTURING CO INC,2240 S DELAWARE ST,,322231,no,"LAURIENTI prints only 322231 Die-cut paper & paperboard; 326121 belongs to the next entry, LAWRENCE MOLDING CO"
+1999,DCM_1999,80,THE LL JOHNSON DISTRIBUTING,4700 Holly St,ok,,,,332212;336312;22131;333618,yes,
+1999,DCM_1999,81,MEIER & FRANK MERCHANDISE CO,5641 Washington St,ok,,,,314999;332117;339914;31611,yes,also prints 31611 Special logo printing
+1999,DCM_1999,82,MOTHER'S HOME BAKERY NATIONAL GRAPHICS CO,0820 i a ei 3231 16Manifold business forr 5905 E 42ND Ave,not_listing,,,,,,"mix of entries across columns: MOTHER'S HOME BAKERY (2733 W 8th Ave, 311812), NATIONAL GRAPHICS CO (2300 S Jason St, 323116) and the 5905 E 42nd Ave street of MOUNTAIN CITY MEAT CO INC (311611;311612); none of the three prints a hazardous code"
+1999,DCM_1999,83,OEA INC,,fix,,34501 E QUINCY AVE,,336111;332912;336414,yes,"printed 34501 E Quincy Ave, Denver CO 80250; also prints 332912 and 336414"
+1999,DCM_1999,84,PELLISH JEWELERS |,910 15TH St Ste 450,ok,,,,339911;332212;339941;339913,yes,also prints 339911 Jewelers
+1999,DCM_1999,85,PIONEER FIXTURE CO,4330 Kalamath St,ok,,,,337211;33636;33711,yes,
+1999,DCM_1999,85,POWER ENGINEERING CO,2525 S Delaware St,ok,,,,336211;336322,yes,also prints 336211 Motor vehicle parts & accessories
+1999,DCM_1999,86,PROMAX/AMPROPE,1930 S Navajo St,ok,,,,333999;333411;33271,yes,fireproofing equipment; insulation blowing equipment also printed (333411)
+1999,DCM_1999,86,PROTECTO WRAP CO,2255 S Delaware St,ok,,,,326199;32551;336113;332311,yes,pipe wrap tape; 336113 printed for waterproofing membranes
+1999,DCM_1999,86,PUMPKIN LTD,427 E Bayaud Ave,ok,,,,336991,yes,"games, toys & children's vehicles"
+1999,DCM_1999,86,RAINBOW RESEARCH OPTICS INC 1],4880 Ironton St Unit K,fix,RAINBOW RESEARCH OPTICS INC,,,333314,yes,"stray OCR characters after/before the printed name removed; ""333314:Optical instruments"""
+1999,DCM_1999,87,RAINS-FLO MANUFACTURING INC,820 S Lipan St,ok,,,,339991;333999,yes,packings granulated; packing & sealing products
+1999,DCM_1999,87,RE LEE CO,3819 Inca Si,fix,,3819 INCA ST,,333511;333992;332997,yes,"printed ""3819 Inca St""; templates, pipe wraparounds"
+1999,DCM_1999,87,RICE PAPER BOX CO,530 Acoma St,ok,,,,322213;322231;326199,yes,set-up paperboard boxes; transparent boxes
+1999,DCM_1999,88,ROCKY MOUNTAIN APPAREL,2737 Larimer St,ok,,,,333292,yes,"""333292:Silk screening & embroidery"""
+1999,DCM_1999,88,ROCKY MOUNTAIN READY MIX CONCRETE I RUBBER INC,4015 Elati bauer VP. 5700 Logan St,fix,ROCKY MOUNTAIN READY MIX CONCRETE I,5700 LOGAN ST,,32732,no,"row merges two entries (RUBBER INC, 4015 Elati St, alongside); decided by first name; only ""32732:Ready-mixed concrete"" printed"
+1999,DCM_1999,89,SAFELINE CORP },1777 S Bellaire St Ste 330,fix,SAFELINE CORP,,,336991;332212,yes,"stray OCR characters after/before the printed name removed; games, toys; transportation equipment"
+1999,DCM_1999,89,SCHERER METALS INC,3518 Larimer St,ok,,,,332322;332323,yes,handrails; architectural metals
+1999,DCM_1999,89,sSHAFER COMMERCIAL SEATING INC,4101 E 48TH Ave,fix,SHAFER COMMERCIAL SEATING INC,,,337127;33636,yes,"stray OCR characters after/before the printed name removed; ""33636:Restaurant booths, chairs, barstools"""
+1999,DCM_1999,90,SILVER STATE FOODS INC SOUTHEAST DENVER GRA,3725 Jason St,fix,SILVER STATE FOODS INC,,,311421;311823,no,"name carried extra words not in the entry; only ""311421:Sauces"" and ""311823:Macaroni & spaghetti"" printed"
+1999,DCM_1999,91,STAR GUIDE CORP,6666 Stapleton Dr S,ok,,,,339112;332618,yes,surgical instruments; misc fabricated wire products
+1999,DCM_1999,91,SUN CHEMICAL CORP,11925 E 49TH Ave,ok,,,,32591,yes,"""32591:Printing ink"""
+1999,DCM_1999,92,THERMO TECH INC,287 S Santa Fe Dr,ok,,,,332999;32622,yes,flexible piping connectors; silicone rubber hose
+1999,DCM_1999,92,TIE COMMUNICATIONS INC TRANSLOGIC CORP,1080 Cherokee St,fix,TIE COMMUNICATIONS INC,,,33421;51331,no,name merged with TRANSLOGIC CORP (next column); own codes are telecommunications systems and telephone communications
+1999,DCM_1999,92,TLC FOODS INC TREMONT CORP,1805 E 58TH Ave J Landis Martin. 1999 Broe Unit G,fix,TLC FOODS INC,1805 E 58TH AVE UNIT G,,311611,no,"merged with TREMONT CORP (next column); own code ""311611:Pork rinds, pork cracklins"""
+1999,DCM_1999,92,TRUMBULL DIV OWENS-,2525 W Evans Ave Denver COQ BOb Vail,fix,TRUMBULL DIV OWENS-CORNING FIBERGLA,5201 BANNOCK ST,DENVER,324122,yes,"parsed street and ZIP belong to TOPRO INC; printed 5201 Bannock St, Denver 80216; ""324122:Built up roofing asphalts"""
+1999,DCM_1999,92,TORTILLAS MEXICO INC,3033219200 FAX303. 840 W 11TH Ave,fix,,840 W 11TH AVE,,311423,no,"merged with TUBE SERVICE CO (next column); own code ""311423:Tortillas flour corn"""
+1999,DCM_1999,93,UNIVERSAL PLASTICS INC,4200 Jackson St,ok,,,,326121,yes,"medical, beverage plastic products"
+1999,DCM_1999,93,US PRINTING INK CORP,4930 Fox St Ste D,ok,,,,32591,yes,"""32591:Printing ink"""
+1999,DCM_1999,93,VIC'S GRINDING SERVICE,3045 Zuni St,ok,,,,332212;333313;332213;332211,yes,machine knives; bindery supplies; shear blades; granulator blades
+1999,DCM_1999,94,WESTERN DIE CUT CONTRACTORS INC WESTOVER CONTROLS CO!,3650 E 41ST Ave Unit 4 Larry Brand,fix,WESTERN DIE CUT CONTRACTORS INC,3650 E 41ST AVE UNIT 4,DENVER,322231;326121,yes,merged with WESTOVER CONTROLS CORP (next column); own codes die cut paper and sonic welded plastic
+1999,DCM_1999,96,AMERICAN STAINLESS STEEL CORP,2300 S Tejon St,ok,,,,337127;333319,yes,furniture & fixtures; fabricated kitchen equipment
+1999,DCM_1999,96,ARTISTIC ROCK & MINERAL CREATIONS | :,4221 Et Brighton Blvd,fix,ARTISTIC ROCK & MINERAL CREATIONS,4221 BRIGHTON BLVD,,339913;336991;31611;339911,yes,"printed ""4221 Brighton Blvd, Englewood""; ""336991:Train gift shop"""
+1999,DCM_1999,96,BASKI WATER INSTRUMENTS INC,4002 S Clay St,ok,,,,334513;333131;33271,yes,borehole equipment; inflatable down hole packers
+1999,DCM_1999,97,CELTECH MANUFACTURING CORP,8596 E Kettle Ave,ok,,,,33636,yes,"""33636:Public building & related furniture"""
+1999,DCM_1999,97,COLORADO CERAMIC SUPPLY,3037890353 2880 S Shoshone St,fix,,2880 S SHOSHONE ST,,327121;32551;333994,yes,"phone number removed from street; ceramic paints, ceramic kilns"
+1999,DCM_1999,97,COMMUNICATIONS PRODUCTS & SERV INC,0 W Warren Ave,fix,,1740 W WARREN AVE,,326122,yes,"house number printed 1740; ""326122:Conduit systems, wire, cable"""
+1999,DCM_1999,98,COTTRELL LTD,7399 Tucson Way,fix,,7399 S TUCSON WAY,,339113;339114;325611,yes,"printed ""7399 S Tucson Way""; soap & other detergent"
+1999,DCM_1999,99,EASTMAN KODAK CO,,fix,,6300 S SYRACUSE WAY STE 100,,333313,yes,"street was empty; ZIP printed 80111; ""333313:High-volume copiers"""
+1999,DCM_1999,99,ELUTIONS INC,4915 S Huron St,ok,,,,54138;325412;325414,yes,diagnostic substances; biological products
+1999,DCM_1999,101,LASER TECHNOLOGY INC i,7070 S Tucson Way,fix,LASER TECHNOLOGY INC,,,334511;333319,yes,"stray OCR characters after/before the printed name removed; search, detection, navigation; electrical equipment"
+1999,DCM_1999,102,MARTIN PLASTIC CONVERTERS INC,1366 W Oxford Ave,ok,,,,31611;322221;32614;326121,yes,foam fabrications; blister packaging
+1999,DCM_1999,102,MCCOY SALES CORP,2190 W Bates Ave,ok,,,,332912;333415;333414;332911,yes,fluid connector; heating refrigeration; industrial valves
+1999,DCM_1999,102,MEADOW GOLD DAIRY MOEN INC,3201 S Platt 80110-4429. Douglas County,fix,MEADOW GOLD DAIRY,1325 W OXFORD AVE,ENGLEWOOD,311511;31152,no,"merged with MOEN INC (3201 S Platte River Dr, next column), whose plastics codes were parsed; own codes are fluid dairy products and ice cream"
+1999,DCM_1999,102,MEDINA PACKAGING SUPPLY INC MOORE BUSINESS FORMS &,3037227875 303-796-1900 FAX303-796- 1190 S Lipan,fix,MEDINA PACKAGING SUPPLY INC,1190 S LIPAN,,32192,no,"merged with MOORE BUSINESS FORMS (next column); own code ""32192:Wood pallets & skids"""
+1999,DCM_1999,102,MODERN PLASTICS INC MULTI-DIMENSIONAL MACH,2750 S Raritan St,fix,MODERN PLASTICS INC,,,33711;326121,yes,name merged with MULTI-DIMENSIONAL MACHINING INC (next column); wood partitions; counter tops
+1999,DCM_1999,103,NILEX USA INC,6810 S Jordan Rd,ok,,,,331511,yes,"""331511:Geosynthetics, contracting"""
+1999,DCM_1999,103,ORALABS INC,2901 S Tejon St,ok,,,,333319,yes,"""333319:Manufacturer, distributor of Icedrops"""
+1999,DCM_1999,103,PENTAX CORP,35 Inverness Dr E,ok,,,,333314;334519;325992,yes,optical instruments; photographic equipment
+1999,DCM_1999,105,SAFETY-KLEEN CORP,2777 S Tejon St,ok,,,,33322,yes,"""33322:Misc parts washing service"""
+1999,DCM_1999,105,THE SHOP INC,2835 S Raritan St,ok,,,,33636;33711,yes,chalkboards & tackboards; cabinetry
+1999,DCM_1999,105,STEPHEN GOULD CORP,7002 S Revere Pkwy,ok,,,,322211;322212;322215;32614,yes,"corrugated boxes; plastics, foam products"
+1999,DCM_1999,106,LLL———L—————L$ LL,2500 S Tejon St,fix,TA PELSUE CO,,,314999;333411;33312;333414,yes,"junk name; 2500 S Tejon St and codes match the TA PELSUE CO entry (tents, electrical blowers, heating equipment)"
+1999,DCM_1999,106,TRAINING DEVICES INC WALDEIN MANUFACTURING,7367 S Revere Pkwy,fix,TRAINING DEVICES INC,,,333319,yes,"name merged with WALDEIN MANUFACTURING INC (next column), whose 33271 was parsed"
+1999,DCM_1999,107,WILKERSON CORP,1201 W Mansfield Ave,fix,,,ENGLEWOOD,333999,yes,"printed ""1201 W Mansfield Ave, Englewood""; filters, lubricators, dryers"
+1999,DCM_1999,107,KURTH'S DESIGN SERVICE INC,6321 S Arapahoe Dr,ok,,,,33322;326121,yes,tool designers; unsupported plastics profile shape
+1999,DCM_1999,108,AMF CENTURY,6250 Joyce Dr,ok,,,,333319;332996,yes,bowling products; gas pipe fittings
+1999,DCM_1999,108,ASPHALT PAVING CO,14802 W 44TH Ave,ok,,,,324121,yes,"rock products, asphalt mixes"
+1999,DCM_1999,108,BENEDICT NUCLEAR PHARMACEUTICALS CROWN MILL & CASEWOR,1313 Washington Ave,fix,BENEDICT NUCLEAR PHARMACEUTICALS,,,325412,yes,"name merged with CROWN MILL & CASEWORK INC (next column); ""325412:Pharmaceutical preparations"""
+1999,DCM_1999,108,CASTLE ENGINEERING CO INC 303-278-9633,16015 W 4TH Alex Hauzer Pres. 400 Corporate Cir,fix,CASTLE ENGINEERING CO INC,400 CORPORATE CIR,,333298,yes,"phone and 16015 W 4th belong to DELTA 4 FURNITURE DESIGN; own code ""333298:Custom machines"""
+1999,DCM_1999,109,GLASSCRAFT INC |,626 Moss St,fix,GLASSCRAFT INC,,,33322,yes,stray OCR characters after/before the printed name removed; glassblowing equipment & supplies
+1999,DCM_1999,109,JAKS INDUSTRIES INC,913 8TH St,ok,,,,336991,yes,"games, toys & children's vehicles"
+1999,DCM_1999,111,ADASTRA INC,1590 Dudley St,ok,,,,336991,yes,"games, toys & children's vehicles"
+1999,DCM_1999,112,BLAIR ALEXANDER ENGINEERING CO INC,1109 Harlan St,ok,,,,333414;333994;332811;333912,yes,combustion heating chambers; heat treat furnaces; centrifugal blowers
+1999,DCM_1999,112,CEEL-CO,12990 W Cedar Dr,ok,,,,326122;32613;32551;326121,yes,pipe insulation jacketing; plastic coatings
+1999,DCM_1999,113,ELWARD SYSTEMS CORP,680 Harlan St,ok,,,,332311;332323,yes,entry and codes as parsed
+1999,DCM_1999,113,JIMS MOBILE INC,810 Quail St Ste E,ok,,,,333314,yes,entry and codes as parsed
+1999,DCM_1999,113,JOY & COX INC,5801 W 6TH Ave Unit E,ok,,,,334613;334514;335314;33241,yes,entry and codes as parsed
+1999,DCM_1999,113,LABOR SAVING DEVICES INC,1359 Harlan St,ok,,,,333511;334416;333319,yes,LABOR SAVING DEVICES INC: 333511 Special dies also printed
+1999,DCM_1999,114,MULTI-PURE DRINKING WATER SYSTEM,98 Wadsworth Bivd Ste 127- 155,fix,,98 WADSWORTH BLVD STE 127-155,,333298,yes,98 Wadsworth Blvd Ste 127-155; 333298 Household appliances
+1999,DCM_1999,114,NATHELE CORP,1610 Pierce St,ok,,,,33636,yes,entry and codes as parsed
+1999,DCM_1999,114,"PLASTIC CREATIONS LTD : ,",,fix,PLASTIC CREATIONS LTD,1315 LAMAR ST,,326199,yes,"1315 Lamar St, Lakewood CO 80214; only 326199 Plastics products printed"
+1999,DCM_1999,115,BINGO KING STUART ENTERTAINMENT,8122 Southpark Ln,ok,,,,336991;333319,yes,entry and codes as parsed
+1999,DCM_1999,115,THE CERTEX CO,1460 W Canal Ct,fix,,,LITTLETON,333313;541511;541512,yes,"1460 W Canal Ct, Littleton CO; last three parsed codes belong to CHEMDATA INC below"
+1999,DCM_1999,116,ELECTRON CORP,5101 S Rio Grande St,ok,,,,333319,yes,entry and codes as parsed
+1999,DCM_1999,116,INNOVENTIONS INC MILESTONE SHUTTERS Ih,5921 S Middlefield Rd Ste 3852 Norwood Dr Unit 7 L 102,fix,INNOVENTIONS INC,5921 S MIDDLEFIELD RD STE 102,,339115;333314,yes,"INNOVENTIONS INC, 333314 Optical instruments; row had mixed in MILESTONE SHUTTERS INC (separate entry, 321911)"
+1999,DCM_1999,117,THE PERSONAL TOUCH,8501 W Bowles Ave Ste 1B244,ok,,,,323122;326199,yes,entry and codes as parsed
+1999,DCM_1999,118,MELCO EMBROIDERY SYSTEMS,1575 W 124TH Ave,fix,,,NORTHGLENN,333292,yes,"1575 W 124th Ave, Northglenn CO 80234; 333292 Textile machinery"
+1999,DCM_1999,119,ADVANCED MATERIALS INC,10302 S Progress Way,ok,,,,339991;31332;32614;326121,yes,entry and codes as parsed
+1999,DCM_1999,119,OLESCO SERVICES,19569 E Main St,ok,,,,33995;333512;561621,yes,entry and codes as parsed
+1999,DCM_1999,119,ROCKY MOUNTAIN SCENTS INC,10336 S Dransfeldt Rd Unit 1,ok,,,,325998,yes,entry and codes as parsed
+1999,DCM_1999,120,GENERAL CUSHION NORTH INC,3107 W Hampden Ave,ok,,,,337121;33636,yes,entry and codes as parsed
+1999,DCM_1999,120,ACE EQUIPMENT & SUPPLY CO |,1605 E 69TH Ave,ok,,,,333319,yes,entry and codes as parsed
+1999,DCM_1999,120,MARCIA'S OF DENVER INC i|,8691 Washington St,fix,MARCIA'S OF DENVER INC,,,315211;31611,no,"Cushions, outdoor; Costumes & accessories; 332618 and 331222 belong to MASTER HALCO below"
+1999,DCM_1999,122,MOSLER INC,9180 Marshall Pl,ok,,,,33422;332117;561621;332323,yes,entry and codes as parsed
+1999,DCM_1999,122,XPERT DRAPERY INSTALLATIONS CALIBRE BOAT REPAIR,8035 W 48TH 3995 W 73RD Ave,fix,XPERT DRAPERY INSTALLATIONS,3995 W 73RD AVE,,314121,no,"314121 Curtains & draperies; row merges a second entry, CALIBRE BOAT REPAIR, 8035 W 48TH AVE, WHEAT RIDGE 80033, 336612 (hazardous); other codes are from neighbours"
+1999,DCM_1999,123,CUSTOM QUALITY MACHINE,9005 W 44TH Ave,ok,,,,33992;33271;332312,yes,entry and codes as parsed
+1999,DCM_1999,123,MATERIALS RESEARCH GROUP INC,12441 W 49TH Ave Ste 2,ok,,,,54171;334413;333295;334513,yes,entry and codes as parsed
+1999,DCM_1999,123,PASCO LABORATORIES INC :,12750 W j . 42ND Ave,fix,PASCO LABORATORIES INC,12750 W 42ND AVE,,325412,yes,12750 W 42nd Ave; 325412 Diagnostic substances
+1999,DCM_1999,123,SCAN AIR OF COLORADO INC,10250 W 44TH Ave,ok,,,,333411,yes,entry and codes as parsed
+1999,DCM_1999,123,SCOTT EQUIPMENT CO,4990 Miller St,ok,,,,333132;332312,yes,entry and codes as parsed
+1999,DCM_1999,124,SCHLOSSER READY MIX CONCRETE INC,6 jo 32739Concrete feed bunks Region. Lee 5 WILCOX OIL & CHEMICAL oe 719-346-8867 SS 616 11TH St,fix,,HIGHWAY 385 NORTH BOX 305,,32732;32739,no,"Ready mixed concrete; Concrete feed bunks; row merges the next entry, WILCOX OIL & CHEMICAL, 616 11TH ST, BURLINGTON 80807, 32532 (hazardous)"
+1999,DCM_1999,125,GATEWAY PRODUCTS,301 S Main St,ok,,,,311119;325412;316999,yes,entry and codes as parsed
+1999,DCM_1999,125,HOLLY PUBLISHING CO,207 S Main St,ok,,,,561439;51114;333313,yes,"333313 Office supplies, rubber stamps--retail"
+1999,DCM_1999,125,SOUTHEASTERN COLORADO CO-OP,408 S 1ST St,ok,,,,311111;311119;325311;332212,yes,entry and codes as parsed
+1999,DCM_1999,125,SPEER CUSHION CO,431 S Interocean Ave,ok,,,,33636;333111;333112;33312,yes,entry and codes as parsed
+1999,DCM_1999,126,ALL-RITE PAVING & REDI-MIX,200 Speculator Ave,ok,,,,327332;324199;327991,yes,entry and codes as parsed
+1999,DCM_1999,126,ALTEK SYSTEMS INC,7776 US Highway 50,ok,,,,336322,yes,entry and codes as parsed
+1999,DCM_1999,126,PLAY CLAY,217 S Main St,ok,,,,325998,yes,entry and codes as parsed
+1999,DCM_1999,127,LOUSBERG GRAIN & FEED INC,107 W Main St,fix,,101 W MAIN ST,,336212,yes,"101 W Main St, Sterling (enlarged to read); 336212 printed with text Feed, grain"
+1999,DCM_1999,128,JERRY MACK CORP GREAT PLAINS CO-OP INC,32732R8ady mix concrete State. eae ele ats Nitrogenous fertilizers ES enna monn Ne 325312Phosphatic fertilizers 700 E Main St,fix,JERRY MACK CORP,PO BOX 871,,311119,no,"d.b.a. Marty Feeds, 311119 Prepared feeds, no street printed; row merges GREAT PLAINS CO-OP INC, PO BOX 187 / 154 EAST NORTH RAILWAY, WRAY 80758, 32532;325311;325312 (hazardous)"
+1999,DCM_1999,128,WRAY REDI MIX,7198294866 FAX719-829-4868 Kenneth Ullom Pres. PO Box 217,fix,,1055 GRANT ST,WRAY,32732,no,"WRAY REDI MIX, Wray CO 80758, Ready-mixed concrete; 333911, 333111, 326199 belong to AGRI-INJECT INC, 5500 E HWY 34, YUMA 80759 (hazardous)"
+1999,DCM_1999,129,PORT-A-POUR,543 2ND St,ok,,,,33312;327332,yes,entry and codes as parsed
+1999,DCM_1999,129,2 ABB FLEXIBLE AUTOMATION INC,4600 Innovation Dr,fix,ABB FLEXIBLE AUTOMATION INC,,,333992,yes,"ABB FLEXIBLE AUTOMATION INC, 333992 Welding apparatus"
+1999,DCM_1999,130,ADVANCED ENERGY INDUSTRIES INC,4424 Innovation Dr,ok,,,,33422;333319;335314;334519,yes,entry and codes as parsed
+1999,DCM_1999,130,AMERICAN COUNTRY CANDIES AUROGEN INC,2321 E Mulberry St Fort Douglas N Ishii Dr. PO Box B,fix,AMERICAN COUNTRY CANDIES,2321 E MULBERRY ST,FORT COLLINS,31134;311919,no,"Peanut brittle; English toffee-caramel; row merges AUROGEN INC, PO BOX B, FORT COLLINS 80522, 325414 (hazardous); 325412 is AMERICAN VETERINARY PRODUCTS"
+1999,DCM_1999,131,COLUMBINE PRODUCTS INC,400 S Summit View Dr,ok,,,,31611;326121,yes,entry and codes as parsed
+1999,DCM_1999,132,DH DESIGNS INC,1220 Blue Spruce Dr Ste 1,ok,,,,33995;332117;337214;331316,yes,entry and codes as parsed
+1999,DCM_1999,133,HIXON MANUFACTURING & SUPPLY CO,1001 Smithfield Dr,ok,,,,332721,yes,entry and codes as parsed
+1999,DCM_1999,133,ION EDGE CORP,513 N Link Ln # B,ok,,,,332813;332812,yes,entry and codes as parsed
+1999,DCM_1999,133,JR RACE CAR ENGINEERING,638 N Hollywood St,ok,,,,336991,yes,entry and codes as parsed
+1999,DCM_1999,133,PO KEETON INDUSTRIES INC,300 Lincoln Ct,fix,KEETON INDUSTRIES INC,,,333912;54133,yes,"KEETON INDUSTRIES INC, 333912 Recreational & aquaculture equipment; 32192 belongs to L & L LUMBER below"
+1999,DCM_1999,134,MOUNTAIN STATES ELECTRONICS INC,2107 S College Ave,ok,,,,333319;334413,yes,entry and codes as parsed
+1999,DCM_1999,134,PERNICKA CORP,112 Racquette Dr,ok,,,,334519;33322;334516,yes,314912 belongs to PETERSON CANVAS below
+1999,DCM_1999,134,2OINT FIVE WINDOWS INC | |,,fix,POINT FIVE WINDOWS INC,1304 DUFF DR,,321911;332321,yes,"1304 Duff Dr, Fort Collins CO 80524; 332321 storm windows"
+1999,DCM_1999,135,"RAM ELECTRONICS CORP ,",1800 E Prospect Rd,ok,,,,336322,yes,entry and codes as parsed
+1999,DCM_1999,135,SHAW SIGN & AWNING INC,1314 Webster Ave,ok,,,,33995;332322;339943,yes,entry and codes as parsed
+1999,DCM_1999,135,SIEMENS ENERGY & AUTOMATION INC,333 W Drake Rd,ok,,,,333319;335999;335313;335312,yes,entry and codes as parsed
+1999,DCM_1999,136,TECHNICAL MOLDED PRODUCTS INC {,3713 Canal Dr,ok,,,,31611;326121;334510,yes,entry and codes as parsed
+1999,DCM_1999,136,TELEDYNE WATER PIK,1730 E Prospect Rd,ok,,,,339114;323110;335211;326191,yes,326191 Filtration--consumer
+1999,DCM_1999,136,rWALKER MANUFACTURING CO |,,fix,WALKER MANUFACTURING CO,5925 E HARMONY RD,,333112;333111,yes,"5925 E Harmony Rd, Fort Collins CO 80528; 333112 riding lawnmowers"
+1999,DCM_1999,137,YANT MANUFACTURING INC,124 Racquette Dr,ok,,,,333298;333992;33271;332322,yes,33271 Precision laser cut parts also printed
+1999,DCM_1999,138,COLORADO PACIFIC INDUSTRIES INC DYNAMIC MOLDING INC,715 Denver Ave,fix,COLORADO PACIFIC INDUSTRIES INC,,,321114,no,"321114 Wood preserving only; row merges DYNAMIC MOLDING INC, 1106 BOISE AVE UNIT D, LOVELAND 80537, 326121 (hazardous); other codes are from neighbours"
+1999,DCM_1999,139,L&L ASSEMBLIES INC,3360 E County Road 20C,ok,,,,333319,yes,"Name, address and codes as printed"
+1999,DCM_1999,139,LOVELAND TOOL & DIE INC,900 Josephine Ct # 1,ok,,,,333511;326121,yes,"""333511:Special dies, tools, jigs & fixtures""; ""326121:Die cutting"""
+1999,DCM_1999,139,PRAXAIR INC,950 Des Moines Ave,ok,,,,32512,yes,"Name, address and codes as printed"
+1999,DCM_1999,139,PROBE TEST FIXTURES INC,146 Barberry Pl,ok,,,,334416;333319,yes,"Name, address and codes as printed"
+1999,DCM_1999,140,SUPER VACUUM MANUFACTURING CO 1997 Pop,,fix,SUPER VACUUM MANUFACTURING CO,1303 E 11TH ST,LOVELAND,333412;336211;336321;331524,yes,"Printed under Loveland: ""1303 E 11th St, Loveland CO 80537-5051""; ""333412:Smoke ejectors""; 311612 belongs to another entry"
+1999,DCM_1999,142,GOLDEN ALUMINUM,1405 14TH St,ok,,,,331315,yes,"Name, address and codes as printed"
+1999,DCM_1999,142,"ER, BUSINESS RESEARCH DIVISION",PO Box 1000,fix,MEADOWLARK OPTICS,,,333314,yes,"Parsed name was the page footer; PO Box 1000, Frederick, ""333314:Optical instruments""; mailing address printed as 7460 Weld County Rd #1, Longmont 80501"
+1999,DCM_1999,144,FARMLAND INDUSTRIES INC,1110 16 Rd,fix,,248 HIGHWAY 6 AND 50,,311119,no,"""248 Highway 6 And 50, Fruita""; only code ""311119:Prepared feeds""; the other codes and 1110 16 Rd belong to other entries"
+1999,DCM_1999,145,BRATTON WINDOW & DOOR,1921 70 Bus Loop,fix,,1921 I 70 BUS LOOP,,327215;332321;332322;321911,yes,"""1921 I 70 Bus Loop, Grand Junction"""
+1999,DCM_1999,145,CACTUS COATINGS INC,1031 S 15TH St,ok,,,,327112;323113;32551,yes,"""32551:Paint & coating""; 314912 and 314121 belong to Canvas Products Co below"
+1999,DCM_1999,145,CAPCO INC,1328 Winters Ave,ok,,,,334414;332995;334412;33422,yes,"Name, address and codes as printed"
+1999,DCM_1999,145,COMPONENTS SPECIALTIES INC,2520 Weslo Ct,ok,,,,333319;335311;335313;335314,yes,"Name, address and codes as printed"
+1999,DCM_1999,145,D&M WIRE ROPE INC,722 Scarlet Dr,ok,,,,332117;332618;314991,yes,"Name, address and codes as printed"
+1999,DCM_1999,146,HEIRLOOMS OF TOMORROW,304 W Main St,ok,,,,336991;339932,yes,"Name, address and codes as printed"
+1999,DCM_1999,146,OME STYLE BAKERY OF GRAND JUNCTION | il,,fix,HOME STYLE BAKERY OF GRAND JUNCTION,924 N 7TH ST,GRAND JUNCTION,311812,no,"""924 N 7th St, Grand Junction CO 81501""; only code ""311812:Bakery goods""; the others are House of Marble below"
+1999,DCM_1999,147,LIFT INDUSTRIES IMC,2322 1-70 Frontage Rd,fix,,2322 I-70 FRONTAGE RD,,334418;333295;333319,yes,"""2322 I-70 Frontage Rd""; name printed LIFT INDUSTRIES IMC"
+1999,DCM_1999,148,THERMO VISION COLORADO eo) |,30 SYSTEMS INC m ie 970-257-4500 iy 805 Falcon Way,fix,3D SYSTEMS INC,,,333293,yes,"Row merges two entries; phone 970-257-4500, 805 Falcon Way, 81506 and ""333293:Printing trades machinery"" are 3D Systems Inc. The other, Thermo Vision Colorado (2527 Foresight Cir, 81505), prints only 334516"
+1999,DCM_1999,149,PALISADE MARBLE INC,3843 Highway 6 And 24,ok,,,,327991;325991,yes,"Name, address and codes as printed"
+1999,DCM_1999,149,A-1 ORGANICS,16350 County Road 76,ok,,,,325314;51224,yes,"""325314:Premium 3 composted organic materials""; ""51224:Organic waste reduction"""
+1999,DCM_1999,149,AGLAND INC,260 Factory Rd,ok,,,,311119;325314;31332,yes,"Name, address and codes as printed"
+1999,DCM_1999,150,BRUSH FIRE ART STUDIO |,331 E Ze 8TH St,fix,BRUSH FIRE ART STUDIO,815 23RD AVE,,327112;327122,no,"""815 23rd Ave, Greeley""; ceramic products and tiles only; 331 E 8th St and 333314, 33992, 334519 belong to Burris Co Inc below"
+1999,DCM_1999,151,ELECTRONIC FAB TECHNOLOGY CORP,7251 4TH St,ok,,,,333319;335999;334119,yes,"Name, address and codes as printed"
+1999,DCM_1999,151,J W BREWER TIRE CO,1985 2ND Ave,ok,,,,332212,yes,"Name, address and codes as printed"
+1999,DCM_1999,152,PHELPS-TOINTON INC ROSEN OF COLORADO INC,822 7TH St Weld County Greeley Metro. M Ste 700,fix,PHELPS-TOINTON INC,822 7TH ST STE 700,,327332;332117;332439;321911,yes,"""822 7th St Ste 700, Greeley""; ""332117:Fabricated metal products""; other codes belong to Rosen of Colorado and other entries"
+1999,DCM_1999,153,TRI-CITY ELECTRIC CO,813 E 18TH St Ste 6,ok,,,,335999;333319,yes,"Name, address and codes as printed"
+1999,DCM_1999,153,COLORADO DOOR CONTROL,117 E Charlotte St,ok,,,,333298,yes,"Name, address and codes as printed"
+1999,DCM_1999,153,JOHN EWING CO,401 N 1ST St,ok,,,,325411;311119;325412;325611,yes,"""325411:Medicinals & botanicals"" printed first"
+1999,DCM_1999,155,GORDON COMPOSITES INC,2350 te Air Park Way,fix,,2350 AIR PARK WAY,,32613,yes,"""2350 Air Park Way, Montrose"""
+1999,DCM_1999,155,MONTROSE DECORATING CENTER,2180 E Highway 50,ok,,,,326192;33792;327122;32791,yes,"Name, address and codes as printed"
+1999,DCM_1999,156,TRIENCO INC,205 Apollo Rd,ok,,,,334513;334519;33321,yes,"Name, address and codes as printed"
+1999,DCM_1999,156,PRATT MEDICAL INC 33291,404 N 4TH St,fix,PRATT MEDICAL INC,,,314999;336322;334611,yes,"""336322:Engine electrical equipment""; also ""334611:Prepackaged software"""
+1999,DCM_1999,159,LEVITON MANUFACTURING,506 Meadowland Way,ok,,,,335999;335931;335932;333319,yes,"Name, address and codes as printed"
+1999,DCM_1999,159,PORTEC INC,1 Forge Rd,ok,,,,333922;334511,yes,"""333922:Misc fabricated wire products""; 81212 is the ZIP; also 334511"
+1999,DCM_1999,159,SENTRY SIREN INC,2812 N 9TH St,ok,,,,33429;333319,yes,"Name, address and codes as printed"
+1999,DCM_1999,159,GRAND JUNCTION CONCRETE PIPE C,825 Chambers,ok,,,,326122,yes,"Name, address and codes as printed"
+1999,DCM_1999,160,GEOGRAPHIC,PO Box 3610,fix,BOYATT GLASS CO INC,,,327211;332722,yes,"Name junk; PO Box 3610, 80517 and ""327211:Windows"", ""332722:Screens"" match only Boyatt Glass Co Inc; other codes belong to entries below; a street is printed as mailing address"
+1999,DCM_1999,161,MOUNTAIN PARK CONCRETE INC,919 County Rd,ok,,,,32732;333911,yes,"Name, address and codes as printed"
+1999,DCM_1999,161,MARTIN & SHAFT CO,170 Exit 243,fix,,I70 EXIT 243,,332995,yes,"""I70 Exit 243, Idaho Springs""; ""332995:Fuse lighters"""
+1999,DCM_1999,163,THE MILL & CABINET SHOP,348 H St,ok,,,,33711;337122;331528;332322,yes,"Name, address and codes as printed"
+1999,DCM_1999,163,LG EVERIST INC ),28630 Hwy 9,fix,LG EVERIST INC,,SILVERTHORNE,327991;33312,yes,"Heading SILVERTHORNE; ""28630 Hwy 9""; ""33312:Concrete production"""
+1999,DCM_1999,165,JURGENS INC,211 Sania Fe Dr,fix,,211 SANTA FE DR,,331222;23599,yes,"""211 Santa Fe Dr, Pueblo""; ""331222:Steel wire""; ""23599:Special trade contractors"""
+1999,DCM_1999,166,MCKINNEY CONCRETE PRODUCTS INC,2700 N Freeway,ok,,,,327331;332321,yes,"Name, address and codes as printed"
+1999,DCM_1999,167,STYLE CRAFT ENTERPRISES INC,130 E Industrial Blvd,ok,,,,339991;326113,yes,"Name, address and codes as printed"
+1999,DCM_1999,168,C&L CONTAINER CO,,fix,,31 JEFFERSON ST,,314911;326121;322231,yes,"""31 Jefferson St, Monte Vista CO 81144""; ""326121:Paper & polypropylene bags"""
+1999,DCM_1999,169,ENVIRONMENTAL LINERS INC,2009 Industrial Rd,ok,,,,314912;326199,yes,"Name, address and codes as printed"
+1999,DCM_1999,170,BASIN CO-OP INC,26103 Highway 160,ok,,,,311119;325311;325312;325314,yes,"""325311:Nitrogenous fertilizers"" also printed"
+1999,DCM_1999,170,BULA INC DURANGO HAT CO INC,1022 Main Ave,fix,BULA INC,72 SUTTLE ST,,315991;315211,no,"""72 Suttle St, Durango 81301-7947""; headwear and shirts only; row had run on into the entries below (1022 Main Ave is Carvers; Durango Hat Co is a separate entry, 315991, 315999, 316219)"
+1999,DCM_1999,171,GLASS TECHNOLOGY INC,434 Turner Dr,ok,,,,33322,yes,"Name, address and codes as printed"
+1999,DCM_1999,171,SENPROCO INC,688 Animas View Dr,ok,,,,325611,yes,"Name, address and codes as printed"
+1999,DCM_1999,171,SOUTHWEST ICE INC,246 Bodo Dr,ok,,,,312113,no,"""312113:Block & cube ice"" only; 333319 belongs to Stoneage Inc below"
+1999,DCM_1999,171,VALLEY T-SHIRT & TROPHY,999 Highway 172,ok,,,,314999;33995;332211,yes,"Name, address and codes as printed"
+1999,DCM_1999,172,SPIT N WHITTLE INC,560 W Menefee,ok,,,,326199,yes,"Name, address and codes as printed"
+1999,DCM_1999,172,WESTERN EXCELSIOR CORP,PO Box 532,ok,,,,321113;31611;332812,yes,"""PO Box 532""; ""332812:Erosion control products""; mailing address printed as 901 W Grand Ave, Mancos"
+1999,DCM_1999,172,KALI PRESS,,fix,,PO BOX 2169,,51113;325411,yes,"""PO Box 2169, Pagosa Springs CO 81147""; ""325411:Medicinal & botanical"""
+1999,DCM_1999,173,in VALLEY ELECTRIC SUPPLY,3760 Highway 82,fix,VALLEY ELECTRIC SUPPLY,,,333319,yes,"""3760 Highway 82""; ""333319:Electric equipment & supply manufacture"""
+1999,DCM_1999,174,LAMSON DESIGNS DUKE DESIGN INC,601 W 2ND St Ste C,fix,LAMSON DESIGNS,,,316219;316211;333319,yes,"""333319:Prototype, product development""; 315191 is Duke Design Inc (Steamboat Springs), the rest belong to other entries"
+1999,DCM_1999,174,WHITE RIVER NAHCOLITE MINERALS LTD 970-879-0169,3505 County Rd,fix,WHITE RIVER NAHCOLITE MINERALS LTD,,,325188,yes,"""325188:Sodium bicarbonate"" only; 333319 belongs to another entry"
+1999,DCM_1999,175,SORE SADDLE CYCLERY INC,PO Box 772480,ok,,,,336991,yes,"""PO Box 772480""; mailing address printed as 1136 Yampa, Steamboat Springs; ""336991:Mountain, road, tandem bicycles"""

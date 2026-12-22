@@ -595,6 +595,9 @@ def test_tract_panel_firm_counts_recompute_from_sites():
     FE = "Chemicals|Petroleum refining|Rubber & plastics|Primary metals|Fabricated metals|Industrial machinery|Transportation equipment"
     f = f.merge(sp[["site_id", "GEOID"]], on="site_id"); f["haz"] = f.sectors.fillna("").str.contains(FE)
     assert not (f.haz & ~(f.hazardous == True)).any()                         # noqa: E712  F&E sector firms are all flagged hazardous
+    # from 1970 a firm counts in a decade when it is LISTED in it, not when its first and last listings span it (rebuild of 22 Dec 2026)
+    L = csv(RES / "CO_directory_listings_1961-2002.csv", usecols=["site_id", "estab_id", "year", "fe_hazard"])
+    L = L[L.site_id.notna()].merge(sp[["site_id", "GEOID"]], on="site_id"); L["haz"] = L.fe_hazard == True   # noqa: E712
     h = hist_fe_street()
     hp = g.sjoin(points(h[["hfirm", "first_year", "last_year", "lon", "lat"]]), T, predicate="within", how="inner").drop_duplicates("hfirm")
     for y, (a, b) in PANEL_WIN.items():
@@ -602,7 +605,7 @@ def test_tract_panel_firm_counts_recompute_from_sites():
         if y <= 1960:
             mine = hp[(hp.first_year <= b) & (hp.last_year >= a)].groupby("GEOID").size()
         else:
-            w = f[(f.first_year <= b) & (f.last_year >= a)]
+            w = L[L.year.between(a, b)].groupby(['site_id', 'estab_id', 'GEOID'], as_index=False).haz.any()
             mine = w[w.haz].groupby("GEOID").size()
             tot = w.groupby("GEOID").size().reindex(pub.index).fillna(0)
             assert abs(tot.sum() - pub.firms_all.sum()) <= 0.01 * pub.firms_all.sum(), y
@@ -936,8 +939,8 @@ def test_statewide_regional_shares_recompute():
     reg = {"031": "Denver", "041": "Colorado Springs (El Paso)", "101": "Pueblo", "077": "Grand Junction (Mesa)"}
     reg.update({k: "Denver suburbs" for k in ("001", "005", "014", "035", "059")}); reg.update({k: "Boulder, Larimer, Weld" for k in ("013", "069", "123")})
     s = sites(); s = s[(s.fe_hazard == True) & s.lat.notna() & s.geo_level.isin(["address", "address_approx"])]   # noqa: E712
-    # a blank GEOID falls into 'rest of Colorado': right for S11671 (Durango, a tract the EnviroScreen layer does not hold), wrong for any other site
-    assert set(s[~s.GEOID.str.fullmatch(r"08\d{9}").eq(True)].site_id) <= {"S11671"}
+    # a blank GEOID falls into 'rest of Colorado': right for S11689 (Durango, a tract the EnviroScreen layer does not hold), wrong for any other site
+    assert set(s[~s.GEOID.str.fullmatch(r"08\d{9}").eq(True)].site_id) <= {"S11689"}
     sy = csv(APP / "site_years.csv"); sy = sy[sy.year.isin(COMPLETE_EDITIONS)].merge(s[["site_id", "GEOID"]], on="site_id")
     sy["region"] = sy.GEOID.str[2:5].map(reg).fillna("rest of Colorado")
     n = sy.groupby(["year", "region"]).site_id.nunique()

@@ -1,25 +1,25 @@
 file,measure,group,n,adj_mean_age_at_death
-"DMF (men, deaths 1975 on)",1929 zoning district,commercial,365,80.13
-"DMF (men, deaths 1975 on)",1929 zoning district,industrial,443,79.64
-"DMF (men, deaths 1975 on)",1929 zoning district,residence,7582,80.93
-"DMF (men, deaths 1975 on)",1938 HOLC grade,A,389,82.06
-"DMF (men, deaths 1975 on)",1938 HOLC grade,B,1201,81.11
-"DMF (men, deaths 1975 on)",1938 HOLC grade,C,3668,81.25
-"DMF (men, deaths 1975 on)",1938 HOLC grade,D,2451,80.07
-"DMF (men, deaths 1975 on)",1938 HOLC grade,ungraded,681,80.28
-"DMF (men, deaths 1975 on)",Hazardous trades to 1940,hazardous trade within 500 m,2457,80.4
-"DMF (men, deaths 1975 on)",Hazardous trades to 1940,none within 500 m,5933,81.01
-"DMF (men, deaths 1975 on)",Industrial land 1937,10%+ industrial within 250 m,805,79.52
-"DMF (men, deaths 1975 on)",Industrial land 1937,under 10%,7585,80.97
-"Numident (men and women, deaths 1988-2005)",1929 zoning district,commercial,545,81.43
-"Numident (men and women, deaths 1988-2005)",1929 zoning district,industrial,766,81.87
-"Numident (men and women, deaths 1988-2005)",1929 zoning district,residence,12065,81.96
-"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,A,608,81.98
-"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,B,2014,82.11
-"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,C,5841,82.01
-"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,D,3976,81.63
-"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,ungraded,937,82.14
-"Numident (men and women, deaths 1988-2005)",Hazardous trades to 1940,hazardous trade within 500 m,3717,81.83
-"Numident (men and women, deaths 1988-2005)",Hazardous trades to 1940,none within 500 m,9659,81.97
-"Numident (men and women, deaths 1988-2005)",Industrial land 1937,10%+ industrial within 250 m,1228,81.64
-"Numident (men and women, deaths 1988-2005)",Industrial land 1937,under 10%,12148,81.96
+"DMF (men, deaths 1975 on)",1929 zoning district,commercial,380,79.84
+"DMF (men, deaths 1975 on)",1929 zoning district,industrial,418,79.7
+"DMF (men, deaths 1975 on)",1929 zoning district,residence,7617,80.95
+"DMF (men, deaths 1975 on)",1938 HOLC grade,A,398,82.02
+"DMF (men, deaths 1975 on)",1938 HOLC grade,B,1212,81.2
+"DMF (men, deaths 1975 on)",1938 HOLC grade,C,3657,81.24
+"DMF (men, deaths 1975 on)",1938 HOLC grade,D,2466,80.09
+"DMF (men, deaths 1975 on)",1938 HOLC grade,ungraded,682,80.18
+"DMF (men, deaths 1975 on)",Hazardous trades to 1940,hazardous trade within 500 m,2480,80.41
+"DMF (men, deaths 1975 on)",Hazardous trades to 1940,none within 500 m,5935,81.01
+"DMF (men, deaths 1975 on)",Industrial land 1937,10%+ industrial within 250 m,793,79.34
+"DMF (men, deaths 1975 on)",Industrial land 1937,under 10%,7622,80.99
+"Numident (men and women, deaths 1988-2005)",1929 zoning district,commercial,548,81.56
+"Numident (men and women, deaths 1988-2005)",1929 zoning district,industrial,742,81.8
+"Numident (men and women, deaths 1988-2005)",1929 zoning district,residence,12101,81.95
+"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,A,612,81.94
+"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,B,2044,82.12
+"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,C,5813,82.01
+"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,D,3987,81.66
+"Numident (men and women, deaths 1988-2005)",1938 HOLC grade,ungraded,935,82.08
+"Numident (men and women, deaths 1988-2005)",Hazardous trades to 1940,hazardous trade within 500 m,3729,81.85
+"Numident (men and women, deaths 1988-2005)",Hazardous trades to 1940,none within 500 m,9662,81.96
+"Numident (men and women, deaths 1988-2005)",Industrial land 1937,10%+ industrial within 250 m,1220,81.6
+"Numident (men and women, deaths 1988-2005)",Industrial land 1937,under 10%,12171,81.96

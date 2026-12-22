@@ -84,3 +84,19 @@ the mailing or P O box line, of a parent firm's line or of another entry.
   80302), and the ZIP of another line (mailing line, a parent firm's out-of-state address).
 - A blind re-check of 100 readings (50 per edition) by reviewers who did not do the first pass is in
   data/results/scan_review_zip_check_2026-12-21.csv.
+
+## 22 December 2026: two transcribed pages and the listings the rebuild made hazardous
+
+- **1986, printed pages 38 and 39.** The two-page scan p020.png had been cut 138 pixels to the right of its fold, through a column of
+  text. The cut is corrected (pipeline/volumes.py), and because these OCR files predate it, the 53 listings of page 38 (three
+  columns) and of the first column of page 39 were transcribed from the page image: data/raw/dcm_transcribed_pages.csv, which
+  parse_all.py puts in place of the parsed text. Owners' and officers' names are not transcribed. The 9 review rows of the garbled
+  listings were replaced by 22 rows (verdict ok) for the hazardous-sector listings of the transcription, in both review files.
+- **402 listings that entered the hazardous sectors** when two coding errors were corrected: 329 of 1999 (the printed NAICS code had
+  been replaced by a guess from the product line) and 73 of 1990 and 1992 (the code stood before a misread "(foreign)" or "(local)").
+  They were read on 209 page images under the rules above, in seven chunks, and their rows are appended.
+  Result: 258 ok, 143 fix, 1 not a listing; 30 print no hazardous-sector code of their own (it belonged to a neighbouring entry).
+- A blind re-check of 50 of them by a reader who did not do the first pass agrees on the sector status, the printed codes, the street
+  and the town of all 50 (data/results/scan_review_check_2026-12-22.csv).
+- In the 1999 edition the parser sometimes runs two neighbouring entries together. The row is then decided for the firm named first;
+  the second firm is named in the note and has no row of its own.

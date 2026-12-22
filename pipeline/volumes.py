@@ -54,7 +54,8 @@ VOLUMES = {
 # printed pages before OCR, so that every parser sees one printed page per image; value = {original image: gutter x}
 # for spreads whose fold the automatic search misses (checked by eye: the first 2002 spread holds the last, nearly empty
 # page of the alphabetical section on the left, so the blank half-page and the gutter form one quiet band, 880-1385 px)
-SPREAD_VOLUMES = {'DCM_1986': {}, 'DCM_2002': {'p002.png': 1360}}
+# (1986 p020.png: the automatic search found the gap inside the first column of the right-hand page, x=1463; the fold is at about 1325)
+SPREAD_VOLUMES = {'DCM_1986': {'p020.png': 1325}, 'DCM_2002': {'p002.png': 1360}}
 # what each edition prints: 1966 gives a product description but no SIC code (codes are inferred, never 'directory');
 # only 1999 and 2002 print NAICS codes (in the SIC-era editions a 5-6 digit number is a house number or a ZIP)
 NO_PRINTED_CODES = {1966}

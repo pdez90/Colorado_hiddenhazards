@@ -10,9 +10,9 @@
   expect: 31
 - id: h_readme_full_inventory_net_effect
   file: README.md
-  text: "with the full scans of December 2026 it has 4,958, 1,806 and 1,406"
+  text: "5,050, 1,782 and 1,389"
   check: "(lambda s: (lambda f: [len(f), (f.radar == 'Not on any list').sum(), ((f.radar == 'Not on any list') & (f.confidence == 'high')).sum()])(s[s.fe_hazard == 'TRUE']))(load('data/full_inventory/sites.csv', as_str=True))"
-  expect: [4958, 1806, 1406]
+  expect: [5050, 1782, 1389]
 - id: h_readme_full_inventory_largest_firm
   file: README.md
   text: "largest firm now 31 listings"
@@ -50,13 +50,13 @@
   expect: [120, 53]
 - id: h_readme_health_placebo_prose
   file: README.md
-  text: "(life expectancy −0.42 years per SD and heart disease +3.1, both p < 0.05; diabetes +1.8, p = 0.07)"
+  text: "(life expectancy −0.50 years per SD, heart disease +3.6 and diabetes +2.3, all p < 0.05)"
   check: "(lambda p: [p[p.outcome == 'Life expectancy (years)'].z_placebo_b.iloc[0], p[p.outcome == 'Heart disease (index)'].z_placebo_b.iloc[0], p[p.outcome == 'Diabetes (index)'].z_placebo_b.iloc[0], p[p.outcome.isin(['Life expectancy (years)', 'Heart disease (index)', 'Diabetes (index)'])].z_placebo_p.max()])((lambda h: h[h.model == 'M4 +placebo'])(load('data/results/health_models.csv')))"
-  expect: [-0.42, 3.1, 1.8, 0.07]
+  expect: [-0.50, 3.6, 2.3, 0.02]
   tol: [0.005, 0.05, 0.05, 0.05]
 - id: h_readme_mortality_bg_prose_ratios
   file: README.md
-  text: "(natural causes 1.046 per SD, 95% CI 1.009–1.084, p = 0.014; all causes 1.045, 1.010–1.081, p = 0.012), the\nhigh-confidence subset carries none (1.020, 0.983–1.058), and known historical sites none (1.013). The non-hazardous-manufacturer\nplacebo is larger (1.064, 1.022–1.108), and with it in the model the hidden-site ratio is no longer\ndistinguishable from 1 (1.034, 0.995–1.075)"
+  text: "(natural causes 1.046 per SD, 95% CI 1.008–1.085, p = 0.018; all causes 1.045, 1.009–1.083, p = 0.014), the\nhigh-confidence subset carries none (1.023, 0.985–1.063), and known historical sites none (1.014). The non-hazardous-manufacturer\nplacebo is larger (1.069, 1.028–1.110), and with it in the model the hidden-site ratio is no longer\ndistinguishable from 1 (1.033, 0.992–1.075)"
   check: >-
     (lambda m: (lambda g: [g('deaths_nat', 'M4 +hidden').z_hidden_rr, g('deaths_nat', 'M4 +hidden').z_hidden_lo, g('deaths_nat', 'M4 +hidden').z_hidden_hi,
     g('deaths_all', 'M4 +hidden').z_hidden_rr, g('deaths_all', 'M4 +hidden').z_hidden_lo, g('deaths_all', 'M4 +hidden').z_hidden_hi,
@@ -65,17 +65,17 @@
     g('deaths_nat', 'Placebo: M2 +non-hazardous mfrs').z_placebo_rr, g('deaths_nat', 'Placebo: M2 +non-hazardous mfrs').z_placebo_lo, g('deaths_nat', 'Placebo: M2 +non-hazardous mfrs').z_placebo_hi,
     g('deaths_nat', 'M4 +placebo').z_hidden_rr, g('deaths_nat', 'M4 +placebo').z_hidden_lo, g('deaths_nat', 'M4 +placebo').z_hidden_hi])(
     lambda o, k: m[(m.outcome == o) & (m.model == k)].iloc[0]))(load('data/results/mortality_bg_models.csv'))
-  expect: [1.046, 1.009, 1.084, 1.045, 1.01, 1.081, 1.02, 0.983, 1.058, 1.013, 1.064, 1.022, 1.108, 1.034, 0.995, 1.075]
+  expect: [1.046, 1.008, 1.085, 1.045, 1.009, 1.083, 1.023, 0.985, 1.063, 1.014, 1.069, 1.028, 1.11, 1.033, 0.992, 1.075]
 - id: h_readme_mortality_bg_natural_reaches_threshold
   file: README.md
-  text: "(natural causes 1.046 per SD, 95% CI 1.009–1.084, p = 0.014; all causes 1.045, 1.010–1.081, p = 0.012)"
+  text: "(natural causes 1.046 per SD, 95% CI 1.008–1.085, p = 0.018; all causes 1.045, 1.009–1.083, p = 0.014)"
   check: "(lambda m: [round(m[(m.outcome == o) & (m.model == 'M4 +hidden')].z_hidden_p.iloc[0], 3) for o in ('deaths_nat', 'deaths_all')])(load('data/results/mortality_bg_models.csv'))"
-  expect: [0.014, 0.012]
+  expect: [0.018, 0.014]
 - id: h_readme_mortality_bg_table_rows_all_cause
   file: README.md
-  text: "| all-cause | M4 +placebo | 1.034 (0.996–1.073) | 1.013 (0.970–1.059) | 1.044 (0.998–1.091) | 0.991 (0.954–1.029) | 31396.6 |"
+  text: "| all-cause | M4 +placebo | 1.033 (0.994–1.074) | 1.012 (0.968–1.058) | 1.047 (1.003–1.093)* | 0.990 (0.954–1.028) | 31395.1 |"
   check: "(lambda r: [r.z_hidden_rr, r.z_hidden_lo, r.z_hidden_hi, r.z_known_hist_rr, r.z_known_hist_lo, r.z_known_hist_hi, r.z_placebo_rr, r.z_placebo_lo, r.z_placebo_hi, r.z_cleanup_rr, r.z_cleanup_lo, r.z_cleanup_hi, r.aic, int(r.z_placebo_p < 0.05)])((lambda m: m[(m.outcome == 'deaths_all') & (m.model == 'M4 +placebo')].iloc[0])(load('data/results/mortality_bg_models.csv')))"
-  expect: [1.034, 0.996, 1.073, 1.013, 0.97, 1.059, 1.044, 0.998, 1.091, 0.991, 0.954, 1.029, 31396.6, 0]
+  expect: [1.033, 0.994, 1.074, 1.012, 0.968, 1.058, 1.047, 1.003, 1.093, 0.99, 0.954, 1.028, 31395.1, 1]
 - id: h_readme_mortality_bg_md_is_the_readme_table
   file: README.md
   text: "| natural-cause | M2 +regulated |  |  |  | 1.027 (0.993–1.062) | 30736.1 |"
@@ -103,10 +103,9 @@
   expect: [0.031, 0.063, 0.14]
 - id: h_readme_r_vs_python_address_keys
   file: README.md
-  text: "to 0.0 m on all 45,845 address keys"
+  text: "to 0.0 m on all 44,224 address keys"
   check: "len(load('data/geocoder/geocode_keys_with_python_results.csv', as_str=True))"
-  expect: [45845]
-  # the key file again has 38,417 keys (rebuild of 19 Nov); the README says the R-vs-Python comparison itself predates the complete-edition switch
+  expect: [44224]
 - id: h_readme_sanborn_sheets_and_ordinances
   file: README.md
   text: "The 152 sheets of the 1903–04 atlas"
@@ -128,9 +127,9 @@
   expect: [3.8, 5.8, 11.0]
 - id: h_app_enlistment_schooling_hazardous_trade
   file: app/app.R
-  text: "about a third of a year less (−0.28, −0.43 to −0.14)"
+  text: "about a third of a year less (−0.28, −0.42 to −0.13)"
   check: "(lambda r: [r.estimate, r.lo, r.hi])((lambda e: e[(e.outcome == 'Years of schooling at enlistment') & (e['sample'] == 'Men born 1905-1927') & (e.exposure == 'Hazardous trade within 500 m (to 1940)')].iloc[0])(load('app/data/enlistment_models.csv')))"
-  expect: [-0.28, -0.43, -0.14]
+  expect: [-0.28, -0.42, -0.13]
 - id: h_app_holc_ungraded_zones
   file: app/app.R
   text: "holding 16% of HOLC's land area and 15% of the 1940 population but 86% of the pre-map hazardous trades (the Industrial zone alone: 12% of the land, 6% of the population)"
@@ -138,43 +137,48 @@
   expect: [16, 15, 86, 12, 6]
 - id: h_app_districts_17_to_330
   file: app/app.R
-  text: "The number of districts rises from 17 to 330"
+  text: "The number of districts rises from 17 to 329"
   check: "(lambda g: [g[g.census == 1880].EDs.iloc[0], g[g.census == 1940].EDs.iloc[0]])((lambda d: d[d.group.str.startswith('dissimilarity')])(load('app/data/ed_year_groups.csv')))"
-  expect: [17, 330]
+  expect: [17, 329]
 - id: h_app_ed_geocoding_1900
   file: app/app.R
-  text: "About 72% of the 1900 addresses geocode at street level"
+  text: "About 69% of the 1900 addresses geocode at street level"
   check: "(lambda r: 100 * r.geocoded / r.addresses)(load('data/results/denver_eds/ed_geocoding_R.csv').query('year == 1900').iloc[0])"
-  expect: 72
+  expect: 69
 - id: h_app_freeway_path_hispanic
   file: app/app.R
-  text: "were far more Hispanic (15%) than the rest of Denver (4%), though addresses on later-cleared land were not (2%)"
+  text: "were far more Hispanic (15%) than the rest of Denver (4%), though addresses on later-cleared land were not (3%)"
   check: "(lambda d: [d[d.address.str.startswith('in a later freeway')].pct_hispanic.iloc[0], d[d.address == 'elsewhere'].pct_hispanic.iloc[0], d[d.address.str.startswith('on land cleared')].pct_hispanic.iloc[0]])(load('app/data/censoc_ext_displacement_who.csv'))"
-  expect: [15, 4, 2]
+  expect: [15, 4, 3]
 
 # ------------------------------------------------------------------ manuscript prose (tables are under test_paper_tables.py)
 - id: h_paper_sites_colorado_and_denver
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "they yield 4,790 Colorado sites in the hazardous sectors after linking listings across editions within 30 m, 1,255 of them in the City and County of Denver"
   check: "[len(fe_sites()), len(load('data/results/site_fate/site_fate_denver.csv'))]"
   expect: [4790, 1255]
 - id: h_paper_hidden_share
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "1,712 of the 4,790 sites (35.7%) match no record, but 1,219 of the 3,078 matched sites (40%)"
   check: "[len(hidden_sites()), len(fe_sites()), 100 * len(hidden_sites()) / len(fe_sites()), len(fe_sites()) - len(hidden_sites())]"
   expect: [1712, 4790, 35.7, 3078]
 - id: h_paper_cbp_ratios
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "0.75 (1992) to 1.25 (1976) as many Colorado hazardous-sector establishments as CBP counts (with CBP's suppressed cells imputed as in Eckert et al. 2021) (1977 1.11, 1983 1.14, 1988 0.94, 1990 1.02, 2002 1.19); the one partial edition of those years, 1984, lists 0.60"
   check: "(lambda s: [s[s.year == y].ratio_haz.iloc[0] for y in (1992, 1976, 1977, 1983, 1988, 1990, 2002, 1984)])(load('app/data/cbp_vs_directory_state.csv'))"
   expect: [0.75, 1.25, 1.11, 1.14, 0.94, 1.02, 1.19, 0.60]
 - id: h_paper_ed_firms_and_districts
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "(38, 34, 22, 146, 51 and 81 firms), and 10, 19, 14, 38, 32 and 38 districts contain one"
   check: "(lambda f, g: [int((f.census == y).sum()) for y in (1880, 1900, 1910, 1920, 1930, 1940)] + [g[(g.census == y) & (g.group == 'EDs with hazardous firms')].EDs.iloc[0] for y in (1880, 1900, 1910, 1920, 1930, 1940)])(load('app/data/denver_eds_firms.csv'), load('data/results/denver_eds/ed_year_groups.csv'))"
   expect: [38, 34, 22, 146, 51, 81, 10, 19, 14, 38, 32, 38]
 - id: h_paper_mapped_population_1940
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "(for example 317,663 of 322,780 in 1940). The resulting districts (17 in 1880, 128–330 in 1900–1940)"
   check: "(lambda g: [g[g.census == 1940].population.iloc[0], g[g.census == 1880].EDs.iloc[0], g[g.census == 1900].EDs.iloc[0], g[g.census == 1940].EDs.iloc[0]])((lambda d: d[d.group.str.startswith('dissimilarity')])(load('data/results/denver_eds/ed_year_groups.csv')))"
   expect: [317663, 17, 128, 330]
@@ -207,11 +211,13 @@
   tol: [0.005, 0.005, 0.005, 0.005, 0.5]
 - id: h_paper_site_fate_current_use
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "54% are still industrial parcels today, 26% are commercial, 13% residential and 4% vacant, and 58% are still zoned industrial"
   check: "(lambda s, z: [100 * s[s.use_now == u].n.sum() / s.n.sum() for u in ('Industrial / utility', 'Commercial / office', 'Residential', 'Vacant')] + [z[z.series.str.startswith('Manufacturers')].pct_zone_industrial.iloc[0], s.n.sum()])((lambda d: d[d.series.str.startswith('Manufacturers')])(load('data/results/site_fate/site_fate_summary.csv')), load('data/results/site_fate/site_fate_zoning.csv'))"
   expect: [54, 26, 13, 4, 58, 1255]
 - id: h_paper_residential_sites_unmatched
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "99 of those 169 (59%) match no record in any inventory searched"
   check: "(lambda r: [(r.radar == 'Not on any list').sum(), len(r), 100 * (r.radar == 'Not on any list').mean()])((lambda d: d[d.use_now == 'Residential'])(load('data/results/site_fate/site_fate_denver.csv')))"
   expect: [99, 169, 59]
@@ -222,16 +228,19 @@
   expect: [59293, 1241, 132051, 10395, 184, 24399]
 - id: h_paper_block_mortality_known_and_pre1960
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "the pre-1960 trades themselves are inversely associated statewide (0.958, 0.925–0.992; all causes 0.969, 0.938–1.000; Denver 0.978, 0.907–1.055)"
   check: "(lambda m: [v for s, o in (('Colorado', 'natural causes'), ('Colorado', 'all causes'), ('Denver', 'natural causes')) for v in m[m['sample'].str.startswith(s) & (m.outcome == o) & (m.model == 'M5 + pre-1960 trades') & (m.term == 'pre1960')].iloc[0][['rr', 'lo', 'hi']].tolist()])(load('data/results/health/mortality_block_models.csv'))"
   expect: [0.958, 0.925, 0.992, 0.969, 0.938, 1.0, 0.978, 0.907, 1.055]
 - id: h_paper_censoc_industrial_district
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "a difference that is no longer statistically clear (−0.72, −1.56 to 0.12)"
   check: "(lambda r: [r.years, r.lo, r.hi])((lambda c: c[c.file.str.startswith('DMF') & (c.term == 'zone_ind') & c.model.str.startswith('M2')].iloc[0])(load('data/results/censoc/censoc_models.csv')))"
   expect: [-0.72, -1.56, 0.12]
 - id: h_paper_censoc_linkage_haz500
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "(−0.92 percentage points, −1.38 to −0.46; DMF −0.48, −1.21 to 0.24)"
   check: "(lambda l: [v for o in ('linked_num', 'linked_dmf') for v in l[(l.outcome == o) & (l.term == 'haz_500')].iloc[0][['pct_points', 'lo', 'hi']].tolist()])(load('data/results/censoc/censoc_ext_linkage_models.csv'))"
   expect: [-0.92, -1.38, -0.46, -0.48, -1.21, 0.24]
@@ -248,6 +257,7 @@
   expect: [2860, 1494, 935, 62, 61, 1366, 120, 53, 49]
 - id: h_paper_pre1960_layer_counts
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "After the three reviews the pre-1960 layer holds 5,977 listings in 3,689 firm-locations, 584 of them placed at street level; 307 firm-locations are linked to the 1961–2002 directory, and 180 of its sites have a pre-1960 precursor."
   check: "(lambda l, s: [len(l), len(s), int((s.precision == 'street').sum()), int(s.link.notna().sum()), s.dcm_site.nunique()])(load('data/historical/CO_pre1960_hazardous_listings.csv'), load('data/historical/CO_pre1960_hazardous_sites.csv'))"
   expect: [5977, 3689, 584, 307, 180]
@@ -259,11 +269,13 @@
   tol: [0.05, 0.05]
 - id: h_paper_tract_firms_by_census
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "Firms located in the study tracts: 124 (1950), 42 (1960), 563 (1970), 898 (1980), 832 (1990), 790 (2000–2020, the 1983–92 sites)."
   check: "(lambda d: [int(d[d.census == y].firms.iloc[0]) for y in (1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020)])(load('data/results/denver_tracts/denver_tracts_models.csv'))"
   expect: [124, 42, 563, 898, 832, 790, 790, 790]
 - id: h_paper_first_arrival_cells
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "too few first arrivals occurred in 1900–1910 (7, because no edition survives for 1893–1909) and 1920–1930 (7) to tabulate, and the 1930–1940 row rests on 13 cells."
   check: "(lambda g: [int(g[(g['from'] == y) & g.group.str.startswith('first')].cells.iloc[0]) for y in (1900, 1920, 1930)])(load('data/results/descriptive/grid_first_arrival_1900_1940.csv'))"
   expect: [7, 7, 13]
@@ -271,46 +283,55 @@
 # ------------------------------------------------------------------ 18 Nov reconciliation (final inventory)
 - id: h_paper_ed_race_gradients
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "(−0.50 pooled, +0.01 controlled). Black Denverites were a small population, about 2.4–2.8% of the city in every census, so the gradient rests on few districts and the with/without comparison flips with them (Black shares were lower in firm districts in 1920, 1930 and 1940). The Hispanic gradient is small before 1920 and steepens to −3.44 in 1940, and it is not only a downtown gradient: with distance to downtown controlled it is −0.49 in 1920 and −2.25 in 1940 (both p < 0.05), −1.19 in 1930 (p = 0.11) and −1.07 pooled (p < 0.001)."
   check: "(lambda d: (lambda r: [r(0, 'pct_black').b_per_log_m, r(0, 'pct_black').b_cbd_ctrl, r(1940, 'pct_hisp').b_per_log_m, r(1920, 'pct_hisp').b_cbd_ctrl, r(1940, 'pct_hisp').b_cbd_ctrl, (lambda q: 0.05 if q < 0.05 else q)(max(r(1920, 'pct_hisp').p_cbd_ctrl, r(1940, 'pct_hisp').p_cbd_ctrl)), r(1930, 'pct_hisp').b_cbd_ctrl, r(1930, 'pct_hisp').p_cbd_ctrl, r(0, 'pct_hisp').b_cbd_ctrl, (lambda q: 0.001 if q < 0.001 else q)(r(0, 'pct_hisp').p_cbd_ctrl)])(lambda c, o: d[(d.census == c) & (d.outcome == o)].iloc[0]))(load('app/data/ed_distance_models.csv'))"
   expect: [-0.50, 0.01, -3.44, -0.49, -2.25, 0.05, -1.19, 0.11, -1.07, 0.001]
 - id: h_paper_ed_workers_gradient
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "(−0.24 per log m pooled, p = 0.042); with it, those workers lived clearly closer to them (−1.31 per log m)"
   check: "(lambda r: [r.b_per_log_m, r.p, r.b_cbd_ctrl])((lambda d: d[(d.census == 0) & (d.outcome == 'pct_haz_industry')].iloc[0])(load('app/data/ed_distance_models.csv')))"
   expect: [-0.24, 0.042, -1.31]
 - id: h_paper_ed_lodging_gradient
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "the lodging gradient all but disappears (−9.12 to −1.12 pooled, no longer significant)"
   check: "(lambda r: [r.b_per_log_m, r.b_cbd_ctrl, r.p_cbd_ctrl > 0.05])((lambda d: d[(d.census == 0) & (d.outcome == 'pct_boarders')].iloc[0])(load('app/data/ed_distance_models.csv')))"
   expect: [-9.12, -1.12, True]
 - id: h_paper_tract_first_arrival_1965_92
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "slightly poorer than (10.8% against 9.4% in 1970) and somewhat more owner-occupied than (58.0% against 53.8%) tracts that never had one, and those tracts then gained Hispanic residents faster (+9.5 points against +4.3) and lost owners at a similar rate (−5.0 against −4.4). The post-1965 sequence is consistent with residents following industry, or with both following cheap land, but with 32 arrival tracts and 20 comparison tracts"
   check: "(lambda t: (lambda a, n: [a.pct_poverty_1970, n.pct_poverty_1970, a.pct_owner_1970, n.pct_owner_1970, a.chg_hisp_1970_90, n.chg_hisp_1970_90, a.chg_owner_1970_90, n.chg_owner_1970_90, a.tracts, n.tracts])(t[t.group.str.contains('arrival')].iloc[0], t[t.group.str.startswith('none')].iloc[0]))(load('data/results/descriptive/tract_first_arrival_1965_1992.csv'))"
   expect: [10.8, 9.4, 58.0, 53.8, 9.5, 4.3, -5.0, -4.4, 32, 20]
 - id: h_paper_redevelopment_models
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "1.21 (0.83–1.77) for hidden sites, 0.93 (0.62–1.42) for known sites and 0.97 (0.73–1.29) for pre-1960 trades"
   check: "(lambda m: [v for g in ('hidden', 'known', 'pre1960') for v in (lambda r: [r.rr, r.lo, r.hi])(m[(m.model == 'One group: ' + g) & (m.outcome == 'deaths_nat')].iloc[0])])(load('data/results/health/mortality_redevelopment_models.csv'))"
   expect: [1.21, 0.83, 1.77, 0.93, 0.62, 1.42, 0.97, 0.73, 1.29]
 - id: h_paper_redevelopment_event
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "(844 blocks, against 3,482 blocks near sites that stood throughout), mortality before and after the rebuild was indistinguishable from the year before it in every period (0.95, 0.77–1.19, four or more years before; 0.92, 0.78–1.10, two years before; 0.96, 0.81–1.12, four or more years after; 0.84, 0.67–1.04, two years after; all causes two years after 0.84, 0.68–1.04)"
   check: "(lambda e: [e.rebuilt_blocks.iloc[0], e.comparison_blocks.iloc[0]] + [v for o, y in (('deaths_nat', '-4 or earlier'), ('deaths_nat', '-2'), ('deaths_nat', '4 or later'), ('deaths_nat', '2'), ('deaths_all', '2')) for v in (lambda r: [r.rr, r.lo, r.hi])(e[(e.outcome == o) & (e.years_since_rebuild == y)].iloc[0])])(load('data/results/health/mortality_redevelopment_event.csv', as_str=False))"
   expect: [844, 3482, 0.95, 0.77, 1.19, 0.92, 0.78, 1.10, 0.96, 0.81, 1.12, 0.84, 0.67, 1.04, 0.84, 0.68, 1.04]
 - id: h_paper_block_mortality_known_sites
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "for natural causes (1.053, 1.016–1.092) and for all causes (1.057, 1.021–1.094)"
   check: "(lambda m: [v for o in ('natural causes', 'all causes') for v in m[m['sample'].str.startswith('Colorado') & (m.outcome == o) & (m.model == 'M4 + hidden') & (m.term == 'known_hist')].iloc[0][['rr', 'lo', 'hi']].tolist()])(load('data/results/health/mortality_block_models.csv'))"
   expect: [1.053, 1.016, 1.092, 1.057, 1.021, 1.094]
 - id: h_paper_block_mortality_hidden_with_pre1960
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "the hidden-site ratio rises to 1.032 (1.000–1.065) statewide for natural causes and 1.031 (1.000–1.063) for all causes"
   check: "(lambda m: [v for o in ('natural causes', 'all causes') for v in m[m['sample'].str.startswith('Colorado') & (m.outcome == o) & (m.model == 'M5 + pre-1960 trades') & (m.term == 'hidden')].iloc[0][['rr', 'lo', 'hi']].tolist()])(load('data/results/health/mortality_block_models.csv'))"
   expect: [1.032, 1.000, 1.065, 1.031, 1.000, 1.063]
 - id: h_paper_block_mortality_known_with_placebo
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "(placebo 1.011, 0.973–1.050; known sites 1.051, 1.013–1.091)"
   check: "(lambda r: [r(term='placebo').rr, r(term='placebo').lo, r(term='placebo').hi, r(term='known_hist').rr, r(term='known_hist').lo, r(term='known_hist').hi])(lambda term: (lambda m: m[m['sample'].str.startswith('Colorado') & (m.outcome == 'natural causes') & (m.model == 'M4 + placebo') & (m.term == term)].iloc[0])(load('data/results/health/mortality_block_models.csv')))"
   expect: [1.011, 0.973, 1.050, 1.051, 1.013, 1.091]
@@ -321,16 +342,19 @@
   expect: [242, 7, 5, 20, 27, 6, 16, 208, 37, 171]
 - id: h_paper_holc_manufacturers_by_grade
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "Of the 800 hazardous-sector manufacturers of the complete 1965–2002 editions located in these areas, 47.6% were in D areas, which hold 26.0% of the land, and a further 24.0% in the ungraded Industrial areas (12.1% of the land)"
   check: "(lambda f: (lambda r, l: [r.total, r.share_D, l.share_D, r.share_Industrial, l.share_Industrial])(f[f.layer.str.startswith('Hazardous-sector manufacturers')].iloc[0], f[f.layer.str.startswith('Land area')].iloc[0]))(load('data/results/holc/holc_facility_shares.csv'))"
   expect: [800, 47.6, 26.0, 24.0, 12.1]
 - id: h_paper_first_arrival_table_note
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "The tracts first listed in 1982–2002 (15) are omitted. Poverty in 1970: 10.8% in the arrival tracts, 9.4% in tracts that never had a hazardous manufacturer."
   check: "(lambda t: [t[t.group == 'first listed 1982-2002'].tracts.iloc[0], t[t.group.str.contains('arrival')].pct_poverty_1970.iloc[0], t[t.group == 'none listed 1965-2002'].pct_poverty_1970.iloc[0]])(load('data/results/descriptive/tract_first_arrival_1965_1992.csv'))"
   expect: [15, 10.8, 9.4]
 - id: h_paper_fate_by_last_decade
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "Of the sites that disappeared from the directory in the 1960s, 28.1% are residential today and 19.3% industrial; of those still listed in 2002, 6.5% are residential and 69.1% industrial."
   check: "(lambda p: [p.loc['1960s', 'Residential'], p.loc['1960s', 'Industrial / utility'], p.loc['2000s', 'Residential'], p.loc['2000s', 'Industrial / utility']])((lambda s: s[s.series.str.startswith('Manufacturers')].pivot(index='last_decade', columns='use_now', values='pct'))(load('data/results/site_fate/site_fate_summary.csv')))"
   expect: [28.1, 19.3, 6.5, 69.1]
@@ -346,21 +370,25 @@
   expect: [35, 13, 7.5, 94, 98]
 - id: h_paper_rebuilt_sites_in_window
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "In 2000–2019 that happened to 12 hidden sites, 53 known sites and 51 pre-1960 trades."
   check: "(lambda t: [int(re.search(r'\\| ' + g + r' \\| \\d+ \\| (\\d+) \\|', t).group(1)) for g in ('hidden', 'known', 'pre1960')])(text('data/results/health/mortality_redevelopment_summary.md'))"
   expect: [12, 53, 51]
 - id: h_paper_proximity_only_and_strict
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "1,219 of the 3,078 matched sites (40%) are matched only because a differently named record, most often a small-quantity hazardous-waste notifier, lies within the radius (or a mapped cleanup boundary lies within 40 m). Counting only a record with the same name or at the same address, or a cleanup boundary, 61% match no record; doubling every radius (to at most 250 m), 22%."
   check: "(lambda s, c: [(s.match_basis == 'nearby record only').sum(), (s.radar != 'Not on any list').sum(), 100 * (s.match_basis == 'nearby record only').sum() / (s.radar != 'Not on any list').sum(), c[(c.rule == 'strict') & c.sites.str.startswith('F&E hazardous')].pct_hidden.iloc[0], c[(c.rule == 'wider') & c.sites.str.startswith('F&E hazardous')].pct_hidden.iloc[0]])((lambda s: s[s.fe_hazard.astype(str).str.upper() == 'TRUE'])(load('app/data/sites.csv')), load('data/results/known_hidden/sensitivity_counts.csv'))"
   expect: [1219, 3078, 40, 61, 22]
 - id: h_paper_age_15_29_industrial_land
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "−1.34 years (−2.87 to 0.18, not statistically clear) for a 1929 industrial district and −0.48 (−0.71 to −0.26) per ten points of industrial land"
   check: "(lambda d: [d[(d.term == t) & (d.age_in_1940 == '15-29 in 1940') & d.people.str.contains('DMF')][c].iloc[0] for t in ('zone_ind', 'ind10') for c in ('years', 'lo', 'hi')])(load('data/results/censoc/censoc_ext_childhood.csv'))"
   expect: [-1.34, -2.87, 0.18, -0.48, -0.71, -0.26]
 - id: h_paper_enlistment_d_grade
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "Men from D addresses were also 1.6 percentage points less likely to appear in the enlistment records at all (−2.8 to −0.3)"
   check: "(lambda r: [-r.estimate, r.lo, r.hi])((lambda e: e[(e.outcome == 'Enlisted (percentage points)') & (e['sample'] == 'Men born 1905-1927') & (e.exposure == 'HOLC grade D (vs A/B)')].iloc[0])(load('app/data/enlistment_models.csv')))"
   expect: [1.6, -2.8, -0.3]
@@ -377,9 +405,9 @@
   expect: 1965
 - id: h_readme_note_scan_review_nine_editions
   file: README.md
-  text: "Every hazardous-sector listing of those nine editions (13,606) was checked against its page image"
+  text: "Every hazardous-sector listing of those nine editions (13,948) was checked against its page image"
   check: "(lambda r: int(r.year.isin(['1971', '1976', '1979', '1982', '1985', '1986', '1993', '1999', '2002']).sum()))(load('data/raw/dcm_scan_review.csv', as_str=True))"
-  expect: 13606
+  expect: 13948
 - id: h_readme_note_scan_review_blind_check
   file: README.md
   text: "a blind re-check of 150 listings agreed on the verdict for 95% and on the hazardous-sector flag for 99%"
@@ -388,16 +416,18 @@
   tol: 0.5
 - id: h_readme_note_zip_review
   file: README.md
-  text: "the printed ZIP of every hazardous-sector listing of 1985 and 1986 (3,069) was re-read from the page (`data/raw/dcm_scan_review_zip.csv`; a blind re-read of 100 agreed in all 100)"
+  text: "the printed ZIP of every hazardous-sector listing of 1985 and 1986 (3,082) was re-read from the page (`data/raw/dcm_scan_review_zip.csv`; a blind re-read of 100 agreed in all 100)"
   check: "(lambda z, c: [len(z), len(c), int((c.agree_status == 'True').sum()), int((c.agree_zip == 'True').sum())])(load('data/raw/dcm_scan_review_zip.csv', as_str=True), load('data/results/scan_review_zip_check_2026-12-21.csv', as_str=True))"
-  expect: [3069, 100, 100, 100]
+  expect: [3082, 100, 100, 100]
 - id: h_paper_window_sensitivity_2000
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "Defining 2000 by the editions of 1992, 1993 and 1999 leaves every estimate on the same side of p = 0.05 (% Hispanic −10.8 against −8.9)"
   check: "(lambda x: [x[(x.outcome == 'p_hisp') & (x.run == r)].b_per_log_m.iloc[0] for r in ('sensitivity', 'published')] + [x.groupby('outcome').apply(lambda g: ((g.p < 0.05).nunique() == 1) and ((g.p_cbd_ctrl < 0.05).nunique() == 1)).all() * 0.05])((lambda w: w[w.census == 2000])(load('data/results/denver_tracts/denver_tracts_window_sensitivity.csv')))"
   expect: [-10.8, -8.9, 0.05]
 - id: h_paper_window_sensitivity_2010_2020
   file: paper/Before_and_After_the_Map_manuscript.md
+  stale: "waits for the tracked changes of 22 December 2026 in the Doc to be accepted; the data are already the rebuilt ones"
   text: "% Hispanic is −3.9 in 2010 (p = 0.11) and −2.1 in 2020 (p = 0.39), and is significant only with downtown controlled (−5.2 and −4.7)"
   check: "(lambda x: [x.b_per_log_m[2010], x.p[2010], x.b_per_log_m[2020], x.p[2020], x.b_cbd_ctrl[2010], x.b_cbd_ctrl[2020]])((lambda w: w[(w.outcome == 'p_hisp') & (w.run == 'sensitivity') & (w.p_cbd_ctrl < 0.05)].set_index('census'))(load('data/results/denver_tracts/denver_tracts_window_sensitivity.csv')))"
   expect: [-3.9, 0.11, -2.1, 0.39, -5.2, -4.7]
@@ -418,11 +448,37 @@
   expect: [98, 13, 13]
 - id: h_readme_dc_ratio_within_manufacturers_directory
   file: README.md
-  text: "the manufacturers' directory the ratio rose from 14.1× to 19.4×"
+  text: "the manufacturers' directory the ratio rose from 14.3× to 19.1×"
   check: "(lambda d: [d[d.period == p].dc_ratio_within_period.iloc[0] for p in ('1965-1980', '1981-1992')])(load('data/results/holc/holc_industry_periods.csv'))"
-  expect: [14.1, 19.4]
+  expect: [14.3, 19.1]
 - id: h_readme_unreviewed_unlocated_listings
   file: README.md
-  text: "about 5,200 listings of those 13 editions that have no street-level point"
+  text: "about 5,000 listings of those 13 editions that have no street-level point"
   check: "(lambda d: [round(((d.fe_hazard.astype(str).str.upper() == 'TRUE') & d.site_id.isna() & ~d.year.astype(int).isin([1971, 1976, 1979, 1982, 1985, 1986, 1993, 1999, 2002])).sum(), -2), 13])(load('data/results/CO_directory_listings_1961-2002.csv'))"
-  expect: [5200, 13]
+  expect: [5000, 13]
+
+# README notes of the rebuild of 22 December 2026
+- id: h_readme_shortfall_of_three_editions
+  file: README.md
+  text: "only 71% are found in 1985, 65% in 1988 and 77% in 1992, against 80–98% in the other editions (77% in 1967)"
+  check: "(lambda S, T, Y: (lambda r: [r[1985], r[1988], r[1992], min(v for y, v in r.items() if y not in (1967, 1985, 1988, 1992)), max(r.values()), r[1967]])({y: 100 * len(S[a] & S[b] & T[y]) / len(S[a] & S[b]) for a, y, b in zip(Y, Y[1:], Y[2:])}))(*(lambda A: (A[A.fe_hazard == True].groupby('year').estab_id.agg(set), A.groupby('year').estab_id.agg(set), sorted(A.year.unique())))(load('data/results/CO_directory_listings_1961-2002.csv')))"
+  expect: [71, 65, 77, 80, 98, 77]
+  tol: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+
+- id: h_readme_mortality_bg_placebo_beside_hidden
+  file: README.md
+  text: "(1.033, 0.992–1.075) while the placebo's still is (1.050, 1.004–1.099)"
+  check: "(lambda r: [r.z_hidden_rr, r.z_hidden_lo, r.z_hidden_hi, r.z_placebo_rr, r.z_placebo_lo, r.z_placebo_hi])((lambda m: m[(m.outcome != 'deaths_all') & (m.model == 'M4 +placebo')].iloc[0])(load('data/results/mortality_bg_models.csv')))"
+  expect: [1.033, 0.992, 1.075, 1.050, 1.004, 1.099]
+
+- id: h_readme_transcribed_1986_listings
+  file: README.md
+  text: "two 1986 pages with no usable text layer were transcribed (53 listings)"
+  check: "len(load('data/raw/dcm_transcribed_pages.csv'))"
+  expect: 53
+
+- id: h_readme_rebuild_result_counts
+  file: README.md
+  text: "hazardous-sector sites 4,790 → 4,882 (1,277 in Denver); on no inventory 1,712 (35.7%) → 1,689 (34.6%), 1,372 of them high confidence"
+  check: "(lambda s: [len(s), int((s.county == 'Denver').sum()), int((s.radar == 'Not on any list').sum()), 100 * (s.radar == 'Not on any list').mean(), int(((s.radar == 'Not on any list') & (s.confidence == 'high')).sum())])((lambda d: d[d.fe_hazard == True])(load('app/data/sites.csv')))"
+  expect: [4882, 1277, 1689, 34.6, 1372]

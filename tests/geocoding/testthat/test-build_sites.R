@@ -40,3 +40,15 @@ test_that("clustering: 30 m components with the across-the-street parity rule", 
   R <- data.table(lat = c(lat0, lat0), lon = c(lon0, lon0 + dlon(20)), base = c("KALAMATH", "S KALAMATH"), num = c(450, 451))
   expect_equal(length(unique(cluster_points(R))), 1)
 })
+
+test_that("records without a point need the whole name; same address beyond 250 m needs a type or a name (as in Python)", {
+  expect_false(whole_name_match(nn("COLORADO CUSTOM CHROME"), nn("ROCKY MTN CUSTOM CHROME"))); expect_true(whole_name_match("CUSTOM CHROME", "CHROME CUSTOM"))
+  n <- "ACME PLATING WORKS"
+  expect_true(same_address_far("ST", "ST", n, "LATER TENANT")); expect_false(same_address_far("", "ST", n, "LATER TENANT"))
+  expect_true(same_address_far("", "ST", n, "ACME PLATING WORKS")); expect_false(same_address_far("CT", "ST", n, "ACME PLATING WORKS"))
+  expect_false(same_address_far("", "", character(), "LATER TENANT"))
+})
+
+test_that("norm_street drops a half house number, as pipeline/consolidate.norm_street", {
+  expect_equal(unname(norm_street("330 1/2 N 1ST STREET")), "330 N 1ST ST")
+})

@@ -175,10 +175,10 @@ def test_same_street_match_is_not_blocks_away(S, H):
 
 
 def test_share_of_same_street_matches_a_block_or_more_away_stays_small(S):
-    """A geocoder regression that moves many sites along their streets (43 of the 448 same-street matches are 100+ numbers away, 21 Dec 2026)."""
+    """A geocoder regression that moves many sites along their streets (42 of the 456 same-street matches are 100+ numbers away, 22 Dec 2026)."""
     d = S[S.parcel_match.isin(PM[1:3])].reset_index(drop=True)
     _, gap = _rule(d, "address")
-    assert gap.notna().all() and ((gap >= 100).sum(), len(d)) == (43, 448) and (gap >= 100).mean() <= 0.12
+    assert gap.notna().all() and ((gap >= 100).sum(), len(d)) == (42, 456) and (gap >= 100).mean() <= 0.12
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -291,6 +291,7 @@ def _manuscript():
     return p.read_text(encoding="utf-8")
 
 
+@pytest.mark.xfail(strict=True, reason="waits for the tracked changes of 22 December 2026 in the Doc to be accepted and the manuscript re-exported")
 def test_manuscript_residential_site_counts(S, H):
     """The manuscript's counts of residential sites (on no list, without a cleanup record, by building date, pre-1960 trades); rewritten
     with the text of 20 Nov 2026 ('118 of the later sites are residential, on 117 parcels holding ...')."""
@@ -311,6 +312,7 @@ def test_manuscript_residential_site_counts(S, H):
     assert got == want
 
 
+@pytest.mark.xfail(strict=True, reason="waits for the tracked changes of 22 December 2026 in the Doc to be accepted and the manuscript re-exported")
 def test_manuscript_dwelling_units_count_each_parcel_once(S):
     """Dwelling units double-counted where two or more sites share one parcel."""
     t = _manuscript()

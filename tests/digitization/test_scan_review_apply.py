@@ -43,7 +43,7 @@ def test_fields_named_by_the_review_are_replaced_and_nothing_else(tmp_path):
 
 def test_missing_review_file_changes_nothing(tmp_path):
     a = _df(); b = C.apply_scan_review(_df(), str(tmp_path / 'none.csv'))
-    assert a.equals(b.drop(columns='name_parsed')) and (b.name_parsed == b['name']).all()      # only the as-parsed copy of the name is added
+    assert a.equals(b.drop(columns=['name_parsed', 'name_reviewed', 'street_reviewed'])) and (b.name_parsed == b['name']).all()      # only the as-parsed copy of the name is added
 
 
 def test_zip_reread_sets_the_printed_zip_clears_a_zip_not_printed_and_keeps_the_rest(tmp_path):
@@ -71,3 +71,8 @@ def test_zip_reread_sets_the_printed_zip_clears_a_zip_not_printed_and_keeps_the_
         C.apply_scan_review(df.copy(), str(f)); raise AssertionError('orphan ZIP row accepted')
     except AssertionError as e:
         assert 'extend no row' in str(e)
+
+
+def test_text_read_from_the_page_is_flagged_so_that_the_spelling_vote_leaves_it(tmp_path):
+    d = C.apply_scan_review(_df(), _review(tmp_path))
+    assert list(d.name_reviewed) == [True, False, False, True] and list(d.street_reviewed) == [True, False, False, True]

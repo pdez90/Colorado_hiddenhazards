@@ -278,9 +278,9 @@ def test_site_hazard_flags_follow_from_listings(listings, sites):
 def test_county_agrees_with_tract(sites):
     """County comes from the 2020 tract the point lies in: one county name per county FIPS and Denver = 08031 (the '1,112 Denver
     sites'). Catches a fall back to ZIP-based counties."""
-    # GEOID is the EnviroScreen tract; S11671 (Durango) lies in 08067940400, which that layer does not hold, so its GEOID is blank
+    # GEOID is the EnviroScreen tract; S11689 (Durango) lies in 08067940400, which that layer does not hold, so its GEOID is blank
     blank = sites.GEOID.isna() | (sites.GEOID == '')
-    assert set(sites[blank].site_id) <= {'S11671'} and (sites[blank].county == 'La Plata').all()
+    assert set(sites[blank].site_id) <= {'S11689'} and (sites[blank].county == 'La Plata').all()
     sites = sites[~blank]
     f = sites.GEOID.str[:5]
     assert sites.GEOID.str.match(r'^08\d{9}$').all()
@@ -640,8 +640,8 @@ def test_known_hidden_geometry_recomputes_from_the_inventory(site_table, reg):
 @needs_work
 def test_no_hidden_site_has_a_same_name_record_without_coordinates(site_table, reg):
     """A site must not be 'on no inventory' only because the inventory record of the same firm has no point: for every hidden F&E
-    site, no record without coordinates in the same town or ZIP carries a hazardous firm's name (the pipeline's two-informative-words
-    rule, re-implemented here)."""
+    site, no record without coordinates in the same town or ZIP carries a hazardous firm's whole name (since 22 Dec 2026: with no location
+    behind it, two words in common are not enough, 'PIKES PEAK' is not 'PIKES PEAK RENTALS SERVICE'; re-implemented here)."""
     from rapidfuzz import fuzz
     stop = (r"\b(GRAND JUNCTION|FORT COLLINS|COLORADO SPRINGS|THE|INC|CO|CORP|CORPORATION|COMPANY|LLC|LTD|MFG|MANUFACTURING|OF|AND|DIV|DIVISION|INCORPORATED"
             r"|INDUSTRIES|SYSTEMS|PRODUCTS|CASTINGS|PRECISION|ENTERPRISES|SERVICES|SUPPLY"
@@ -649,9 +649,7 @@ def test_no_hidden_site_has_a_same_name_record_without_coordinates(site_table, r
     norm = lambda s: re.sub(r'\s+', ' ', re.sub(stop, ' ', re.sub(r'[^A-Z0-9 ]', ' ', str(s).upper()))).strip()
 
     def same(a, b):
-        if not a or not b: return False
-        if fuzz.token_sort_ratio(a, b) >= 88: return True
-        return fuzz.token_set_ratio(a, b) >= 88 and len(set(a.split()) & set(b.split())) >= 2
+        return bool(a) and bool(b) and fuzz.token_sort_ratio(a, b) >= 88
     nc = reg[reg.lat.isna()].copy()
     nc['nn'] = nc.name.map(norm)
     nc = nc[nc.nn != '']

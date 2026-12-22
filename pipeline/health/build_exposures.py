@@ -12,7 +12,7 @@ Exposure groups
   pre1960     pre-1960 hazardous-trade firms placed at a street address (sensitivity)
 Outputs work/health/tract_analysis.csv and work/health/bg_exposures.csv
 """
-import json, numpy as np, pandas as pd, geopandas as gpd
+import json, re, numpy as np, pandas as pd, geopandas as gpd
 from scipy.spatial import cKDTree
 
 UTM = 26913
@@ -40,7 +40,9 @@ R = pd.read_pickle('work/inv/records_final.pkl')
 haz_sites = set(pd.read_csv('app/data/sites.csv').site_id)
 nh = R[(R.geo_level == 'address') & ~R.hazard_any.astype(bool) & ~R.site_id.isin(haz_sites)].copy()
 # manufacturers only (SIC 20-39), as in R/build_exposures.R and R/mortality_block.R: listings with no SIC or a non-manufacturing SIC are left out
-nh = nh[pd.to_numeric(nh.sic.astype(str).str[:2], errors='coerce').between(20, 39)]
+# (NAICS 31-33 where the listing has no SIC: the 1999 and 2002 editions print NAICS codes)
+code = lambda L: L[0] if isinstance(L, list) and L else ''
+nh = nh[pd.to_numeric(nh.sic.map(code).str[:2], errors='coerce').between(20, 39) | (nh.sic.map(code).eq('') & nh.naics.map(lambda L: any(re.match('3[123]', c) for c in L) if isinstance(L, list) else False))]
 nh['k'] = nh.lat.round(4).astype(str) + nh.lon.round(4).astype(str)
 nh = nh.drop_duplicates('k')
 P = pts(nh); Hx = pts(S)

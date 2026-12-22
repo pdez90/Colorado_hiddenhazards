@@ -38,8 +38,8 @@ All of these read only files that are in the repository (`app/data`, `data/resul
   the matching results folder) is byte-identical; the 20 m land-use `.tif` rasters are binary and are
   compared by size only; `app/data/by_year/*.csv` equals `data/by_year/*.csv`, whose 22 files hold the
   same 84,972 listings as `data/results/CO_directory_listings_1961-2002.csv`.
-* **Sites.** `app/data/sites.csv` (5,126 hazardous sites: 4,790 F&E + 336 extended-sector only),
-  `data/results/CO_historical_industrial_sites.geojson` (12,434 located sites, hazardous or not) and the
+* **Sites.** `app/data/sites.csv` (5,215 hazardous sites: 4,882 F&E + 333 extended-sector only),
+  `data/results/CO_historical_industrial_sites.geojson` (12,452 located sites, hazardous or not) and the
   three site sheets of `CO_hazardous_sites_1961-2002.xlsx` agree on ids, coordinates, years,
   `hazard_years`, status, confidence and the fe/ext flags; the workbook's coverage sheet matches the
   listings; `data/full_inventory` (the all-25-edition run, with its own site numbering) is internally
@@ -86,8 +86,8 @@ when the data are fixed; there are none at present (the tract-panel zeros once r
 `fisher_exact_p()`, `mh_conditional_or()` …) and `expect` (the quoted number(s)). The test fails if the
 text is gone **or** the data no longer give the quoted value, so a rerun that changes a number is caught
 until the text is updated. Tolerance defaults to half a unit of the last printed decimal; `tol`
-overrides it; the decimals are taken as the number is WRITTEN in claims.yml, so write `1.10`, not `1.1`, for a number printed with two. A claim with `stale: reason` is a known out-of-date statement (strict xfail); after the 31 October audit rerun
-none is marked stale.
+overrides it; the decimals are taken as the number is WRITTEN in claims.yml, so write `1.10`, not `1.1`, for a number printed with two. A claim with `stale: reason` is a known out-of-date statement (strict xfail). Since the rebuild of 22 December 2026 the paper claims whose new numbers are still open suggestions in the author's Doc are marked stale, and the paper tables in the same state are listed in
+`tests/outputs/pending_doc_tables.txt`; both markers fail as soon as the exported manuscript carries the new numbers, and are then removed.
 
 To add a claim: copy the sentence or table row verbatim into `text`, write a `check` that recomputes it
 from the committed data (not from the file the text was generated from, where possible), run

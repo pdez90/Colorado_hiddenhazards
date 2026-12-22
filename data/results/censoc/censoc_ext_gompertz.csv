@@ -1,11 +1,11 @@
 people,window,exposure,hr,hr_lower,hr_upper,converged,n,e65_years,e65_lower,e65_upper
-"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,1929 industrial district,1.066,0.912,1.246,TRUE,6949,-0.47,-1.59,0.69
-"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,"Industrial land within 250 m, 1937 (per 10 points)",0.995,0.964,1.027,TRUE,6949,0.04,-0.2,0.27
-"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,Hazardous trade within 500 m (to 1940),1.005,0.93,1.087,TRUE,6949,-0.04,-0.61,0.55
-"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,HOLC grade D (vs A/B),1.09,0.951,1.25,TRUE,6949,-0.63,-1.59,0.37
-"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,Placebo: commercial land within 250 m (per 10 points),1.009,0.994,1.025,TRUE,6949,-0.07,-0.19,0.05
-"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,1929 industrial district,1.12,0.943,1.33,TRUE,13376,-0.81,-1.99,0.43
-"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,"Industrial land within 250 m, 1937 (per 10 points)",1.013,0.977,1.05,TRUE,13376,-0.09,-0.35,0.17
-"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,Hazardous trade within 500 m (to 1940),1.026,0.942,1.117,TRUE,13376,-0.18,-0.8,0.44
-"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,HOLC grade D (vs A/B),0.983,0.85,1.136,TRUE,13376,0.12,-0.87,1.16
-"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,Placebo: commercial land within 250 m (per 10 points),0.995,0.978,1.013,TRUE,13376,0.03,-0.09,0.16
+"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,1929 industrial district,1.053,0.896,1.238,TRUE,6973,-0.38,-1.55,0.83
+"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,"Industrial land within 250 m, 1937 (per 10 points)",0.999,0.968,1.031,TRUE,6973,0.01,-0.22,0.24
+"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,Hazardous trade within 500 m (to 1940),0.998,0.923,1.079,TRUE,6973,0.02,-0.56,0.6
+"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,HOLC grade D (vs A/B),1.066,0.931,1.22,TRUE,6973,-0.47,-1.44,0.54
+"Men, deaths 1975-2020 (CenSoc-DMF)",1975-2005,Placebo: commercial land within 250 m (per 10 points),1.007,0.992,1.023,TRUE,6973,-0.05,-0.17,0.06
+"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,1929 industrial district,1.151,0.971,1.365,TRUE,13391,-1,-2.17,0.22
+"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,"Industrial land within 250 m, 1937 (per 10 points)",1.017,0.98,1.055,TRUE,13391,-0.12,-0.38,0.15
+"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,Hazardous trade within 500 m (to 1940),0.995,0.913,1.085,TRUE,13391,0.03,-0.58,0.66
+"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,HOLC grade D (vs A/B),0.953,0.823,1.103,TRUE,13391,0.34,-0.67,1.39
+"Men and women, deaths at 65+ 1988-2005 (CenSoc-Numident)",1988-2005,Placebo: commercial land within 250 m (per 10 points),0.991,0.973,1.008,TRUE,13391,0.07,-0.06,0.2

@@ -69,9 +69,9 @@
 | 1938 HOLC grade | D | 33622 | 3.4 | 36.7 | 16.0 | 4.1 | 36.1 | 3.7 | 18.6 | 5.7 | 100455 | 88816 | 40.1 | 63.5 | 57.2 |
 | 1938 HOLC grade | Not graded | 118465 | 2.5 | 28.5 | 13.0 | 2.7 | 46.9 | 6.4 | 603.6 | 9.5 | 106383 | 87096 | 44.9 | 63.5 | 54.7 |
 | All private rental units | all | 209345 | 2.8 | 34.1 | 14.7 | 4.1 | 39.8 | 4.5 | 22.6 | 8.3 | 104494 | 88966 | 40.0 | 64.6 | 60.7 |
-| Historical sites | More than 400 m from any | 81210 | 3.2 | 33.2 | 15.9 | 4.4 | 38.7 | 4.5 | 19.8 | 8.8 | 104823 | 90717 | 37.5 | 64.8 | 57.7 |
-| Historical sites | Within 400 m of a hidden site | 79683 | 2.5 | 34.6 | 14.6 | 4.0 | 38.6 | 5.8 | 23.7 | 9.3 | 103174 | 88725 | 40.0 | 65.4 | 62.8 |
-| Historical sites | Within 400 m of a known site | 98484 | 2.8 | 32.6 | 13.5 | 3.5 | 43.2 | 4.3 | 36.3 | 7.3 | 106407 | 87966 | 43.7 | 64.2 | 61.0 |
+| Historical sites | More than 400 m from any | 78201 | 3.0 | 33.4 | 16.0 | 4.2 | 38.7 | 4.7 | 19.5 | 8.6 | 104806 | 90122 | 38.4 | 64.6 | 56.6 |
+| Historical sites | Within 400 m of a hidden site | 82983 | 2.5 | 34.3 | 14.5 | 4.2 | 38.9 | 5.6 | 24.5 | 9.4 | 103283 | 89465 | 38.9 | 65.4 | 63.7 |
+| Historical sites | Within 400 m of a known site | 99266 | 3.0 | 32.7 | 13.5 | 3.5 | 42.9 | 4.3 | 34.8 | 7.2 | 106412 | 87929 | 43.7 | 64.3 | 61.1 |
 | Historical sites | Within 400 m of a pre-1960 hazardous trade | 64616 | 2.2 | 31.7 | 10.9 | 3.6 | 46.0 | 5.5 | 539.4 | 8.9 | 107753 | 88859 | 45.3 | 64.4 | 62.7 |
 | Owner family size (rental units in Denver) | 1 unit | 24343 | 3.0 | 37.0 | 28.6 | 10.6 | 20.1 | 0.7 | 15.1 | 7.2 | 102162 | 91709 | 32.4 | 65.4 | 59.7 |
 | Owner family size (rental units in Denver) | 1,000+ units | 25071 | 0.0 | 40.7 | 7.6 | 0.0 | 47.1 | 4.6 | 18.6 | 4.6 | 107004 | 86491 | 47.4 | 66.7 | 61.6 |
@@ -98,38 +98,38 @@
 
 | area | parcels | units | rental_units | pct_rental | pct_rental_owner_20plus | pct_rental_owner_100plus | pct_rental_company | pct_rental_out_of_state | pct_rental_public |
 |---|---|---|---|---|---|---|---|---|---|
-| Within 400 m of a hidden site (1965-2002, no inventory) | 62360 | 138529 | 92996 | 67.1 | 80.4 | 70.6 | 70.8 | 38.0 | 3.4 |
-| Within 400 m of a known site (1965-2002, on an inventory) | 54965 | 154537 | 116485 | 75.4 | 84.5 | 75.0 | 72.1 | 40.2 | 3.2 |
+| Within 400 m of a hidden site (1965-2002, no inventory) | 63496 | 142712 | 96649 | 67.7 | 80.3 | 70.0 | 70.6 | 38.2 | 3.5 |
+| Within 400 m of a known site (1965-2002, on an inventory) | 55280 | 155556 | 117268 | 75.4 | 84.5 | 74.9 | 72.2 | 40.0 | 3.2 |
 | Within 400 m of a pre-1960 hazardous trade | 32727 | 100182 | 77871 | 77.7 | 85.6 | 77.8 | 71.2 | 42.7 | 3.2 |
-| More than 400 m from any historical site | 123282 | 181884 | 83260 | 45.8 | 69.7 | 60.3 | 73.4 | 42.2 | 0.8 |
+| More than 400 m from any historical site | 122388 | 178396 | 80204 | 45.0 | 69.3 | 60.6 | 73.4 | 42.3 | 0.8 |
 | All of Denver | 216206 | 398200 | 232395 | 58.4 | 77.1 | 67.4 | 71.7 | 39.9 | 2.3 |
 
 | area | parcels | units | rental_units | pct_rental | pct_rental_owner_20plus | pct_rental_owner_100plus | pct_rental_company | pct_rental_out_of_state | pct_rental_public |
 |---|---|---|---|---|---|---|---|---|---|
-| Houses, condos, rowhouses, duplexes within 400 m of any historical site | 90390 | 92672 | 25679 | 27.7 | 9.6 | 4.0 | 30.5 | 15.9 | 1.3 |
-| Houses, condos, rowhouses, duplexes farther away | 122053 | 123509 | 24955 | 20.2 | 10.0 | 4.3 | 29.8 | 16.8 | 1.4 |
+| Houses, condos, rowhouses, duplexes within 400 m of any historical site | 91184 | 93496 | 26076 | 27.9 | 9.8 | 4.1 | 30.5 | 15.8 | 1.3 |
+| Houses, condos, rowhouses, duplexes farther away | 121259 | 122685 | 24558 | 20.0 | 9.9 | 4.2 | 29.8 | 16.9 | 1.4 |
 
 ## Tract associations (weighted by rental units; tracts with 50+ rental units)
 
 | outcome | term | estimate | se | p | tracts |
 |---|---|---|---|---|---|
-| pct_rental_owner_20plus | Black residents (per point of %) | 0.539 | 0.216 | 0.01390 | 143 |
-| pct_rental_owner_20plus | Hispanic residents (per point of %) | -0.257 | 0.098 | 0.00996 | 143 |
-| pct_rental_owner_20plus | Poverty rate (per point of %) | 0.264 | 0.207 | 0.20400 | 143 |
-| pct_rental_owner_20plus | Tract has a hidden 1965-2002 site | 4.915 | 3.669 | 0.18300 | 143 |
-| pct_rental_owner_20plus | Tract has a known 1965-2002 site | 4.999 | 3.742 | 0.18400 | 143 |
-| pct_rental_owner_100plus | Black residents (per point of %) | 0.849 | 0.256 | 0.00116 | 143 |
-| pct_rental_owner_100plus | Hispanic residents (per point of %) | -0.292 | 0.117 | 0.01330 | 143 |
-| pct_rental_owner_100plus | Poverty rate (per point of %) | 0.234 | 0.245 | 0.34100 | 143 |
-| pct_rental_owner_100plus | Tract has a hidden 1965-2002 site | 7.341 | 4.343 | 0.09320 | 143 |
-| pct_rental_owner_100plus | Tract has a known 1965-2002 site | 3.550 | 4.429 | 0.42400 | 143 |
-| pct_rental_company | Black residents (per point of %) | 0.504 | 0.177 | 0.00503 | 143 |
-| pct_rental_company | Hispanic residents (per point of %) | -0.178 | 0.081 | 0.02870 | 143 |
-| pct_rental_company | Poverty rate (per point of %) | -0.530 | 0.169 | 0.00211 | 143 |
-| pct_rental_company | Tract has a hidden 1965-2002 site | 0.441 | 3.003 | 0.88400 | 143 |
-| pct_rental_company | Tract has a known 1965-2002 site | -0.380 | 3.062 | 0.90100 | 143 |
-| pct_rental_out_of_state | Black residents (per point of %) | 0.572 | 0.240 | 0.01860 | 143 |
-| pct_rental_out_of_state | Hispanic residents (per point of %) | -0.175 | 0.109 | 0.11200 | 143 |
-| pct_rental_out_of_state | Poverty rate (per point of %) | -0.683 | 0.230 | 0.00350 | 143 |
-| pct_rental_out_of_state | Tract has a hidden 1965-2002 site | -0.393 | 4.079 | 0.92300 | 143 |
-| pct_rental_out_of_state | Tract has a known 1965-2002 site | -2.593 | 4.160 | 0.53400 | 143 |
+| pct_rental_owner_20plus | Black residents (per point of %) | 0.534 | 0.217 | 0.01520 | 143 |
+| pct_rental_owner_20plus | Hispanic residents (per point of %) | -0.256 | 0.099 | 0.01050 | 143 |
+| pct_rental_owner_20plus | Poverty rate (per point of %) | 0.259 | 0.208 | 0.21400 | 143 |
+| pct_rental_owner_20plus | Tract has a hidden 1965-2002 site | 4.200 | 3.669 | 0.25400 | 143 |
+| pct_rental_owner_20plus | Tract has a known 1965-2002 site | 5.553 | 3.737 | 0.14000 | 143 |
+| pct_rental_owner_100plus | Black residents (per point of %) | 0.840 | 0.257 | 0.00138 | 143 |
+| pct_rental_owner_100plus | Hispanic residents (per point of %) | -0.291 | 0.117 | 0.01410 | 143 |
+| pct_rental_owner_100plus | Poverty rate (per point of %) | 0.236 | 0.246 | 0.33900 | 143 |
+| pct_rental_owner_100plus | Tract has a hidden 1965-2002 site | 6.855 | 4.348 | 0.11700 | 143 |
+| pct_rental_owner_100plus | Tract has a known 1965-2002 site | 3.505 | 4.429 | 0.43000 | 143 |
+| pct_rental_company | Black residents (per point of %) | 0.499 | 0.177 | 0.00569 | 143 |
+| pct_rental_company | Hispanic residents (per point of %) | -0.179 | 0.081 | 0.02830 | 143 |
+| pct_rental_company | Poverty rate (per point of %) | -0.533 | 0.170 | 0.00205 | 143 |
+| pct_rental_company | Tract has a hidden 1965-2002 site | -0.549 | 2.999 | 0.85500 | 143 |
+| pct_rental_company | Tract has a known 1965-2002 site | 0.456 | 3.055 | 0.88100 | 143 |
+| pct_rental_out_of_state | Black residents (per point of %) | 0.556 | 0.241 | 0.02260 | 143 |
+| pct_rental_out_of_state | Hispanic residents (per point of %) | -0.177 | 0.109 | 0.10800 | 143 |
+| pct_rental_out_of_state | Poverty rate (per point of %) | -0.674 | 0.230 | 0.00405 | 143 |
+| pct_rental_out_of_state | Tract has a hidden 1965-2002 site | -1.217 | 4.073 | 0.76500 | 143 |
+| pct_rental_out_of_state | Tract has a known 1965-2002 site | -2.586 | 4.148 | 0.53400 | 143 |

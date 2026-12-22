@@ -148,6 +148,13 @@ def validate_bare_codes(df, valid=None):
 def assign_sic(df):
     """SIC for records without printed codes: classifier prediction / keyword on the description, keyword on the name,
     or the NAICS->SIC map (1999, 2002). Sets sic, sic_source, sic_pred_score in place."""
+    # a printed NAICS code outranks a guess from the description: where the printed codes convert to a SIC, that is the listing's SIC
+    # (22 Dec 2026: the classifier used to run first, so the printed codes of most 1999 listings were read and then ignored)
+    if 'naics' not in df: df['naics']=None
+    df['naics']=df.naics.apply(lambda x: x if isinstance(x,list) else [])
+    printed=pd.Series([sic_from_naics(n) if len(s)==0 and len(n) else [] for s,n in zip(df.sic,df.naics)],index=df.index,dtype=object)
+    from_naics=printed.str.len().gt(0)
+    df.loc[from_naics,'sic']=printed[from_naics]
     # predicted SIC for records lacking codes but with descriptions
     need=df[(df.sic.str.len()==0)]
     texts=[]; idx=[]
@@ -157,7 +164,7 @@ def assign_sic(df):
             ex=[x for x in r['extra'] if not re.search(r"\b(PRES|OWNR|OWNER|MGR|PTNR|SEC|TREAS|VP|V P|SUPT|DIR)\W*$",x.upper()) and not re.search(r"\d{3}-\d{4}|BOX",x.upper()) and re.search(r"[A-Z]{4}",x.upper())]
             if ex: t=ex[-1]
         if t: texts.append(t); idx.append(i)
-    df['sic_source']=df.sic.apply(lambda x:'directory' if x else '')
+    df['sic_source']=df.sic.apply(lambda x:'directory' if x else ''); df.loc[from_naics,'sic_source']='naics'
     df['sic_pred_score']=None
     if texts:
         P=predict(texts)
@@ -179,8 +186,6 @@ def assign_sic(df):
         if len(bare):
             for i,(c,sc,_) in zip(bare.index,predict(bare.name.tolist())):
                 if sc>=0.6: df.at[i,'sic']=[c]; df.at[i,'sic_source']='predicted'; df.at[i,'sic_pred_score']=round(float(sc),2)
-    if 'naics' not in df: df['naics']=None
-    df['naics']=df.naics.apply(lambda x: x if isinstance(x,list) else [])
     m=df.sic.str.len().eq(0) & df.naics.str.len().gt(0)
     df.loc[m,'sic']=df.loc[m,'naics'].apply(sic_from_naics)
     df.loc[m,'sic_source']='naics'
@@ -307,6 +312,7 @@ def apply_scan_review(df, path=SCAN_REVIEW):
     street as parsed). not_listing rows are dropped; name_fix / street_fix / city_fix replace the parsed field; sic_printed (the
     codes printed for the firm) replaces the codes (sic_source 'directory', or 'naics' in 1999 and 2002, mapped as in assign_sic); a 'no'
     verdict on an edition that prints no codes removes the hazardous codes. not_found rows are left as parsed. Returns df."""
+    df['name_reviewed'] = False; df['street_reviewed'] = False     # True: read from the page image; clean_spelling.py leaves it alone
     if not os.path.exists(path): df['name_parsed'] = df['name']; return df
     R = attach_zip_review(pd.read_csv(path, dtype=str, keep_default_na=False), path[:-4] + '_zip.csv')   # data/raw/dcm_scan_review_zip.csv
     # the published listings file drops leading OCR punctuation from names ('+ LASTIC TOOLING' -> 'LASTIC TOOLING'): match on that form
@@ -343,8 +349,8 @@ def apply_scan_review(df, path=SCAN_REVIEW):
         if r.verdict == 'not_listing': drop.append(i); continue
         if r.verdict == 'not_found': continue
         q = lambda s: s.replace('"', '').strip()                 # a fix is written as printed; quotes never reach the exports (strip_quotes)
-        if r.name_fix: df.at[i, 'name'] = q(r.name_fix)
-        if r.street_fix: df.at[i, 'street'] = q(r.street_fix)
+        if r.name_fix: df.at[i, 'name'] = q(r.name_fix); df.at[i, 'name_reviewed'] = True
+        if r.street_fix: df.at[i, 'street'] = q(r.street_fix); df.at[i, 'street_reviewed'] = True
         if r.city_fix: df.at[i, 'city_ctx'] = q(r.city_fix)
         if r.zip_status == 'printed': df.at[i, 'zip'] = r.zip_printed     # 1985, 1986: the ZIP places the listing (geo_prep.city_for)
         elif r.zip_status == 'none': df.at[i, 'zip'] = ''                # no ZIP printed: placed by street and the town heading
